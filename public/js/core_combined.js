@@ -739,7 +739,8 @@ class LanguageSelector {
             'en_US': 'English',
             'es_ES': 'Español',
             'pl_PL': 'Polski',
-            'fr_FR': 'Français'
+            'fr_FR': 'Français',
+            'tr_TR': 'Türkçe'
         };
 
         this.init();
@@ -851,15 +852,13 @@ class LanguageSelector {
             return;
         }
 
-        console.log('Changing language to:', locale);
-
-        // Set cookie for persistence
+        // Cookie as fallback; the server applies the change through ?lang=
+        // (session + cookie), since an existing session locale wins over the cookie.
         document.cookie = `locale=${locale}; path=/; max-age=31536000`; // 1 year
 
-        console.log('Cookie set, reloading page...');
-
-        // Reload page to apply new language
-        window.location.reload();
+        const url = new URL(window.location.href);
+        url.searchParams.set('lang', locale);
+        window.location.href = url.toString();
     }
 }
 
@@ -874,7 +873,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const parsed = JSON.parse(container.dataset.availableLocales || '[]');
             availableLocales = Array.isArray(parsed) ? parsed : Object.keys(parsed);
         } catch (e) {
-            availableLocales = ['pt_PT', 'en_US', 'es_ES', 'pl_PL', 'fr_FR'];
+            availableLocales = ['pt_PT', 'en_US', 'es_ES', 'pl_PL', 'fr_FR', 'tr_TR'];
         }
 
         new LanguageSelector('language-selector-container', currentLocale, availableLocales);

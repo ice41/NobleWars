@@ -57,35 +57,9 @@ $research_queue = $db->fetchAll(
     [$villageId]
 );
 
-// Helper function
-function format_time($seconds) {
-    if ($seconds < 0) return '00:00:00';
-    return gmdate('H:i:s', $seconds);
+// Render shared research queue component (keeps btn-cancel icon and i18n consistent)
+$cl_units = $unitsLib;
+$queueComponentPath = (defined('NOBLEWARS_APP_DIR') ? NOBLEWARS_APP_DIR : __DIR__ . '/../../app') . '/Views/components/smith_research_queue.php';
+if (file_exists($queueComponentPath)) {
+    include $queueComponentPath;
 }
-
-// Generate HTML
-if (count($research_queue) > 0): ?>
-    <table class="vis">
-        <tr>
-            <th width="220">Tecnologia</th>
-            <th width="100">Duração</th>
-            <th width="120">Conclusão</th>
-            <th>Finalizar</th>
-        </tr>
-        <?php foreach ($research_queue as $q): ?>
-            <?php
-            $countdown = $q['end_time'] - time();
-            $unit_name = $unitsLib->get_name($q['unit']);
-            ?>
-            <tr class="lit">
-                <td><?= htmlspecialchars($unit_name) ?></td>
-                <td><span class="timer"><?= format_time($countdown) ?></span></td>
-                <td><?= date('d.m.Y H:i:s', $q['end_time']) ?></td>
-                <td>
-                    <a href="game.php?village=<?= $villageId ?>&amp;screen=smith&amp;action=cancel&amp;id=<?= $q['id'] ?>&amp;h=<?= $session['hkey'] ?? '' ?>">parar</a>
-                </td>
-            </tr>
-        <?php endforeach; ?>
-    </table>
-    <br />
-<?php endif;

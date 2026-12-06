@@ -198,6 +198,51 @@ $iron_s = $iron_s ?? 0;
         // CSRF token for all AJAX POST requests
         var csrf_token = <?= json_encode($_SESSION['csrf_token'] ?? '') ?>;
 
+        // O GameController exige o token em TODOS os POST. Varios ecras (mapa,
+        // confirmacao de ataque, mercado...) fazem AJAX sem o enviar, e nesse
+        // caso o servidor devolve 403 em texto simples -> o JS mostra
+        // "Erro de comunicacao no servidor". Injeta-se aqui, uma unica vez.
+        (function () {
+            if (!csrf_token) { return; }
+            function sameOrigin(url) {
+                return !/^https?:\/\//i.test(url) || url.indexOf(location.origin) === 0;
+            }
+            if (window.fetch) {
+                var origFetch = window.fetch;
+                window.fetch = function (input, init) {
+                    try {
+                        var url = (typeof input === 'string') ? input : ((input && input.url) || '');
+                        var method = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+                        if (method === 'POST' && sameOrigin(url)) {
+                            init = init || {};
+                            var headers = new Headers(init.headers || undefined);
+                            if (!headers.has('X-CSRF-Token')) {
+                                headers.set('X-CSRF-Token', csrf_token);
+                            }
+                            init.headers = headers;
+                        }
+                    } catch (e) { /* nunca bloquear o pedido */ }
+                    return origFetch.call(this, input, init);
+                };
+            }
+            var origOpen = XMLHttpRequest.prototype.open;
+            var origSend = XMLHttpRequest.prototype.send;
+            XMLHttpRequest.prototype.open = function (method, url) {
+                this.__csrfMethod = String(method || 'GET').toUpperCase();
+                this.__csrfUrl = String(url || '');
+                return origOpen.apply(this, arguments);
+            };
+            XMLHttpRequest.prototype.send = function () {
+                try {
+                    if (this.__csrfMethod === 'POST' && sameOrigin(this.__csrfUrl)) {
+                        this.setRequestHeader('X-CSRF-Token', csrf_token);
+                    }
+                } catch (e) { /* header ja definido */ }
+                return origSend.apply(this, arguments);
+            };
+        })();
+
+
         var game_data = {
             "player": {
                 "id": "<?= $user['id'] ?? 0 ?>",
@@ -299,7 +344,7 @@ $iron_s = $iron_s ?? 0;
 
         .arrowLeft:hover,
         .arrowRight:hover {
-            background-position: left top !important;
+            background-position: center center !important;
         }
     </style>
 </head>

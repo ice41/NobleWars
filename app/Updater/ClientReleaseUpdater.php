@@ -191,30 +191,46 @@ class ClientReleaseUpdater
 
     /**
      * Verifica se há atualização. Devolve:
-     *   ['installed','available','has_update','release','assets']
+     *   ['installed','available','has_update','release','assets','asset_problem']
+     *
+     * 'asset_problem' é null quando os 3 assets estão presentes; caso contrário
+     * traz uma mensagem pronta a mostrar ao administrador a explicar o que
+     * falta na release (ex.: "a release existe mas não tem assets anexados").
      */
     public function check(): array
     {
         $installed = $this->installedVersion();
         $release = $this->latestRelease();
         $available = $release['tag_name'] ?? null;
+        $assets = $this->resolveAssets($release);
         return [
-            'installed'  => $installed,
-            'available'  => $available,
-            'has_update' => $available !== null && $this->isNewer((string) $available, $installed),
-            'release'    => $release,
-            'assets'     => $this->resolveAssets($release),
+            'installed'     => $installed,
+            'available'     => $available,
+            'has_update'    => $available !== null && $this->isNewer((string) $available, $installed),
+            'release'       => $release,
+            'assets'        => $assets,
+            'asset_problem' => $this->assetProblem($release),
         ];
     }
 
     /** Encontra os 3 assets (tar.gz, manifest, signature) de uma release. */
     public function resolveAssets(?array $release): ?array
     {
+        $out = $this->scanAssets($release);
+        return ($out['tarball'] && $out['manifest'] && $out['signature']) ? $out : null;
+    }
+
+    /**
+     * Varre os assets da release devolvendo sempre os 3 lugares (com null nos
+     * que faltam), para se poder dizer exatamente o que está em falta.
+     */
+    private function scanAssets(?array $release): array
+    {
+        $out = ['tarball' => null, 'manifest' => null, 'signature' => null];
         if (!$release || empty($release['assets']) || !is_array($release['assets'])) {
-            return null;
+            return $out;
         }
         $prefix = preg_quote($this->cfg['asset_prefix'], '/');
-        $out = ['tarball' => null, 'manifest' => null, 'signature' => null];
         foreach ($release['assets'] as $a) {
             $name = $a['name'] ?? '';
             $dl   = $a['browser_download_url'] ?? '';
@@ -229,7 +245,42 @@ class ClientReleaseUpdater
                 $out['signature'] = ['name' => $name, 'url' => $dl];
             }
         }
-        return ($out['tarball'] && $out['manifest'] && $out['signature']) ? $out : null;
+        return $out;
+    }
+
+    /**
+     * Explica o que falta nos assets da release. Devolve null se estiver tudo OK.
+     *
+     * Distingue os casos que o administrador precisa de ver no ecrã:
+     *   - não há release nenhuma;
+     *   - a release existe mas não tem QUALQUER asset (o caso mais comum:
+     *     a Release foi publicada sem anexar os ficheiros do build);
+     *   - faltam apenas alguns assets.
+     */
+    public function assetProblem(?array $release): ?string
+    {
+        $tag = is_array($release) ? ($release['tag_name'] ?? null) : null;
+        if ($tag === null) {
+            return 'Não existe nenhuma release publicada no repositório ' . $this->cfg['github_repo'] . '.';
+        }
+
+        $assets = $this->scanAssets($release);
+        if ($assets['tarball'] && $assets['manifest'] && $assets['signature']) {
+            return null;
+        }
+
+        if (!$release || empty($release['assets']) || !is_array($release['assets'])) {
+            return 'A release "' . $tag . '" existe mas não tem assets anexados. '
+                . 'Anexa os 3 ficheiros gerados por scratch/build_client_release.php '
+                . '(tar.gz + manifest.json + manifest.sig) à Release no GitHub.';
+        }
+
+        $missing = [];
+        if (!$assets['tarball'])   { $missing[] = '.tar.gz'; }
+        if (!$assets['manifest'])  { $missing[] = '.manifest.json'; }
+        if (!$assets['signature']) { $missing[] = '.manifest.sig'; }
+
+        return 'A release "' . $tag . '" tem assets incompletos — falta: ' . implode(', ', $missing) . '.';
     }
 
     // ========================================================
@@ -301,14 +352,22 @@ class ClientReleaseUpdater
      */
     public function downloadAndStage(): array
     {
+        // A ação é explícita (admin carregou no botão) e o pacote pode ter
+        // centenas de MB: sem isto, o max_execution_time do PHP mata o pedido a
+        // meio do download e o admin vê um erro sem explicação.
+        if (function_exists('set_time_limit')) {
+            @set_time_limit(0);
+        }
+
         $check = $this->check();
         $assets = $check['assets'];
         if ($assets === null) {
-            return $this->fail('Sem release com assets válidos (tar.gz + manifest + assinatura).');
+            return $this->fail($check['asset_problem']
+                ?? 'Sem release com assets válidos (tar.gz + manifest + assinatura).');
         }
 
-        $manifestJson = $this->httpGet($assets['manifest']['url'], $this->assetHeaders());
-        $signatureB64 = $this->httpGet($assets['signature']['url'], $this->assetHeaders());
+        $manifestJson = $this->httpGet($assets['manifest']['url'], $this->assetHeaders(), 0, 120);
+        $signatureB64 = $this->httpGet($assets['signature']['url'], $this->assetHeaders(), 0, 120);
         if ($manifestJson === null || $signatureB64 === null) {
             return $this->fail('Falha ao descarregar o manifest ou a assinatura.');
         }
@@ -331,7 +390,9 @@ class ClientReleaseUpdater
             return $this->fail('Não foi possível criar pasta temporária.');
         }
         $tarPath = $dir . '/package.tar.gz';
-        $bytes = $this->httpGet($assets['tarball']['url'], $this->assetHeaders(), $this->cfg['max_bytes']);
+        // 15 min para o tar.gz (o pacote pode ter >100 MB) — antes eram 60 s, o
+        // que abortava o download em alojamentos mais lentos.
+        $bytes = $this->httpGet($assets['tarball']['url'], $this->assetHeaders(), $this->cfg['max_bytes'], 900);
         if ($bytes === null) {
             return $this->fail('Falha ao descarregar o pacote.');
         }
@@ -556,9 +617,10 @@ class ClientReleaseUpdater
 
     /**
      * GET HTTPS simples (curl se existir, senão stream).
+     * @param int $timeout Segundos para a transferência completa.
      * @return string|null Corpo, ou null em erro.
      */
-    private function httpGet(string $url, array $headers = [], int $maxBytes = 0)
+    private function httpGet(string $url, array $headers = [], int $maxBytes = 0, int $timeout = 60)
     {
         if ($this->fetcher !== null) {
             $body = ($this->fetcher)($url, $headers);
@@ -577,23 +639,36 @@ class ClientReleaseUpdater
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_FOLLOWLOCATION => true,
                 CURLOPT_MAXREDIRS => 3,
-                CURLOPT_TIMEOUT => 60,
+                CURLOPT_TIMEOUT => $timeout,
+                CURLOPT_CONNECTTIMEOUT => 20,
+                // Aborta só se a transferência estagnar de verdade (evita ficar
+                // pendurado 15 min num servidor morto, mas tolera links lentos).
+                CURLOPT_LOW_SPEED_LIMIT => 1024,
+                CURLOPT_LOW_SPEED_TIME => 60,
                 CURLOPT_HTTPHEADER => $headers,
             ]);
             $body = curl_exec($ch);
             $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
             curl_close($ch);
-            if ($body === false || $code < 200 || $code >= 300) {
+            if ($body !== false && $code >= 200 && $code < 300) {
+                return $body;
+            }
+            // Código 0 = erro de TRANSPORTE, não resposta do servidor. O caso
+            // mais comum é o curl não ter CA bundle configurado
+            // (curl.cainfo/openssl.cafile em falta) — sobretudo em Windows/WAMP.
+            // Sem este fallback o updater devolvia null e o admin dizia
+            // "Não existe nenhuma release" mesmo havendo release. Uma resposta
+            // HTTP real (404/403/...) devolve-se como null, sem repetir o pedido.
+            if ($code > 0) {
                 return null;
             }
-            return $body;
         }
 
         $ctx = stream_context_create([
             'http' => [
                 'method' => 'GET',
                 'header' => implode("\r\n", $headers),
-                'timeout' => 60,
+                'timeout' => $timeout,
                 'ignore_errors' => false,
             ],
         ]);

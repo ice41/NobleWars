@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'resource_wood' => 'Kaynak üretimi',
+    'resource_clay' => 'Kaynak üretimi',
+    'resource_iron' => 'Kaynak üretimi',
+    'recruitment' => 'Asker yetiştirme hızı',
+    'attack' => 'Saldırı gücü',
+    'defense' => 'Savunma gücü',
+    'luck' => 'Şans',
+    'population' => 'Nüfus kapasitesi',
+    'coin_cost' => 'Daha düşük para maliyeti',
+    'cargo' => 'Taşıma kapasitesi',
+    'resource_wood_desc' => 'kaynak üretiminde artış',
+    'resource_clay_desc' => 'kaynak üretiminde artış',
+    'resource_iron_desc' => 'kaynak üretiminde artış',
+    'recruitment_desc' => 'asker yetiştirme hızı',
+    'attack_desc' => 'saldırı gücü',
+    'defense_desc' => 'savunma gücü',
+    'luck_desc' => 'şans',
+    'population_desc' => 'nüfus kapasitesi',
+    'coin_cost_desc' => 'daha düşük para maliyeti',
+    'cargo_desc' => 'taşıma kapasitesi',
+    'not_own_flag' => 'Bu bayrağa sahip değilsiniz.',
+    'offer_not_found' => 'Teklif bulunamadı.',
+    'not_own_requested' => 'İstenen bayrağa sahip değilsiniz.',
+    'other_not_own_offered' => 'Diğer oyuncu artık sunulan bayrağa sahip değil.',
+];

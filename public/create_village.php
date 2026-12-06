@@ -13,6 +13,8 @@ require_once __DIR__ . '/../app/bootstrap_public.php';
 
 // Configuração
 require_once(__DIR__ . '/configs/config.php');
+// Configuração do mundo (velocidades, nobreza, alianças, modo dormir, ...)
+require_once(__DIR__ . '/modelo/lib/config.php');
 
 use App\Core\Database;
 use App\Models\SessionModel;
@@ -105,7 +107,20 @@ try {
         ];
     }
 
-    $langManager->setTranslations($currentLocale, 'create_village', $fallbackData);
+    // Juntar o ficheiro de idioma (se existir) aos fallbacks: setTranslations()
+    // marca o grupo como já carregado, por isso uma chave que não esteja no
+    // fallback nunca chegava a ser lida de app/Languages/<locale>/create_village.php.
+    $cvLocaleDir = str_replace('-', '_', (string) $currentLocale);
+    $cvFileData = [];
+    $cvLangFile = __DIR__ . '/../app/Languages/' . $cvLocaleDir . '/create_village.php';
+    if (is_file($cvLangFile)) {
+        $cvLoaded = include $cvLangFile;
+        if (is_array($cvLoaded)) {
+            $cvFileData = $cvLoaded;
+        }
+    }
+
+    $langManager->setTranslations($currentLocale, 'create_village', array_merge($fallbackData, $cvFileData));
 } catch (\Exception $e) {
     // Silently fall back to standard helper lookup if injection fails
 }
@@ -155,27 +170,7 @@ if (!$user) {
         // Prosseguir caso a tabela users ainda não esteja pronta ou ocorra erro
     }
 
-    try {
-        $db->query("CREATE TABLE IF NOT EXISTS `twozenie_osady` (
-          `id` int(11) NOT NULL AUTO_INCREMENT,
-          `okrag` int(11) NOT NULL DEFAULT '1',
-          `osad_na_okragu` int(11) NOT NULL DEFAULT '0',
-          `suma_wiosek` int(11) NOT NULL DEFAULT '0',
-          PRIMARY KEY (`id`)
-        ) ENGINE=MyISAM DEFAULT CHARSET=utf8;");
-    } catch (\Exception $e) {
-        // Silently ignore if CREATE permission is denied or if table already exists
-    }
-
-    try {
-        // Initialize if empty
-        $check = $db->query("SELECT COUNT(*) FROM twozenie_osady")->fetchColumn();
-        if ($check === 0) {
-            $db->query("INSERT INTO twozenie_osady (okrag, osad_na_okragu, suma_wiosek) VALUES (1, 0, 0)");
-        }
-    } catch (\Exception $e) {
-        // Silently ignore if table does not exist or has issues
-    }
+    (new \App\Services\RadialMapPlacer($db))->ensureVillageTable();
 
 // Helper functions ported from original functions.php
 
@@ -188,74 +183,8 @@ function przydziel_osadzie_kontynent($x, $y)
 
 function getrandomxyforcircle($db, $radius, $direction)
 {
-    if ($radius > 703) {
-        $radius = 703;
-    }
-
-    /*
-    Directions:
-    NE (Nord-East) -> OW (Original: OW?) -> 270-360 deg
-    NW (Nord-West) -> OZ (Original: OZ?) -> 180-270 deg
-    SE (South-East) -> PW (Original: PW?) -> 0-90 deg
-    SW (South-West) -> PZ (Original: PZ?) -> 90-180 deg
-    R -> Random
-    */
-
-    $directions = ['NE', 'NW', 'SE', 'SW', 'R'];
-    if (!in_array($direction, $directions)) {
-        $direction = 'R';
-    }
-
-    $c = 1;
-    for ($i = 1; $i <= $c; $i++) {
-        if ($direction === 'SE') { // PW
-            $los = mt_rand(0, 90000);
-        } elseif ($direction === 'SW') { // PZ
-            $los = mt_rand(90001, 180000);
-        } elseif ($direction === 'NW') { // OZ
-            $los = mt_rand(180001, 270000);
-        } elseif ($direction === 'NE') { // OW
-            $los = mt_rand(270001, 360000);
-        } else { // R
-            $los = mt_rand(0, 360000);
-        }
-
-        $los /= 1000;
-        // 550|500 center offset? Original: 550, 500. Let's stick to 500|500 for true center if map is 1000x1000
-        // But original used 550|500. Let's use 500|500 to be safe and centered.
-        $x = round(cos($los * M_PI / 180) * $radius) + 500;
-        $y = round(sin($los * M_PI / 180) * $radius) + 500;
-
-        $x += mt_rand(-6, 6);
-        $y += mt_rand(-6, 6);
-
-        if ($x > 999 || $y > 999 || $x < 0 || $y < 0) {
-            if ($c < 4000) {
-                $c += 1;
-                $db->query("UPDATE `twozenie_osady` SET `osad_na_okragu` = `osad_na_okragu` + 1");
-            }
-        } else {
-            $cnt = $db->query("SELECT COUNT(id) FROM `villages` WHERE `x` = '$x' AND `y` = '$y'")->fetchColumn();
-            if ($cnt > 0) {
-                if ($c < 4500) {
-                    $c += 1;
-                }
-            } else {
-                // Check for 'decoration' (bushes/obstacles)
-                $cntdecoration = $db->query("SELECT COUNT(*) FROM `decoration` WHERE `x` = '$x' AND `y` = '$y'")->fetchColumn();
-
-                if ($cntdecoration > 0) {
-                    if ($c < 4500) {
-                        $c += 1;
-                    }
-                } else {
-                    $db->query("UPDATE `twozenie_osady` SET `osad_na_okragu` = `osad_na_okragu` + 1");
-                    return [$x, $y];
-                }
-            }
-        }
-    }
-    return null;
+    $placer = new \App\Services\RadialMapPlacer($db);
+    return $placer->nextVillageCoords((string) $direction);
 }
 
 function create_villages($db, $player_id, $count, $direction, $username_override = null, $forceX = null, $forceY = null)
@@ -273,68 +202,62 @@ function create_villages($db, $player_id, $count, $direction, $username_override
         $nazwa = __('create_village.village_of', ['name' => $username_override]);
     }
 
+    $placer = new \App\Services\RadialMapPlacer($db);
+    $placer->ensureVillageTable();
+
     $data = time();
-    $do_tylu = 0;
+    $placed = 0;
 
     for ($i = 1; $i <= $count; $i++) {
-        $create_vg = $db->query("SELECT * FROM `twozenie_osady`")->fetch(\PDO::FETCH_ASSOC);
-
-        // If circle is full (heuristic: villages > radius * 1.75), expand radius
-        if ($create_vg['osad_na_okragu'] > ($create_vg['okrag'] * 1.75) && $create_vg['okrag'] < 705) {
-            $db->query("UPDATE `twozenie_osady` SET `osad_na_okragu` = 0");
-            $db->query("UPDATE `twozenie_osady` SET `okrag` = `okrag` + 1");
-            // Re-fetch
-            $create_vg = $db->query("SELECT * FROM `twozenie_osady`")->fetch(\PDO::FETCH_ASSOC);
+        $coords = null;
+        if ($forceX !== null && $forceY !== null) {
+            $fx = (int) $forceX;
+            $fy = (int) $forceY;
+            $exists = $db->fetchColumn("SELECT id FROM villages WHERE x = ? AND y = ?", [$fx, $fy]);
+            if (!$exists) {
+                $coords = [$fx, $fy];
+                $placer->recordVillageOccupancy($fx, $fy);
+            }
+            $forceX = null;
+            $forceY = null;
+        }
+        if ($coords === null) {
+            $coords = $placer->nextVillageCoords((string) $direction);
         }
 
-        if ($create_vg['okrag'] < 705) {
-            $coords = null;
-            if ($forceX !== null && $forceY !== null) {
-                $exists = $db->query("SELECT id FROM villages WHERE x = " . (int)$forceX . " AND y = " . (int)$forceY)->fetchColumn();
-                if (!$exists) {
-                    $coords = [(int)$forceX, (int)$forceY];
-                }
-            }
-            if ($coords === null) {
-                $coords = getrandomxyforcircle($db, $create_vg['okrag'], $direction);
+        if ($coords && isset($coords[0], $coords[1])) {
+            $continent = (int) przydziel_osadzie_kontynent($coords[0], $coords[1]);
+
+            // Bonus village logic (simplified)
+            $bonus = 0;
+            if ($player_id === -1 && mt_rand(0, 5) === 3) {
+                $bonus = mt_rand(1, 9);
             }
 
-            if ($coords && isset($coords[0]) && isset($coords[1])) {
-                $continent = (int) przydziel_osadzie_kontynent($coords[0], $coords[1]);
+            $db->query(
+                "INSERT INTO villages (x, y, name, continent, userid, create_time, last_prod_aktu, bonus, points, r_wood, r_stone, r_iron,
+                                      main, barracks, stable, garage, church, snob, smith, place, statue, market, wood, stone, iron, farm, storage, hide, wall) 
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, 26, 1000, 1000, 1000,
+                         1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0)",
+                [$coords[0], $coords[1], $nazwa, $continent, $player_id, $data, $data, $bonus]
+            );
 
-                // Bonus village logic (simplified)
-                $bonus = 0;
-                if ($player_id === -1 && mt_rand(0, 5) === 3) {
-                    $bonus = mt_rand(1, 9);
-                }
-
-                $db->query(
-                    "INSERT INTO villages (x, y, name, continent, userid, create_time, last_prod_aktu, bonus, points, r_wood, r_stone, r_iron,
-                                          main, barracks, stable, garage, church, snob, smith, place, statue, market, wood, stone, iron, farm, storage, hide, wall) 
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, 26, 1000, 1000, 1000,
-                             1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0)",
-                    [$coords[0], $coords[1], $nazwa, $continent, $player_id, $data, $data, $bonus]
-                );
-
-                $lastid = $db->lastInsertId();
-                // Initialize unit_place
-                $db->query("INSERT INTO unit_place (villages_from_id, villages_to_id) VALUES (?, ?)", [$lastid, $lastid]);
-
-            } else {
-                $do_tylu++;
-            }
+            $lastid = $db->lastInsertId();
+            // Initialize unit_place
+            $db->query("INSERT INTO unit_place (villages_from_id, villages_to_id) VALUES (?, ?)", [$lastid, $lastid]);
+            $placed++;
+        } else {
+            break;
         }
     }
 
-    $count -= $do_tylu;
-
-    if ($player_id !== -1) {
+    if ($player_id !== -1 && $placed > 0) {
         // Update user stats
-        $db->query("UPDATE `users` SET `villages` = `villages` + $count WHERE `id` = $player_id");
+        $db->query("UPDATE `users` SET `villages` = `villages` + ? WHERE `id` = ?", [$placed, $player_id]);
         // Points update skipped for now, usually handled by build events
     }
 
-    $db->query("UPDATE `twozenie_osady` SET `suma_wiosek` = `suma_wiosek` + $count");
+    $placer->syncVillageRingState();
 }
 
 // Check if they registered via an invite with a pending coordinate, and if so, auto-create the village directly without showing the selection screen
@@ -469,6 +392,136 @@ if (isset($_GET['action']) && $_GET['action'] === 'create' && isset($_POST['dire
     exit;
 }
 ?>
+<?php
+// ---------------------------------------------------------------
+// Informações do mundo - mostradas ANTES de escolher o local
+// (valores lidos de app/Config/Worlds/<mundo>.php)
+// ---------------------------------------------------------------
+$wi_active = __('create_village.world_info_active');
+$wi_inactive = __('create_village.world_info_inactive');
+$wi_flag = function ($flag) use ($wi_active, $wi_inactive) {
+    return !empty($flag) ? $wi_active : $wi_inactive;
+};
+
+$world_info_rows = [];
+
+// --- Mundo ---
+$world_info_rows[] = [__('create_village.world_info_section_world'), null];
+$world_info_rows[] = [
+    __('create_village.world_info_status'),
+    !empty($config['is_closed']) ? __('create_village.world_info_closed') : __('create_village.world_info_open'),
+];
+$world_info_rows[] = [
+    __('create_village.world_info_speed'),
+    (int) ($config['speed'] ?? 1) . 'x',
+];
+
+$unit_speed = (float) ($config['movement_speed'] ?? 1);
+$world_info_rows[] = [
+    __('create_village.world_info_unit_speed'),
+    rtrim(rtrim(number_format($unit_speed, 2, '.', ''), '0'), '.') . 'x',
+];
+
+if (!empty($config['morale_active'])) {
+    $min_moral = (int) ($config['min_moral'] ?? 0);
+    $world_info_rows[] = [
+        __('create_village.world_info_moral'),
+        $min_moral > 0
+            ? __('create_village.world_info_moral_with_min', ['min' => $min_moral])
+            : $wi_active,
+    ];
+} else {
+    $world_info_rows[] = [__('create_village.world_info_moral'), $wi_inactive];
+}
+
+if (!empty($config['night_bonus'])) {
+    $world_info_rows[] = [
+        __('create_village.world_info_sleep'),
+        __('create_village.world_info_sleep_range', [
+            'start' => sprintf('%02d:00', (int) ($config['night_bonus_start'] ?? 22)),
+            'end' => sprintf('%02d:00', (int) ($config['night_bonus_end'] ?? 8)),
+        ]),
+    ];
+} else {
+    $world_info_rows[] = [__('create_village.world_info_sleep'), $wi_inactive];
+}
+
+$start_hours = round(((int) ($config['noob_protection'] ?? 0)) / 60, 1);
+if ($start_hours > 0) {
+    $world_info_rows[] = [
+        __('create_village.world_info_start_hours'),
+        rtrim(rtrim(number_format($start_hours, 1, '.', ''), '0'), '.') . ' h',
+    ];
+}
+
+if (isset($config['dealer_time'])) {
+    $world_info_rows[] = [__('create_village.world_info_dealer_time'), (int) $config['dealer_time'] . ' min'];
+}
+
+if (isset($config['cancel_movement'])) {
+    $world_info_rows[] = [__('create_village.world_info_cancel_movement'), (int) $config['cancel_movement'] . ' min'];
+}
+
+if (isset($config['villages_on_start'])) {
+    $world_info_rows[] = [__('create_village.world_info_villages_on_start'), (int) $config['villages_on_start']];
+}
+
+if (isset($config['barbarian_villages_per_player'])) {
+    $world_info_rows[] = [__('create_village.world_info_barbarians_per_player'), (int) $config['barbarian_villages_per_player']];
+}
+
+// --- Combate e nobreza ---
+$world_info_rows[] = [__('create_village.world_info_section_combat'), null];
+$world_info_rows[] = [
+    __('create_village.world_info_academy'),
+    ((int) ($config['noble_style'] ?? 0) === 1)
+        ? __('create_village.world_info_academy_coins')
+        : __('create_village.world_info_academy_packages'),
+];
+
+if (isset($config['snob_range'])) {
+    $world_info_rows[] = [
+        __('create_village.world_info_noble_range'),
+        (int) $config['snob_range'] . ' ' . __('create_village.world_info_fields'),
+    ];
+}
+
+$world_info_rows[] = [__('create_village.world_info_archers'), $wi_flag($config['archer'] ?? false)];
+$world_info_rows[] = [__('create_village.world_info_church'), $wi_flag($config['church'] ?? false)];
+$world_info_rows[] = [__('create_village.world_info_watchtower'), $wi_flag($config['watchtower'] ?? false)];
+
+if (!empty($config['paladin_enabled'])) {
+    $statue_text = !empty($config['paladin_bonus'])
+        ? __('create_village.world_info_statue_paladin_weapons')
+        : __('create_village.world_info_statue_paladin');
+} else {
+    $statue_text = $wi_inactive;
+}
+$world_info_rows[] = [__('create_village.world_info_statue'), $statue_text];
+
+// --- Funcionalidades ---
+$world_info_rows[] = [__('create_village.world_info_section_features'), null];
+$world_info_rows[] = [
+    __('create_village.world_info_tribe'),
+    $wi_flag($config['create_ally'] ?? false),
+];
+
+if (isset($config['ally_limit'])) {
+    $world_info_rows[] = [__('create_village.world_info_tribe_limit'), (int) $config['ally_limit']];
+}
+
+if (isset($config['ally_invite'])) {
+    $world_info_rows[] = [__('create_village.world_info_invites'), $wi_flag($config['ally_invite'])];
+}
+
+$world_info_rows[] = [__('create_village.world_info_awards'), $wi_flag($config['awards'] ?? false)];
+$world_info_rows[] = [__('create_village.world_info_premium'), $wi_flag($config['premium'] ?? false)];
+$world_info_rows[] = [__('create_village.world_info_flags'), $wi_flag($config['flags_enabled'] ?? false)];
+$world_info_rows[] = [__('create_village.world_info_inventory'), $wi_flag($config['inventory_enabled'] ?? false)];
+$world_info_rows[] = [__('create_village.world_info_daily_bonus'), $wi_flag($config['daily_bonus_enabled'] ?? false)];
+$world_info_rows[] = [__('create_village.world_info_questlog'), $wi_flag($config['questlog_enabled'] ?? false)];
+$world_info_rows[] = [__('create_village.world_info_theater'), $wi_flag($config['theater_enabled'] ?? false)];
+?>
 <!DOCTYPE html
     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -530,6 +583,30 @@ if (isset($_GET['action']) && $_GET['action'] === 'create' && isset($_POST['dire
                             </div>
                         <?php endif; ?>
 
+                        <?php if (($_GET['step'] ?? '') !== 'place'): ?>
+                            <!-- Info do mundo antes de escolher o local -->
+                            <p class="cv-subtitle"><?= __('create_village.world_info_title') ?></p>
+
+                            <table class="vis" style="width: 100%; margin: 0 auto 16px; border-collapse: collapse;">
+                                <tbody>
+                                    <?php foreach ($world_info_rows as $wi_row): ?>
+                                    <?php if (!isset($wi_row[1])): ?>
+                                        <tr>
+                                            <th colspan="2" style="text-align: left; padding: 10px 8px 4px; border-bottom: 1px solid rgba(125, 81, 15, 0.45);"><?= htmlspecialchars((string) $wi_row[0]) ?></th>
+                                        </tr>
+                                    <?php else: ?>
+                                        <tr>
+                                            <td style="text-align: left; padding: 5px 8px; width: 55%; border-bottom: 1px solid rgba(125, 81, 15, 0.25);"><?= htmlspecialchars((string) $wi_row[0]) ?></td>
+                                            <td style="text-align: left; padding: 5px 8px; border-bottom: 1px solid rgba(125, 81, 15, 0.25);"><strong><?= htmlspecialchars((string) $wi_row[1]) ?></strong></td>
+                                        </tr>
+                                    <?php endif; ?>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+
+                            <input type="button" value="<?= __('create_village.world_info_continue') ?>" class="cv-btn"
+                                onclick="window.location.href='<?= htmlspecialchars(get_world_url($server, 'create_village.php?step=place')) ?>';" />
+                        <?php else: ?>
                         <p class="cv-subtitle"><?= __('create_village.question') ?></p>
 
                         <form action="<?= htmlspecialchars(get_world_url($server, 'create_village.php?action=create')) ?>" method="post">
@@ -566,6 +643,8 @@ if (isset($_GET['action']) && $_GET['action'] === 'create' && isset($_POST['dire
 
                             <input type="submit" value="<?= __('create_village.submit') ?>" class="cv-btn" />
                         </form>
+
+                        <?php endif; ?>
 
                     </div><!-- /cv-card -->
 

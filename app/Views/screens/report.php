@@ -14,16 +14,7 @@ $modes = [
 <table>
     <tr>
         <td valign="top">
-            <table class="vis" width="100">
-                <?php foreach ($modes as $key => $label): ?>
-                    <tr>
-                        <td class="<?= $mode === $key ? 'selected' : '' ?>" width="120">
-                            <a
-                                href="game.php?village=<?= $village['id'] ?>&screen=report&mode=<?= $key ?>"><?= $label ?></a>
-                        </td>
-                    </tr>
-                <?php endforeach; ?>
-            </table>
+            <?php include __DIR__ . '/../components/report_menu.php'; ?>
         </td>
         <td valign="top" width="100%">
             <?php if ($mode === 'view' && isset($report)): ?>
@@ -545,7 +536,7 @@ $modes = [
                     <?php endif; ?>
                     <br>
                 <?php elseif ($report['type'] === 'attack'): ?>
-                    <table width="462" style="border: 1px solid #7D510F; margin: 0 auto;">
+                    <table width="100%" style="border: 1px solid #7D510F; margin: 0 auto;">
                         <tr>
                             <td style="padding:0;">
                                 <h3 style="text-align: center; margin: 10px 0; color: #7D510F;">
@@ -989,14 +980,14 @@ $modes = [
 
                 <?php elseif ($report['type'] === 'support'): ?>
                     <!-- Support Report Content -->
-                    <table width="462" style="border: 1px solid #7D510F; margin: 0 auto;">
+                    <table width="100%" style="border: 1px solid #7D510F; margin: 0 auto;">
                         <tr>
                             <td style="padding:0;">
                                 <h3 style="padding: 10px; margin: 0;"><?= __('screens.report.support_arrived') ?></h3>
 
                                 <div class="report_image"
-                                    style="width: 100%; margin: 0; border-top: 1px solid #7D510F; border-bottom: 1px solid #7D510F; background: url('graphic/reports/support_arrives.jpg') center center no-repeat; background-size: cover; min-height: 150px;">
-                                    <div class="report_transparent_overlay" style="padding: 10px;">
+                                    style="width: 100%; margin: 0; border-top: 1px solid #7D510F; border-bottom: 1px solid #7D510F; background: url('graphic/reports/support_arrives.jpg') center center no-repeat; background-size: cover; min-height: 150px; position: relative; overflow: hidden;">
+                                    <div class="report_transparent_overlay" style="left: 0; right: 0; width: auto; padding: 10px; margin: 0; box-sizing: border-box;">
                                         <!-- Transparent overlay for readability -->
                                     </div>
                                 </div>
@@ -1067,14 +1058,14 @@ $modes = [
 
                 <?php elseif ($report['type'] === 'support_back'): ?>
                     <!-- Support Withdrawal Report Content -->
-                    <table width="462" style="border: 1px solid #7D510F; margin: 0 auto;">
+                    <table width="100%" style="border: 1px solid #7D510F; margin: 0 auto;">
                         <tr>
                             <td style="padding:0;">
                                 <h3 style="padding: 10px; margin: 0;"><?= __('screens.report.support_withdrawn') ?></h3>
 
                                 <div class="report_image"
-                                    style="width: 100%; margin: 0; border-top: 1px solid #7D510F; border-bottom: 1px solid #7D510F; background: url('graphic/reports/support_arrives.jpg') center center no-repeat; background-size: cover; min-height: 150px;">
-                                    <div class="report_transparent_overlay" style="padding: 10px;">
+                                    style="width: 100%; margin: 0; border-top: 1px solid #7D510F; border-bottom: 1px solid #7D510F; background: url('graphic/reports/support_arrives.jpg') center center no-repeat; background-size: cover; min-height: 150px; position: relative; overflow: hidden;">
+                                    <div class="report_transparent_overlay" style="left: 0; right: 0; width: auto; padding: 10px; margin: 0; box-sizing: border-box;">
                                         <!-- Transparent overlay for readability -->
                                     </div>
                                 </div>
@@ -1252,6 +1243,11 @@ $modes = [
                                 if (isset($r['type']) && $r['type'] === 'support') {
                                     $icon = 'brown.png';
                                 }
+                                // Retirada de apoio / regresso de tropas (relatorio gravado sem title_image)
+                                elseif (isset($r['type']) && in_array($r['type'], ['support_back', 'back', 'return', 'cancel'], true)) {
+                                    $icon = 'graphic/command/back.png';
+                                    $is_direct_path = true;
+                                }
                                 // Check if this is a trade report
                                 elseif (isset($r['type']) && $r['type'] === 'trade') {
                                     $icon = 'graphic/command/report_trade.webp';
@@ -1355,7 +1351,7 @@ $modes = [
                                 <?= $r['title'] ?>
                             </a>
                             <?php if ($r['is_new']): ?>
-                                <span class="new_report_label" style="display:none">(<?= __('screens.report.new_report') ?>)</span>
+                                <span class="new_report_label">(<?= __('screens.report.new_report') ?>)</span>
                             <?php endif; ?>
                         </td>
                         <td><?= date('d/m/Y H:i', $r['time']) ?></td>

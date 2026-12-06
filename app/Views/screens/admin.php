@@ -83,7 +83,7 @@ $current_mode = $_GET['mode'] ?? 'index';
                     <i class="fas fa-sign-out-alt"></i> <?= __('admin.menu.logout') ?>
                 </a>
             <?php else: ?>
-                <a href="game.php?village=<?= $village['id'] ?>&screen=overview" class="admin-nav-item">
+                <a href="game.php?village=<?= $village['id'] ?? ($_GET['village'] ?? 0) ?>&screen=overview" class="admin-nav-item">
                     <i class="fas fa-arrow-left"></i> <?= __('admin.login.back_to_game') ?>
                 </a>
             <?php endif; ?>

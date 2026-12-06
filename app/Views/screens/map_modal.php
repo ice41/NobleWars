@@ -16,16 +16,16 @@ if (!isset($target) || !is_array($target)) {
 ?>
 
 <!-- Map Context Menu -->
-<div id="map_context_menu" style="display: none; position: fixed; z-index: 10000; width: 120px; height: 120px;">
-    <a id="mp_info" href="#" class="mp" style="position: absolute; width: 24px; height: 24px; background-image: url('graphic/icons/icons_context.png'); display: block; background-position: -144px 0px;"></a>
-    <a id="mp_att" href="#" class="mp" style="position: absolute; width: 24px; height: 24px; background-image: url('graphic/icons/icons_context.png'); display: block; background-position: -24px 0px;"></a>
-    <a id="mp_res" href="#" class="mp" style="position: absolute; width: 24px; height: 24px; background-image: url('graphic/icons/icons_context.png'); display: block; background-position: 0px 0px;"></a>
+<div id="map_context_menu" style="display: none; position: fixed; z-index: 10000; width: 88px; height: 92px;">
+    <a id="mp_att" href="#" class="mp" style="position: absolute; width: 24px; height: 24px; background-image: url('graphic/map_dark/icons_context.png'); display: block; background-position: -24px 0px;"></a>
+    <a id="mp_info" href="#" class="mp" style="position: absolute; width: 24px; height: 24px; background-image: url('graphic/map_dark/icons_context.png'); display: block; background-position: -120px 0px;"></a>
+    <a id="mp_res" href="#" class="mp" style="position: absolute; width: 24px; height: 24px; background-image: url('graphic/map_dark/icons_context.png'); display: block; background-position: 0px 0px;"></a>
+    <a id="mp_mail" href="#" class="mp" style="position: absolute; width: 24px; height: 24px; background-image: url('graphic/map_dark/icons_context.png'); display: block; background-position: -96px 0px;"></a>
     <a id="mp_farm_a" href="#" class="mp"
-        style="position: absolute; width: 24px; height: 24px; background-image: url('graphic/icons/icons_context.png'); display: block; background-position: -264px 0px;<?= !$has_farm_assistant ? ' opacity: 0.4; cursor: not-allowed;' : '' ?>"></a>
+        style="position: absolute; width: 24px; height: 24px; background-image: url('graphic/map_dark/icons_context.png'); display: block; background-position: -264px 0px;<?= !$has_farm_assistant ? ' opacity: 0.4; cursor: not-allowed;' : '' ?>"></a>
     <a id="mp_farm_b" href="#" class="mp"
-        style="position: absolute; width: 24px; height: 24px; background-image: url('graphic/icons/icons_context.png'); display: block; background-position: -288px 0px;<?= !$has_farm_assistant ? ' opacity: 0.4; cursor: not-allowed;' : '' ?>"></a>
+        style="position: absolute; width: 24px; height: 24px; background-image: url('graphic/map_dark/icons_context.png'); display: block; background-position: -288px 0px;<?= !$has_farm_assistant ? ' opacity: 0.4; cursor: not-allowed;' : '' ?>"></a>
 </div>
-
 <!-- Attack Modal -->
 <div id="attack_modal_overlay" style="display: none;" onclick="closeAttackModal(event)">
     <div id="attack_modal" onclick="event.stopPropagation()">
@@ -318,10 +318,11 @@ if (!isset($target) || !is_array($target)) {
         var rect = target.getBoundingClientRect();
 
         // Ensure the menu stays inside the viewport (menu is position:fixed, so use viewport coords)
-        var menuW = menu.offsetWidth || 120;
-        var menuH = menu.offsetHeight || 120;
-        var left = rect.left - 48;
-        var top = rect.top - 40;
+        var menuW = menu.offsetWidth || 88;
+        var menuH = menu.offsetHeight || 92;
+        var ringH = 60; // altura do anel (4 icones) para centrar na aldeia
+        var left = rect.left + rect.width / 2 - menuW / 2;
+        var top = rect.top + rect.height / 2 - ringH / 2;
         var maxLeft = window.innerWidth - menuW - 10;
         var maxTop = window.innerHeight - menuH - 10;
         left = Math.max(10, Math.min(maxLeft, left));
@@ -371,6 +372,14 @@ if (!isset($target) || !is_array($target)) {
             return false;
         };
         document.getElementById('mp_att').href = "#";
+
+        // Messages (write to the village owner)
+        var mailLink = document.getElementById('mp_mail');
+        if (mailLink) {
+            var ownerName = (target.dataset && target.dataset.vowner) ? target.dataset.vowner : '';
+            mailLink.href = "game.php?village=<?= $village['id'] ?>&screen=mail&mode=new"
+                + (ownerName ? '&to=' + encodeURIComponent(ownerName) : '');
+        }
 
         // Resources (Market)
         document.getElementById('mp_res').href = "game.php?village=<?= $village['id'] ?>&screen=market&mode=send&target=" + villageId;
@@ -586,6 +595,11 @@ if (!isset($target) || !is_array($target)) {
         window.isMultiAttack = true;
         document.getElementById('single_attack_ui').style.display = 'none';
         document.getElementById('multi_attack_ui').style.display = 'block';
+        // A linha #1 ja representa o ataque configurado no ecra anterior,
+        // por isso ao clicar em "Adicionar novo ataque" criamos logo a #2.
+        if (document.querySelectorAll('#multi_attack_rows .attack_row').length < 2) {
+            addMultiAttackRow();
+        }
         updateMultiAttackTotals();
     }
 

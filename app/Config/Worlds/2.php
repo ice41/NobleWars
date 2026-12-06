@@ -426,12 +426,4 @@ return array(
     'color' => 'red'
   ),
 
-  // ============================================
-  // CÓDIGOS PREMIUM (exemplo)
-  // ============================================
-  'kod' => array(
-    '1' => array('numer' => 'XXXXX', 'tresc' => 'XXXXXXX', 'zl' => 'X,XX'),
-    '2' => array('numer' => 'XXXXX', 'tresc' => 'XXXXXXX', 'zl' => 'X,XX'),
-    '3' => array('numer' => 'XXXXX', 'tresc' => 'XXXXXXX', 'zl' => 'XX,XX'),
-  ),
 );

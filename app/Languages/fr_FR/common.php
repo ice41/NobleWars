@@ -4,6 +4,8 @@
  * French (FR) - Common Interface Translations
  */
 return [
+    'active' => 'Actif',
+    'inactive' => 'Inactif',
     // Common actions
     'save' => 'Enregistrer',
     'cancel' => 'Annuler',

@@ -28,6 +28,7 @@
                             'es_ES' => ['name' => 'Español', 'flag' => 'es.png'],
                             'pl_PL' => ['name' => 'Polski', 'flag' => 'pl.png'],
                             'fr_FR' => ['name' => 'Français', 'flag' => 'fr.png'],
+                            'tr_TR' => ['name' => 'Türkçe', 'flag' => 'tr.png'],
                         ];
                         $current = current_locale();
                         ?>

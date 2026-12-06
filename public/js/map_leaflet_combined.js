@@ -1051,6 +1051,12 @@ class JSMapSystem {
         }
     }
 
+    _t(key, fallback) {
+        const dict = window.MAP_TOOLTIP_I18N || {};
+        const value = dict[key];
+        return (typeof value === 'string' && value !== '') ? value : fallback;
+    }
+
     _renderTooltipBasic(el, v, wx, wy) {
         const continent = v.continent || '';
         const pts = v.points ? v.points.toLocaleString() : '0';
@@ -1059,11 +1065,11 @@ class JSMapSystem {
         el.innerHTML = `
 <div class="tip-header">${v.name} (${wx}|${wy}) ${continent}</div>
 <table>
-  <tr><td class="tip-lbl">Pontos:</td><td>${pts}</td></tr>
-  <tr><td class="tip-lbl">Proprietário:</td><td>${player}</td></tr>
-  <tr><td class="tip-lbl">Tribo:</td><td>${tribe}</td></tr>
-  <tr id="tip-moral-row"><td class="tip-lbl">Moral:</td><td id="tip-moral">...</td></tr>
-  <tr id="tip-bonus-row" style="display: none;"><td class="tip-lbl">Bónus:</td><td id="tip-bonus"></td></tr>
+  <tr><td class="tip-lbl">${this._t('tooltip_points', 'Pontos:')}</td><td>${pts}</td></tr>
+  <tr><td class="tip-lbl">${this._t('tooltip_owner', 'Proprietário:')}</td><td>${player}</td></tr>
+  <tr><td class="tip-lbl">${this._t('tooltip_tribe', 'Tribo:')}</td><td>${tribe}</td></tr>
+  <tr id="tip-moral-row"><td class="tip-lbl">${this._t('tooltip_moral', 'Moral:')}</td><td id="tip-moral">...</td></tr>
+  <tr id="tip-bonus-row" style="display: none;"><td class="tip-lbl">${this._t('tooltip_bonus', 'Bónus:')}</td><td id="tip-bonus"></td></tr>
 </table>
 <div class="tip-units" id="tip-units"></div>`;
     }
@@ -1074,14 +1080,14 @@ class JSMapSystem {
         if (ownerEl && d.player_name) {
             const ppts = d.player_points ? d.player_points.toLocaleString('pt-PT') : '0';
             const pvil = d.player_villages || 0;
-            ownerEl.textContent = `${d.player_name} (${ppts} Pontos | ${pvil} Aldeias)`;
+            ownerEl.textContent = `${d.player_name} (${ppts} ${this._t('points_short', 'Pontos')} | ${pvil} ${this._t('villages_short', 'Aldeias')})`;
         }
 
         // Update tribe line
         const tribeEl = el.querySelector('table tr:nth-child(3) td:last-child');
         if (tribeEl && d.tribe_name) {
             const tpts = d.tribe_points ? d.tribe_points.toLocaleString('pt-PT') : '0';
-            tribeEl.textContent = `${d.tribe_name} (${tpts} pontos)`;
+            tribeEl.textContent = `${d.tribe_name} (${tpts} ${this._t('points_lower', 'pontos')})`;
         } else if (tribeEl && !d.tribe_name) {
             tribeEl.textContent = '—';
         }
@@ -1285,22 +1291,22 @@ class JSMapSystem {
         const el = this._ensureMobileTip();
         const continent = v.continent || '';
         const pts = v.points ? v.points.toLocaleString() : '0';
-        const player = v.player_name || '(sem dono)';
+        const player = v.player_name || this._t('no_owner', '(sem dono)');
         const tribe = v.ally_tag ? `[${v.ally_tag}]` : '—';
 
         el.querySelector('#mtp-title').textContent = `${v.name} (${wx}|${wy}) ${continent}`;
         el.querySelector('#mtp-table').innerHTML = `
-            <tr><td>Pontos</td><td>${pts}</td></tr>
-            <tr><td>Proprietário</td><td>${player}</td></tr>
-            <tr><td>Tribo</td><td>${tribe}</td></tr>
-            <tr><td>Moral</td><td id="mtp-moral">…</td></tr>
-            <tr id="mtp-bonus-row" style="display: none;"><td>Bónus</td><td id="mtp-bonus"></td></tr>
+            <tr><td>${this._t('tooltip_points', 'Pontos:')}</td><td>${pts}</td></tr>
+            <tr><td>${this._t('tooltip_owner', 'Proprietário:')}</td><td>${player}</td></tr>
+            <tr><td>${this._t('tooltip_tribe', 'Tribo:')}</td><td>${tribe}</td></tr>
+            <tr><td>${this._t('tooltip_moral', 'Moral:')}</td><td id="mtp-moral">…</td></tr>
+            <tr id="mtp-bonus-row" style="display: none;"><td>${this._t('tooltip_bonus', 'Bónus:')}</td><td id="mtp-bonus"></td></tr>
         `;
 
         const actions = el.querySelector('#mtp-actions');
         actions.innerHTML = `
-            <a class="mtp-btn" href="game.php?village=${currentVillageId}&screen=info_village&id=${v.id}">ℹ️ Informação</a>
-            <a class="mtp-btn" href="game.php?village=${currentVillageId}&screen=place&target=${v.id}">⚔️ Atacar</a>
+            <a class="mtp-btn" href="game.php?village=${currentVillageId}&screen=info_village&id=${v.id}">ℹ️ ${this._t('mobile_info', 'Informação')}</a>
+            <a class="mtp-btn" href="game.php?village=${currentVillageId}&screen=place&target=${v.id}">⚔️ ${this._t('attack', 'Atacar')}</a>
         `;
 
         el.classList.add('visible');
@@ -1313,12 +1319,12 @@ class JSMapSystem {
                     const ppts = data.player_points ? data.player_points.toLocaleString('pt-PT') : '0';
                     const pvil = data.player_villages || 0;
                     const ownerCell = el.querySelector('#mtp-table tr:nth-child(2) td:last-child');
-                    if (ownerCell) ownerCell.textContent = `${data.player_name} (${ppts} pts | ${pvil} ald.)`;
+                    if (ownerCell) ownerCell.textContent = `${data.player_name} (${ppts} ${this._t('points_short', 'Pontos')} | ${pvil} ${this._t('villages_short', 'Aldeias')})`;
                 }
                 if (data.tribe_name) {
                     const tpts = data.tribe_points ? data.tribe_points.toLocaleString('pt-PT') : '0';
                     const tribeCell = el.querySelector('#mtp-table tr:nth-child(3) td:last-child');
-                    if (tribeCell) tribeCell.textContent = `${data.tribe_name} (${tpts} pts)`;
+                    if (tribeCell) tribeCell.textContent = `${data.tribe_name} (${tpts} ${this._t('points_lower', 'pontos')})`;
                 }
                 const moralEl = el.querySelector('#mtp-moral');
                 if (moralEl) moralEl.textContent = (data.moral ?? 100) + '%';

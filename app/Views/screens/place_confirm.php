@@ -27,6 +27,7 @@ if (($user['ally'] ?? '-1') !== '-1') {
 
 <form action="game.php?village=<?= $village['id'] ?>&screen=place&action=command&h=<?= $hkey ?>" method="post"
     onSubmit="this.submit.disabled=false;">
+    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
     <input type="hidden" name="type" value="<?= $type ?>">
     <input type="hidden" name="target" value="<?= $info_village['id'] ?>">
     <input type="hidden" name="x" value="<?= $values['x'] ?>">
@@ -68,7 +69,7 @@ if (($user['ally'] ?? '-1') !== '-1') {
             </td>
         </tr>
         <?php if ($type !== "support"): ?>
-            <?php if ($info_village['userid'] !== "-1"): ?>
+            <?php if ((int) $info_village['userid'] !== -1): ?>
                 <tr>
                     <td><?= __('screens.place.morale') ?></td>
                     <td><?= $morals ?? 100 ?>%</td>
@@ -111,11 +112,13 @@ if (($user['ally'] ?? '-1') !== '-1') {
         </table>
         <br />
 
+        <?php if ($type !== 'support'): ?>
         <div  class="mb-15">
             <a href="#" id="add_attack_btn" onclick="initMultiAttack(); return false;"  class="bold" style="text-decoration: none; color: #804000;">
                 <img src="graphic/icons/plus.png" alt="+"  style="vertical-align: -2px;"> Adicionar novo ataque
             </a>
         </div>
+        <?php endif; ?>
 
         <?php foreach ($cl_units->get_array("dbname") as $name => $dbname): ?>
             <input type="hidden" name="<?= $dbname ?>" value="<?= $send_units[$dbname] ?? 0 ?>">
@@ -143,6 +146,7 @@ if (($user['ally'] ?? '-1') !== '-1') {
             style="font-size: 10pt;">
     </div>
 
+    <?php if ($type !== 'support'): ?>
     <!-- Hidden multi-attack UI -->
     <div id="multi_attack_ui"  style="display: none;">
         <div  class="p-10 mb-15" style="border: 1px solid #7d510f; background: #f4e4bc; font-size: 12px; border-radius: 4px; display: flex; align-items: flex-start; gap: 10px;">
@@ -166,8 +170,14 @@ if (($user['ally'] ?? '-1') !== '-1') {
             <tbody id="multi_attack_rows">
                 <tr id="row_village_units"  class="bold" style="background: #f4e4bc;">
                     <td>Unidades na aldeia</td>
+                    <?php
+                    // As tropas em casa vivem em `unit_place` (a tabela villages so
+                    // tem os all_*). Sem isto a linha mostrava sempre zeros.
+                    $village_units_home = $cl_units->read_units($village['id'], $village['id']);
+                    ?>
                     <?php foreach ($all_db_units as $name => $dbname): ?>
-                    <td  class="village_unit_count text-center" data-unit="<?= $dbname ?>"><?= (int)($village[$dbname] ?? 0) ?></td>
+                    <?php $available = (int)($village_units_home[$dbname] ?? 0); ?>
+                    <td  class="village_unit_count text-center" data-unit="<?= $dbname ?>" data-available="<?= $available ?>"><?= $available ?></td>
                     <?php endforeach; ?>
                 </tr>
                 <tr id="row_attack_1" class="attack_row" data-row="1">
@@ -223,6 +233,7 @@ if (($user['ally'] ?? '-1') !== '-1') {
             </button>
         </div>
     </div>
+    <?php endif; ?>
 </form>
 
 <div id="submission_status"  class="mt-20 text-center" style="display: none; padding: 20px; border: 1px solid #7d510f; background: #f4e4bc; border-radius: 4px;">
@@ -233,13 +244,18 @@ if (($user['ally'] ?? '-1') !== '-1') {
 </div>
 
 <script>
-    var allUnitDbNames = <?= json_encode($cl_units->get_array("dbname")) ?>;
+    var allUnitDbNames = <?= json_encode(array_values($cl_units->get_array("dbname"))) ?>;
     window.isMultiAttackMode = false;
 
     function initMultiAttack() {
         window.isMultiAttackMode = true;
         document.getElementById('single_attack_ui').style.display = 'none';
         document.getElementById('multi_attack_ui').style.display = 'block';
+        // A linha #1 ja representa o ataque configurado no ecra anterior,
+        // por isso ao clicar em "Adicionar novo ataque" criamos logo a #2.
+        if (document.querySelectorAll('#multi_attack_rows .attack_row').length < 2) {
+            addMultiAttackRow();
+        }
         updateMultiAttackTotals();
     }
 
@@ -263,8 +279,12 @@ if (($user['ally'] ?? '-1') !== '-1') {
         
         var inputs = newRow.getElementsByTagName('input');
         for (var i = 0; i < inputs.length; i++) {
+            // multi_unit_cav_archer_1 -> unit_cav_archer: cortar o 'multi_'
+            // inicial e o numero da linha, porque o nome tem mais de um '_'.
             var nameParts = inputs[i].name.split('_');
-            var unit = nameParts[1] + '_' + nameParts[2];
+            nameParts.shift();
+            nameParts.pop();
+            var unit = nameParts.join('_');
             inputs[i].name = 'multi_' + unit + '_' + nextNum;
             inputs[i].value = 0;
         }
@@ -284,7 +304,8 @@ if (($user['ally'] ?? '-1') !== '-1') {
 
     function updateMultiAttackTotals() {
         var hasCatapults = false;
-        for (var dbname in allUnitDbNames) {
+        for (var ui = 0; ui < allUnitDbNames.length; ui++) {
+            var dbname = allUnitDbNames[ui];
             var total = 0;
             var inputs = document.querySelectorAll('input[name^="multi_' + dbname + '_"]');
             inputs.forEach(function(input) {
@@ -299,7 +320,13 @@ if (($user['ally'] ?? '-1') !== '-1') {
                 
                 var villageCells = document.querySelectorAll('.village_unit_count[data-unit="' + dbname + '"]');
                 if (villageCells.length > 0) {
-                    var max = parseInt(villageCells[0].innerText) || 0;
+                    // O valor base vem de data-available: a celula passa a mostrar
+                    // o que resta (tropas na aldeia - o que ja foi introduzido).
+                    var max = parseInt(villageCells[0].getAttribute('data-available'));
+                    if (isNaN(max)) { max = parseInt(villageCells[0].innerText) || 0; }
+                    var remaining = max - total;
+                    villageCells[0].innerText = remaining < 0 ? 0 : remaining;
+                    villageCells[0].style.color = remaining < 0 ? 'red' : '';
                     if (total > max) {
                         cell.style.color = 'red';
                         cell.style.fontWeight = 'bold';
@@ -327,8 +354,11 @@ if (($user['ally'] ?? '-1') !== '-1') {
             var inputs = row.querySelectorAll('input[name^="multi_"]');
             
             inputs.forEach(function(input) {
+                // multi_unit_cav_archer_1 -> unit_cav_archer
                 var nameParts = input.name.split('_');
-                var unitName = nameParts[1] + '_' + nameParts[2];
+                nameParts.shift();
+                nameParts.pop();
+                var unitName = nameParts.join('_');
                 var qty = parseInt(input.value) || 0;
                 if (qty > 0) {
                     attackUnits[unitName] = qty;

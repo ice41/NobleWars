@@ -418,6 +418,21 @@
     var isNightMode = <?= isset($map_folder) && $map_folder === 'map_dark' ? 'true' : 'false' ?>;
     var mapFolder = '<?= $map_folder ?? 'map' ?>';
 
+    // Traduções do tooltip/hover das aldeias (usadas por map_leaflet_combined.js)
+    window.MAP_TOOLTIP_I18N = <?= json_encode([
+        'tooltip_points' => __('screens.map.tooltip_points', 'Pontos:'),
+        'tooltip_owner' => __('screens.map.tooltip_owner', 'Proprietário:'),
+        'tooltip_tribe' => __('screens.map.tooltip_tribe', 'Tribo:'),
+        'tooltip_moral' => __('screens.map.tooltip_moral', 'Moral:'),
+        'tooltip_bonus' => __('screens.map.tooltip_bonus', 'Bónus:'),
+        'points_short' => __('screens.map.points_short', 'Pontos'),
+        'villages_short' => __('screens.map.villages_short', 'Aldeias'),
+        'points_lower' => __('screens.map.points_lower', 'pontos'),
+        'no_owner' => __('screens.map.no_owner', '(sem dono)'),
+        'mobile_info' => __('screens.map.mobile_info', 'Informação'),
+        'attack' => __('screens.map.attack', 'Atacar'),
+    ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+
     // Preload basic map images to browser cache for instant rendering
     (function() {
         var preloadImages = [

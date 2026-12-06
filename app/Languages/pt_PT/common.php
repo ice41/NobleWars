@@ -4,6 +4,8 @@
  * Portuguese (Portugal) - Common Interface Translations
  */
 return [
+    'active' => 'Ativo',
+    'inactive' => 'Inativo',
     // Common actions
     'save' => 'Guardar',
     'cancel' => 'Cancelar',
