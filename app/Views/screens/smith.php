@@ -79,32 +79,7 @@ $base_cost = ['wood' => 800, 'stone' => 600, 'iron' => 1000];
 
 <!-- Research Queue Container - Updated via AJAX -->
 <div id="research-queue-container">
-    <?php if (count($research_queue) > 0): ?>
-        <table class="vis">
-            <tr>
-                <th width="220"><?= __('screens.smith.technology') ?></th>
-                <th width="100"><?= __('screens.smith.duration') ?></th>
-                <th width="120"><?= __('screens.smith.completion') ?></th>
-                <th><?= __('screens.smith.finish') ?></th>
-            </tr>
-            <?php foreach ($research_queue as $q): ?>
-                <?php
-                $countdown = $q['end_time'] - time();
-                $unit_name = $cl_units->get_name($q['unit']);
-                ?>
-                <tr class="lit">
-                    <td><?= $unit_name ?></td>
-                    <td><span class="timer"><?= format_time($countdown) ?></span></td>
-                    <td><?= date('d.m.Y H:i:s', $q['end_time']) ?></td>
-                    <td>
-                        <a class="btn btn-cancel"
-                            href="game.php?village=<?= $village['id'] ?>&amp;screen=smith&amp;action=cancel&amp;id=<?= $q['id'] ?>&amp;h=<?= $session['hkey'] ?? '' ?>"><?= __('screens.smith.stop') ?></a>
-                    </td>
-                </tr>
-            <?php endforeach; ?>
-        </table>
-        <br />
-    <?php endif; ?>
+    <?php include __DIR__ . '/../components/smith_research_queue.php'; ?>
 </div>
 
 <table class="vis" width="100%">
@@ -238,14 +213,17 @@ $base_cost = ['wood' => 800, 'stone' => 600, 'iron' => 1000];
         function updateTechLevel(unit, newLevel) {
             const levelElement = document.querySelector(`[data-unit-level="${unit}"]`);
             if (levelElement) {
+                const levelLabel = <?= json_encode(__('screens.common.level')) ?>;
+                const notResearchedLabel = <?= json_encode(__('screens.smith.not_researched')) ?>;
+
                 // Add highlight animation
                 levelElement.classList.add('level-updated');
 
                 // Update text
                 if (newLevel > 0) {
-                    levelElement.textContent = `(${__('screens.common.level')} ${newLevel})`;
+                    levelElement.textContent = `(${levelLabel} ${newLevel})`;
                 } else {
-                    levelElement.textContent = '(<?= __('screens.smith.not_researched') ?>)';
+                    levelElement.textContent = `(${notResearchedLabel})`;
                 }
 
                 // Remove animation class after it completes
@@ -285,8 +263,8 @@ $base_cost = ['wood' => 800, 'stone' => 600, 'iron' => 1000];
 
         // Main status check function
         function checkResearchStatus() {
-            const villageId = <?= $village['id'] ?>;
-            const world = <?= $_GET['world'] ?? 1 ?>;
+            const villageId = <?= (int) $village['id'] ?>;
+            const world = <?= json_encode($_GET['world'] ?? (function_exists('get_active_world') ? get_active_world() : '1')) ?>;
 
             fetch(`/ajax/check_research_status.php?village=${villageId}&world=${world}`)
                 .then(response => response.json())

@@ -11281,6 +11281,7 @@ only screen and (min-device-pixel-ratio: 1.5) {
     height: 22px !important;
     display: inline-block !important;
     vertical-align: middle !important;
+    background-position: center center !important;
 }
 .pointer {
     cursor: pointer !important;
@@ -11903,37 +11904,41 @@ only screen and (min-device-pixel-ratio: 1.5) {
    MAP SCREEN MODAL STYLES (screen=map)
    ============================================================= */
 .screen-map #map_context_menu {
-    width: 120px;
-    height: 120px;
+    width: 88px;
+    height: 92px;
     position: relative;
 }
 .screen-map #map_context_menu .mp {
     position: absolute !important;
     width: 24px;
     height: 24px;
-    background-image: url('graphic/icons/icons_context.png');
+    background-image: url('graphic/map_dark/icons_context.png');
     display: block !important;
     opacity: 1 !important;
 }
 .screen-map #mp_info {
-    top: 0;
-    left: 48px;
+    top: 0px;
+    left: 64px;
 }
 .screen-map #mp_att {
-    top: 48px;
-    left: 0;
+    top: 0px;
+    left: 0px;
 }
 .screen-map #mp_res {
-    top: 48px;
-    left: 96px;
+    top: 36px;
+    left: 0px;
+}
+#mp_mail {
+    top: 36px;
+    left: 64px;
 }
 .screen-map #mp_farm_a {
-    top: 96px;
-    left: 24px;
+    top: 62px;
+    left: 20px;
 }
 .screen-map #mp_farm_b {
-    top: 96px;
-    left: 72px;
+    top: 62px;
+    left: 44px;
 }
 .screen-map #attack_modal_overlay {
     display: none;
@@ -12112,7 +12117,7 @@ only screen and (min-device-pixel-ratio: 1.5) {
 .screen-map .farm_btn {
     width: 24px;
     height: 24px;
-    background-image: url('graphic/icons/icons_context.png');
+    background-image: url('graphic/map_dark/icons_context.png');
     background-position: -264px 0px;
     border: 1px solid #8C5F0D;
     cursor: not-allowed;

@@ -36,7 +36,7 @@
                 <option value="pt_PT" <?= (current_locale() === 'pt_PT') ? 'selected' : '' ?>>🇵🇹 PT</option>
                 <option value="en_US" <?= (current_locale() === 'en_US') ? 'selected' : '' ?>>🇬🇧 EN</option>
                 <option value="es_ES" <?= (current_locale() === 'es_ES') ? 'selected' : '' ?>>🇪🇸 ES</option>
-                <option value="fr_FR" <?= (current_locale() === 'fr_FR') ? 'selected' : '' ?>>🇫🇷 FR</option>
+                <option value="fr_FR" <?= (current_locale() === 'fr_FR') ? 'selected' : '' ?>>🇫🇷 FR</option><option value="tr_TR" <?= (current_locale() === 'tr_TR') ? 'selected' : '' ?>>🇹🇷 Türkçe</option>
             </select>
         </div>
 
@@ -60,7 +60,7 @@
                                 <option value="es_ES" <?= (current_locale() === 'es_ES') ? 'selected' : '' ?>>🇪🇸 Español
                                 </option>
                                 <option value="fr_FR" <?= (current_locale() === 'fr_FR') ? 'selected' : '' ?>>🇫🇷 Français
-                                </option>
+                                </option><option value="tr_TR" <?= (current_locale() === 'tr_TR') ? 'selected' : '' ?>>🇹🇷 Türkçe</option>
                             </select>
                         </div>
                     </div>
@@ -84,7 +84,7 @@
                         <option value="es_ES" <?= (current_locale() === 'es_ES') ? 'selected' : '' ?>>🇪🇸 Español
                         </option>
                         <option value="fr_FR" <?= (current_locale() === 'fr_FR') ? 'selected' : '' ?>>🇫🇷 Français
-                        </option>
+                        </option><option value="tr_TR" <?= (current_locale() === 'tr_TR') ? 'selected' : '' ?>>🇹🇷 Türkçe</option>
                     </select>
                 </div>
 

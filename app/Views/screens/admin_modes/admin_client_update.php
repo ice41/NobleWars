@@ -38,8 +38,10 @@
             <tr>
                 <td><strong>Estado</strong></td>
                 <td>
-                    <?php if (!empty($check['has_update'])): ?>
+                    <?php if (!empty($check['has_update']) && !empty($check['assets'])): ?>
                         <span style="color:#b8860b;font-weight:bold;">Atualização disponível</span>
+                    <?php elseif (!empty($check['has_update'])): ?>
+                        <span style="color:#8b2f2f;font-weight:bold;">Release sem assets válidos</span>
                     <?php elseif (($check['available'] ?? null) === null): ?>
                         <span style="color:#8b2f2f;font-weight:bold;">Sem dados do GitHub</span>
                     <?php else: ?>
@@ -49,7 +51,7 @@
             </tr>
         </table>
 
-        <?php if (!empty($check['has_update'])): ?>
+        <?php if (!empty($check['has_update']) && !empty($check['assets'])): ?>
             <form method="post" action="<?= $adminBaseUrl ?>&mode=client_update"
                 onsubmit="return confirm('Aplicar a atualização? Os ficheiros atuais são guardados em backup.');">
                 <input type="hidden" name="apply_client_update" value="1">
@@ -60,11 +62,16 @@
                     <i class="fas fa-download"></i> Descarregar e aplicar
                 </button>
             </form>
+        <?php elseif (!empty($check['has_update']) && empty($check['assets'])): ?>
+            <div class="admin-alert error"
+                style="margin-top:10px;padding:10px 14px;border-radius:6px;background:#f8d7da;border:1px solid #f5c6cb;color:#721c24;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <?= htmlspecialchars((string) ($check['asset_problem'] ?? 'A release mais recente não tem os 3 assets (tar.gz + manifest + assinatura).')) ?>
+            </div>
         <?php elseif (($check['available'] ?? null) === null && empty($error)): ?>
             <div class="admin-alert info" style="margin-top:10px;">
                 <i class="fas fa-info-circle"></i>
-                Nenhuma release com assets válidos foi encontrada no repositório
-                <strong><?= htmlspecialchars((string) ($nwRepo ?? 'ice41/NobleWars')) ?></strong>.
+                <?= htmlspecialchars((string) ($check['asset_problem'] ?? ('Nenhuma release com assets válidos foi encontrada no repositório ' . ($nwRepo ?? 'ice41/NobleWars') . '.'))) ?>
                 Publica uma release com os 3 assets (tar.gz + manifest + assinatura).
             </div>
         <?php endif; ?>

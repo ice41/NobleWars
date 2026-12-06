@@ -4,6 +4,8 @@
  * English (US) - Common Interface Translations
  */
 return [
+    'active' => 'Active',
+    'inactive' => 'Inactive',
     // Common actions
     'save' => 'Save',
     'cancel' => 'Cancel',

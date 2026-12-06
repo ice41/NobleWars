@@ -9,18 +9,7 @@
 <h2><?= __('screens.train.recruitment') ?></h2>
 <p><?= __('screens.train.mass_recruitment_description') ?></p>
 
-<table class="vis">
-    <tbody>
-        <tr>
-            <td class="selected"><a
-                    href="game.php?village=<?= $village['id'] ?>&screen=train&mode=train"><?= __('screens.train.recruitment') ?></a>
-            </td>
-            <td><a
-                    href="game.php?village=<?= $village['id'] ?>&screen=train&mode=mass"><?= __('screens.train.mass_recruitment') ?></a>
-            </td>
-        </tr>
-    </tbody>
-</table>
+<?php $rt_screen = 'train'; $rt_active = 'recruit'; include __DIR__ . '/../components/recruit_tabs.php'; ?>
 
 <?php foreach ($buildings as $build): ?>
     <?php if (count($recruiting[$build] ?? []) > 0): ?>

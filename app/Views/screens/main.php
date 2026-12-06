@@ -151,6 +151,12 @@ $suffix = get_building_suffix($lvl, $max);
     <?php endif; ?>
 
     <?php /* DESTROY QUEUE */ ?>
+    <?php
+    $destroy_queued = [];
+    foreach (($do_destory ?? []) as $dq) {
+        $destroy_queued[$dq['build']] = ($destroy_queued[$dq['build']] ?? 0) + 1;
+    }
+    ?>
     <?php if ($num_do_destory > 0): ?>
         <table class="vis">
             <tbody class="ui-sortable" id="buildqueue">
@@ -173,9 +179,11 @@ $suffix = get_building_suffix($lvl, $max);
                         <?php else: ?>
                         <tr>
                         <?php endif; ?>
-                        <td><?= $cl_builds->get_name($buildname) ?> (<?= __('screens.main.demolish_level') ?>)</td>
+                        <td><img src="graphic/buildings/mid/<?= $buildname ?><?= get_building_suffix($village[$buildname] ?? 0, $cl_builds->get_maxstage($buildname)) ?>.webp"
+                            title="<?= $cl_builds->get_name($buildname) ?>" class="icon-float-left" alt="" />
+                        <?= $cl_builds->get_name($buildname) ?> (<?= __('screens.main.demolish_to_level', ['level' => $destroy_target ?? max(1, ($village[$buildname] ?? 0) - 1)]) ?>)</td>
                         <?php if ($id === 0): ?>
-                            <?php if ($item['finished'] < $time): ?>
+                            <?php if ($item['finished'] < ($time ?? time())): ?>
                                 <td><?= format_time($item['dauer']) ?></td>
                             <?php else: ?>
                                 <td><span class="timer"><?= format_time($item['dauer']) ?></span></td>
@@ -258,8 +266,8 @@ $suffix = get_building_suffix($lvl, $max);
             <table id="buildings" class="vis nowrap">
                 <tbody>
                     <tr>
-                        <th class="w-23"><?= __('screens.main.buildings') ?></th>
-                        <th colspan="5"><?= __('screens.main.requirements') ?></th>
+                        <th style="width: 190px; min-width: 190px;"><?= __('screens.main.buildings') ?></th>
+                        <th colspan="5" style="width: 52%;"><?= __('screens.main.requirements') ?></th>
                         <th class="w-14"><?= __('screens.main.build') ?></th>
                         <th class="w-8"></th>
                     </tr>
@@ -279,9 +287,9 @@ $suffix = get_building_suffix($lvl, $max);
                                 <a
                                     href="game.php?village=<?= $village['id'] ?>&amp;screen=<?= $dbname ?><?= $dbname === 'market' ? '&amp;mode=other_offer' : '' ?>"><?= $cl_builds->get_name($dbname) ?></a><br>
                                 <?php if (($village[$dbname] ?? 0) > 0): ?>             <?= __('screens.main.level') ?>
-                                    <?= $village[$dbname] ?>         <?php else: ?>             <?= __('screens.main.not_built') ?>         <?php endif; ?>
+                                    <?= $village[$dbname] ?> / <?= $cl_builds->get_maxstage($dbname) ?><?php $queued_levels = (int) ($counts_do_build[$dbname] ?? 0); ?><?php if ($queued_levels > 0): ?> <span style="font-weight:bold;">(+<?= $queued_levels ?>)</span><?php endif; ?>         <?php else: ?>             <?= __('screens.main.not_built') ?>         <?php endif; ?>
                             </td> <?php if ($cl_builds->get_maxstage($dbname) <= ($build_village[$dbname] ?? 0)): ?>
-                                <td colspan="8" align="center" class="inactive">
+                                <td colspan="7" align="center" class="inactive">
                                     <?= __('screens.main.building_fully_developed') ?>
                                 </td>
                             <?php else: ?>
@@ -328,11 +336,11 @@ $suffix = get_building_suffix($lvl, $max);
                                             style="display:none">
                                             <?php if (($build_village[$dbname] ?? 0) < 1): ?>
                                                 <a class="btn btn-build" id="main_buildlink_<?= $dbname ?>" href="#"
-                                                    onclick="insertUnit(document.forms['building'].id,'<?= $dbname ?>');document.forms['building'].submit();"><?= __('screens.main.build_action') ?></a>
+                                                    onclick="insertUnit(document.forms['building'].id,'<?= $dbname ?>');document.forms['building'].submit();"><?= __('screens.main.build_action') ?><?php if (!empty($build_queue_surcharge)): ?> (<?= $build_queue_surcharge > 0 ? '+' : '' ?><?= (int) $build_queue_surcharge ?> %)<?php endif; ?></a>
                                             <?php else: ?>
                                                 <a class="btn btn-build" id="main_buildlink_<?= $dbname ?>" href="#building"
                                                     onclick="insertUnit(document.forms['building'].id,'<?= $dbname ?>');document.forms['building'].submit();"><?= __('screens.main.level') ?>
-                                                    <?= ($build_village[$dbname] ?? 0) + 1 ?></a>
+                                                    <?= ($build_village[$dbname] ?? 0) + 1 ?><?php if (!empty($build_queue_surcharge)): ?> (<?= $build_queue_surcharge > 0 ? '+' : '' ?><?= (int) $build_queue_surcharge ?> %)<?php endif; ?></a>
                                             <?php endif; ?>
                                         </span>
                                     </td>
@@ -383,11 +391,11 @@ $suffix = get_building_suffix($lvl, $max);
                                 <?php else: ?>
                                     <?php if (($build_village[$dbname] ?? 0) < 1): ?>
                                         <td><a class="btn btn-build" id="main_buildlink_<?= $dbname ?>" href="#"
-                                                onclick="insertUnit(document.forms['building'].id,'<?= $dbname ?>');document.forms['building'].submit();"><?= __('screens.main.build_action') ?></a>
+                                                onclick="insertUnit(document.forms['building'].id,'<?= $dbname ?>');document.forms['building'].submit();"><?= __('screens.main.build_action') ?><?php if (!empty($build_queue_surcharge)): ?> (<?= $build_queue_surcharge > 0 ? '+' : '' ?><?= (int) $build_queue_surcharge ?> %)<?php endif; ?></a>
                                         <?php else: ?>
                                         <td><a class="btn btn-build" id="main_buildlink_<?= $dbname ?>" href="#building"
                                                 onclick="insertUnit(document.forms['building'].id,'<?= $dbname ?>');document.forms['building'].submit();"><?= __('screens.main.level') ?>
-                                                <?= ($build_village[$dbname] ?? 0) + 1 ?></a>
+                                                <?= ($build_village[$dbname] ?? 0) + 1 ?><?php if (!empty($build_queue_surcharge)): ?> (<?= $build_queue_surcharge > 0 ? '+' : '' ?><?= (int) $build_queue_surcharge ?> %)<?php endif; ?></a>
                                         <?php endif; ?>
                                     </td>
                                     <td>
@@ -488,7 +496,7 @@ $suffix = get_building_suffix($lvl, $max);
                     <?php endif; ?>
                     <td><?= $cl_builds->get_name($buildname) ?> (<?= __('screens.main.level') ?>             <?= $item['stage'] ?>)</td>
                     <?php if ($id === 0): ?>
-                        <?php if ($item['finished'] < $time): ?>
+                        <?php if ($item['finished'] < ($time ?? time())): ?>
                             <td><?= format_time($item['dauer']) ?></td>
                         <?php else: ?>
                             <td><span class="timer"><?= format_time($item['dauer']) ?></span></td>
@@ -508,6 +516,12 @@ $suffix = get_building_suffix($lvl, $max);
     <?php endif; ?>
 
     <?php /* DESTROY QUEUE */ ?>
+    <?php
+    $destroy_queued = [];
+    foreach (($do_destory ?? []) as $dq) {
+        $destroy_queued[$dq['build']] = ($destroy_queued[$dq['build']] ?? 0) + 1;
+    }
+    ?>
     <?php if ($num_do_destory > 0): ?>
         <table class="vis">
             <tr>
@@ -516,16 +530,23 @@ $suffix = get_building_suffix($lvl, $max);
                 <th width="150"><?= __('screens.main.complete') ?></th>
                 <th><?= __('screens.main.cancel') ?></th>
             </tr>
+            <?php $destroy_seen = []; ?>
             <?php foreach ($do_destory as $id => $item): ?>
-                <?php $buildname = $item['build']; ?>
+                <?php
+                $buildname = $item['build'];
+                $destroy_seen[$buildname] = ($destroy_seen[$buildname] ?? 0) + 1;
+                $destroy_target = max(1, ($village[$buildname] ?? 0) - $destroy_seen[$buildname]);
+                ?>
                 <?php if ($id === 0): ?>
                     <tr class="lit">
                     <?php else: ?>
                     <tr>
                     <?php endif; ?>
-                    <td><?= $cl_builds->get_name($buildname) ?> (<?= __('screens.main.demolish_level') ?>)</td>
+                    <td><img src="graphic/buildings/mid/<?= $buildname ?><?= get_building_suffix($village[$buildname] ?? 0, $cl_builds->get_maxstage($buildname)) ?>.webp"
+                            title="<?= $cl_builds->get_name($buildname) ?>" class="icon-float-left" alt="" />
+                        <?= $cl_builds->get_name($buildname) ?> (<?= __('screens.main.demolish_to_level', ['level' => $destroy_target ?? max(1, ($village[$buildname] ?? 0) - 1)]) ?>)</td>
                     <?php if ($id === 0): ?>
-                        <?php if ($item['finished'] < $time): ?>
+                        <?php if ($item['finished'] < ($time ?? time())): ?>
                             <td><?= format_time($item['dauer']) ?></td>
                         <?php else: ?>
                             <td><span class="timer"><?= format_time($item['dauer']) ?></span></td>
@@ -574,7 +595,7 @@ $suffix = get_building_suffix($lvl, $max);
                             <img src="graphic/buildings/mid/<?= $dbname ?><?= $suffix ?>.webp">
                             <?= $cl_builds->get_name($dbname) ?>
                         </a>
-                        (<?= __('screens.main.level') ?>         <?= $village[$dbname] ?? 0 ?>)
+                        <?= __('screens.main.level') ?> <?= $village[$dbname] ?? 0 ?><?php if (($destroy_queued[$dbname] ?? 0) > 0): ?> <b>(-<?= (int) $destroy_queued[$dbname] ?>)</b><?php endif; ?>
                     </td>
 
                     <?php if (($village_builds_do_destory[$dbname] ?? 0) <= 0): ?>
@@ -593,7 +614,7 @@ $suffix = get_building_suffix($lvl, $max);
                                 <td class="inactive"><?= __('screens.main.building_already_in_progress') ?></td>
                             <?php else: ?>
                                 <td><a class="btn btn-default"
-                                        onclick="insertUnit(document.forms['burzenie'].id,'<?= $dbname ?>');document.forms['burzenie'].submit();"><?= __('screens.main.demolish') ?></a>
+                                        onclick="insertUnit(document.forms['burzenie'].id,'<?= $dbname ?>');document.forms['burzenie'].submit();"><?= __('screens.main.demolish_to_level', ['level' => max(1, ($village[$dbname] ?? 0) - ($destroy_queued[$dbname] ?? 0) - 1)]) ?></a>
                                 </td>
                             <?php endif; ?>
                         <?php endif; ?>

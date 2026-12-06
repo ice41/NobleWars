@@ -4,11 +4,11 @@
  * Replicates the exact functionality from hall_of_fame.php
  */
 
-// Get current language from cookie or default to pt_PT
-$current_locale = $_COOKIE['locale'] ?? 'pt_PT';
+// Idioma realmente aplicado pelo servidor (sessão > cookie > ?lang= > browser)
+$current_locale = function_exists('current_locale') ? current_locale() : ($_COOKIE['locale'] ?? 'pt_PT');
 
 // Available languages
-$available_locales = ['pt_PT', 'en_US', 'es_ES', 'pl_PL', 'fr_FR'];
+$available_locales = ['pt_PT', 'en_US', 'es_ES', 'pl_PL', 'fr_FR', 'tr_TR'];
 ?>
 
 <div id="language-selector-container" data-current-locale="<?= htmlspecialchars($current_locale) ?>"

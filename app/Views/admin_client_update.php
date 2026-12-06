@@ -154,8 +154,10 @@ $csrf = $_SESSION['admin_csrf_token'] ?? '';
                 <div class="row" style="border-bottom:none;">
                     <span class="label">Estado</span>
                     <span>
-                        <?php if (!empty($check['has_update'])): ?>
+                        <?php if (!empty($check['has_update']) && !empty($check['assets'])): ?>
                             <span class="badge badge-warn">Atualização disponível</span>
+                        <?php elseif (!empty($check['has_update'])): ?>
+                            <span class="badge badge-err">Release sem assets válidos</span>
                         <?php elseif ($check['available'] === null): ?>
                             <span class="badge badge-err">Sem dados do GitHub</span>
                         <?php else: ?>
@@ -164,7 +166,7 @@ $csrf = $_SESSION['admin_csrf_token'] ?? '';
                     </span>
                 </div>
 
-                <?php if (!empty($check['has_update'])): ?>
+                <?php if (!empty($check['has_update']) && !empty($check['assets'])): ?>
                     <div class="actions">
                         <form method="post" action="admin.php?action=apply_client_update"
                               onsubmit="return confirm('Aplicar a atualização? Os ficheiros atuais são guardados em backup.');">
@@ -174,10 +176,13 @@ $csrf = $_SESSION['admin_csrf_token'] ?? '';
                             </button>
                         </form>
                     </div>
+                <?php elseif (!empty($check['has_update']) && empty($check['assets'])): ?>
+                    <div class="flash flash-err" style="margin-top:12px;">
+                        <?= htmlspecialchars((string) ($check['asset_problem'] ?? 'A release mais recente não tem os 3 assets (tar.gz + manifest + assinatura).')) ?>
+                    </div>
                 <?php elseif ($check['available'] === null && empty($error)): ?>
                     <div class="note">
-                        Nenhuma release com assets válidos foi encontrada no repositório
-                        <strong><?= htmlspecialchars($nwRepo ?? 'ice41/NobleWars') ?></strong>.
+                        <?= htmlspecialchars((string) ($check['asset_problem'] ?? ('Nenhuma release com assets válidos foi encontrada no repositório ' . ($nwRepo ?? 'ice41/NobleWars') . '.'))) ?>
                         Publica uma release com os 3 assets (tar.gz + manifest + assinatura).
                     </div>
                 <?php endif; ?>

@@ -76,8 +76,15 @@ foreach ($report['a_units'] as $unit_index => $count) {
 $spy_success = $is_spy_report && $OR_SPY;
 ?>
 
+<h2><?= __('screens.report.title') ?></h2>
+
+<table>
+    <tr>
+        <td valign="top"><?php include __DIR__ . '/../../components/report_menu.php'; ?></td>
+        <td valign="top" width="100%">
+
 <!-- Report Container (constrained width with border) -->
-<div  class="p-10" style="max-width: 600px; margin: 0 auto; background: #F4E4BC; border: 2px solid #DED3B9;">
+<div  class="p-10" style="width: 100%; box-sizing: border-box; background: #F4E4BC; border: 2px solid #DED3B9;">
 
     <!-- Victory Header (OUTSIDE image) -->
     <?php if ($is_spy_report): ?>
@@ -108,7 +115,10 @@ $spy_success = $is_spy_report && $OR_SPY;
            background-size: cover; 
            background-position: center; 
            position: relative; 
-           min-height: 300px;
+           width: 100%;
+           max-width: 100%;
+           height: 300px;
+           margin: 0 0 8px;
            display: flex;
            align-items: flex-end;">
         <div class="report_transparent_overlay" style="background: rgba(255, 248, 220, 0.85); 
@@ -133,7 +143,7 @@ $spy_success = $is_spy_report && $OR_SPY;
                                         ?>
                                         <td class="luck-item nobg" height="12" width="<?= $empty_width ?>"></td>
                                         <td class="luck-item nobg"
-                                             style="border-right: 1px solid rgb(0, 0, 0); background-image: url(graphic/balken_pech.png);"
+                                             style="border-right: 1px solid rgb(0, 0, 0); background-color: #e51e1e;"
                                             width="<?= $bad_luck_width ?>"></td>
                                         <td class="luck-item nobg" width="50"></td>
                                     </tr>
@@ -156,7 +166,7 @@ $spy_success = $is_spy_report && $OR_SPY;
                                         ?>
                                         <td class="luck-item nobg" height="12" width="50"></td>
                                         <td class="luck-item nobg"
-                                             style="border-left: 1px solid rgb(0, 0, 0); background-image: url(graphic/balken_glueck.png);"
+                                             style="border-left: 1px solid rgb(0, 0, 0); background-color: #29c229;"
                                             width="<?= $good_luck_width ?>"></td>
                                         <td class="luck-item nobg" width="<?= $empty_width ?>"></td>
                                     </tr>
@@ -270,8 +280,8 @@ $spy_success = $is_spy_report && $OR_SPY;
     <table width="100%"  style="border: 1px solid #DED3B9;">
         <tr>
             <th width="100"><?= __('screens.report.defender') ?></th>
-            <th><a
-                    href="game.php?village=<?= $village['id'] ?>&screen=info_player&id=<?= $report['to_user'] ?>"><?= htmlspecialchars($report['to_username']) ?></a>
+            <th><?php if ((int) ($report['to_user'] ?? 0) > 0): ?><a
+                    href="game.php?village=<?= $village['id'] ?>&screen=info_player&id=<?= $report['to_user'] ?>"><?= htmlspecialchars($report['to_username']) ?></a><?php endif; ?>
             </th>
         </tr>
         <tr>
@@ -625,6 +635,10 @@ $spy_success = $is_spy_report && $OR_SPY;
     </table> -->
 
 </div> <!-- End Report Container -->
+
+        </td>
+    </tr>
+</table>
 
 <script>
     function switchDisplay(id) {

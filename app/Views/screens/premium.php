@@ -185,6 +185,9 @@
                 90: 600
             },
             'farm_assistant': {
+                3: 3,
+                7: 7,
+                14: 14,
                 30: 30,
                 90: 90
             },
@@ -727,8 +730,8 @@
             <div style="margin: 15px 0; text-align: center;">
                 <img src="graphic/new/premium/time.png" style="vertical-align: middle;" />
                 <select name="duration_iron" style="width: 80px;">
-                    <option value="90">90 dias</option>
-                    <option value="30">30 dias</option>
+                    <option value="90"><?= __('screens.premium.90_days') ?></option>
+                    <option value="30"><?= __('screens.premium.30_days') ?></option>
                 </select>
                 <img src="graphic/new/premium/coinbag_15x15.png" style="vertical-align: middle;" />
                 <strong>150 <?= __('screens.premium.points') ?></strong>

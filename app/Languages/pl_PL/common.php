@@ -4,6 +4,8 @@
  * Polish (Poland) - Common Interface Translations
  */
 return [
+    'active' => 'Aktywny',
+    'inactive' => 'Nieaktywny',
     // Common actions
     'save' => 'Zapisz',
     'cancel' => 'Anuluj',

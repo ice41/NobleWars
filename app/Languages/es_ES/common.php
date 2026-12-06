@@ -4,6 +4,8 @@
  * Spanish (Spain) - Common Interface Translations
  */
 return [
+    'active' => 'Activo',
+    'inactive' => 'Inactivo',
     // Common actions
     'save' => 'Guardar',
     'cancel' => 'Cancelar',

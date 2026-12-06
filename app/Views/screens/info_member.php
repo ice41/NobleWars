@@ -5,6 +5,9 @@
  */
 ?>
 
+<?php $ally = $ally ?? ['id' => 0, 'short' => '', 'name' => ''];
+$members = $members ?? []; ?>
+
 <h2>membros da tribo <font color="<?php echo ($ally['id'] === $user['ally']) ? 'blue' : 'red'; ?>">
         <?php echo htmlspecialchars($ally['short']); ?>
     </font>

@@ -42,39 +42,87 @@ if ($maxstage > 3) {
 
 <?php if ($current_level > 0): ?>
     <br>
-    <?php if (count($jed_produkcja) > 0): ?>
-        <table class="vis">
-            <tr>
-                <th width="150"><?= __('screens.recruitment.education') ?></th>
-                <th width="120"><?= __('screens.recruitment.duration') ?></th>
-                <th width="150"><?= __('screens.recruitment.ready') ?></th>
-                <th width="100"><?= __('screens.recruitment.cancel') ?> *</th>
-            </tr>
-
-            <?php foreach ($jed_produkcja as $key => $value): ?>
-                <tr <?php if ($value['lit']): ?>class="lit" <?php endif; ?>>
-                    <td><?= $value['num_unit'] ?>             <?= $cl_units->get_name($value['unit']) ?></td>
-                    <?php if ($value['lit']): ?>
-                        <?php if ($value['countdown'] > 0): ?>
-                            <td><span class="timer"><?= format_time($value['countdown']) ?></span></td>
-                        <?php else: ?>
-                            <td><?= format_time($value['countdown']) ?></td>
-                        <?php endif; ?>
+    <?php if (count($queue_rows) > 0): ?>
+        <?php
+        $finish_label = function ($ts) {
+            if (date('Y-m-d', $ts) === date('Y-m-d')) {
+                return __('screens.recruitment.finish_today', ['time' => date('H:i:s', $ts)]);
+            }
+            if (date('Y-m-d', $ts) === date('Y-m-d', strtotime('+1 day'))) {
+                return __('screens.recruitment.finish_tomorrow', ['time' => date('H:i:s', $ts)]);
+            }
+            return __('screens.recruitment.finish_date', ['date' => date('d.m', $ts), 'time' => date('H:i:s', $ts)]);
+        };
+        ?>
+        <div class="trainqueue_wrap" id="trainqueue_wrap_church">
+            <table class="vis" id="recruit_queue">
+                <tr>
+                    <th width="230"><?= __('screens.recruitment.units') ?></th>
+                    <th width="90"><?= __('screens.recruitment.time_left') ?></th>
+                    <th width="170"><?= __('screens.recruitment.finish_time') ?></th>
+                    <th width="215"><?= __('screens.recruitment.refund') ?></th>
+                    <th width="110"></th>
+                </tr>
+                <?php foreach ($queue_rows as $queue_row): ?>
+                    <?php if ($queue_row['active']): ?>
+                        <tr class="lit" data-qs-start="<?= (int) $queue_row['time_start'] ?>"
+                            data-qs-per="<?= (float) $queue_row['per_unit'] ?>"
+                            data-qs-total="<?= (int) $queue_row['total'] ?>"
+                            data-qs-finished="<?= (int) $queue_row['finished'] ?>"
+                            data-qs-now="<?= time() ?>">
                     <?php else: ?>
-                        <td><?= format_time($value['trwanie']) ?></td>
+                        <tr>
                     <?php endif; ?>
-                    <td><?= format_date($value['time_finished']) ?></td>
-                    <td><a
-                            href="game.php?village=<?= $village['id'] ?>&screen=<?= $dbname ?>&action=cancel&id=<?= $key ?>&h=<?= $hkey ?>">Cancelar</a>
+                        <td>
+                            <img src="graphic/unit/<?= $queue_row['unit'] ?>.png" alt="" class="v-align-middle" />
+                            <b><?= $queue_row['remaining'] ?> <?= $queue_row['unit_name'] ?></b>
+                            <?php if ($queue_row['active']): ?>
+                                <?php $queue_done_pct = $queue_row['total'] > 0 ? min(100, (int) round($queue_row['finished'] * 100 / $queue_row['total'])) : 0; ?>
+                                <div
+                                    style="width: 170px; height: 10px; border: 1px solid #7d510f; background: #e3d5b3; margin: 3px 0 2px;">
+                                    <span class="qs-bar"
+                                        style="display: block; height: 100%; background: #5a9e2f; width: <?= $queue_done_pct ?>%;"></span>
+                                </div>
+                                <span style="font-size: 7pt; white-space: nowrap;"><span
+                                        class="qs-count"><?= $queue_row['finished'] ?>/<?= $queue_row['total'] ?></span>
+                                    &middot;
+                                    <?= __('screens.recruitment.next_unit_in', ['time' => '<span class="qs-next-time">' . format_time($queue_row['next_unit_in']) . '</span>']) ?></span>
+                            <?php endif; ?>
+                        </td>
+                        <td style="white-space: nowrap;"><span class="timer"><?= format_time($queue_row['time_left']) ?></span></td>
+                        <td style="white-space: nowrap;"><?= $finish_label($queue_row['time_finished']) ?></td>
+                        <td style="white-space: nowrap;">
+                            <img src="graphic/icons/wood.png" alt="" /> <?= format_number($queue_row['refund']['wood']) ?>
+                            <img src="graphic/icons/stone.png" alt="" /> <?= format_number($queue_row['refund']['stone']) ?>
+                            <img src="graphic/icons/iron.png" alt="" /> <?= format_number($queue_row['refund']['iron']) ?><br />
+                            <img src="graphic/icons/face.png" alt="" /> <?= format_number($queue_row['refund']['bh']) ?>
+                        </td>
+                        <td>
+                            <a class="btn btn-cancel"
+                                href="game.php?village=<?= $village['id'] ?>&screen=<?= $dbname ?>&action=cancel&id=<?= $queue_row['id'] ?>&h=<?= $hkey ?>"><?= __('screens.recruitment.cancel') ?></a>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                <tr>
+                    <th class="text-left"><?= __('screens.recruitment.whole_queue') ?></th>
+                    <td style="white-space: nowrap;"><span class="timer"><?= format_time($queue_totals['time_left']) ?></span></td>
+                    <td style="white-space: nowrap;"><?= $finish_label($queue_totals['finish']) ?></td>
+                    <td style="white-space: nowrap;">
+                        <img src="graphic/icons/wood.png" alt="" /> <?= format_number($queue_totals['refund']['wood']) ?>
+                        <img src="graphic/icons/stone.png" alt="" /> <?= format_number($queue_totals['refund']['stone']) ?>
+                        <img src="graphic/icons/iron.png" alt="" /> <?= format_number($queue_totals['refund']['iron']) ?><br />
+                        <img src="graphic/icons/face.png" alt="" /> <?= format_number($queue_totals['refund']['bh']) ?>
+                    </td>
+                    <td>
+                        <a class="btn btn-cancel"
+                            href="game.php?village=<?= $village['id'] ?>&screen=<?= $dbname ?>&action=cancel_all&h=<?= $hkey ?>"><?= __('screens.recruitment.cancel_all') ?></a>
                     </td>
                 </tr>
-            <?php endforeach; ?>
-        </table>
-
-        <div style="font-size: 7pt;"><?= __('screens.recruitment.cancel_note') ?></div>
+            </table>
+        </div>
+        <div style="font-size: 7pt;"><?= __('screens.recruitment.queue_note') ?></div>
         <br>
     <?php endif; ?>
-
     <?php if (!empty($error)): ?>
         <span class="error"><?= $error ?></span>
     <?php endif; ?>
@@ -330,6 +378,50 @@ if ($maxstage > 3) {
             function setTranslate(xPos, yPos, el) {
                 el.style.transform = 'translate(' + xPos + 'px, ' + yPos + 'px)';
             }
+        })();
+
+        // Barra da fila (igreja): avanca a cada segundo
+        (function () {
+            var qTable = document.getElementById('recruit_queue');
+            if (!qTable) return;
+
+            function qsPad(n) { return n < 10 ? '0' + n : '' + n; }
+            function qsFormat(sec) {
+                sec = Math.max(0, Math.round(sec));
+                return Math.floor(sec / 3600) + ':' + qsPad(Math.floor((sec % 3600) / 60)) + ':' + qsPad(sec % 60);
+            }
+
+            var qsOffset = null;
+
+            function queueTick() {
+                var rows = qTable.querySelectorAll('tr[data-qs-start]');
+                if (!rows.length) return;
+                if (qsOffset === null) {
+                    qsOffset = parseFloat(rows[0].getAttribute('data-qs-now')) - Date.now() / 1000;
+                }
+                var now = Date.now() / 1000 + qsOffset;
+
+                for (var i = 0; i < rows.length; i++) {
+                    var tr = rows[i];
+                    var per = parseFloat(tr.getAttribute('data-qs-per')) || 0;
+                    var total = parseInt(tr.getAttribute('data-qs-total'), 10) || 0;
+                    if (per <= 0 || total <= 0) continue;
+                    var start = parseFloat(tr.getAttribute('data-qs-start')) || 0;
+                    var finished = Math.min(total, Math.max(0, Math.floor((now - start) / per)));
+
+                    var bar = tr.querySelector('.qs-bar');
+                    if (bar) bar.style.width = Math.min(100, finished * 100 / total) + '%';
+
+                    var count = tr.querySelector('.qs-count');
+                    if (count) count.textContent = finished + '/' + total;
+
+                    var next = tr.querySelector('.qs-next-time');
+                    if (next) next.textContent = qsFormat(Math.max(1, Math.ceil(start + per * (finished + 1) - now)));
+                }
+            }
+
+            queueTick();
+            setInterval(queueTick, 1000);
         })();
     </script>
 <?php else: ?>

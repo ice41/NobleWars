@@ -94,11 +94,27 @@
 <?php elseif ($mode === 'view'): ?>
     <h2><?= htmlspecialchars(urldecode($ticket['subject'])) ?></h2>
 
-    <table class="vis" width="100%">
+    <style>
+        /* Conversa em bolhas: mensagens do jogador à direita, respostas do suporte à esquerda */
+        .sp-thread { display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }
+        .sp-row { display: flex; }
+        .sp-row.sp-me { justify-content: flex-end; }
+        .sp-row.sp-them { justify-content: flex-start; }
+        .sp-row .sp-bubble { width: auto; max-width: 72%; margin: 0; }
+        .sp-row .sp-bubble th { text-align: left; }
+        .sp-row.sp-me .sp-bubble th { text-align: right; }
+        .sp-bubble td.sp-body { padding: 10px; overflow-wrap: anywhere; }
+        .sp-me .sp-bubble { border: 1px solid #7d510f; }
+        .sp-them .sp-bubble { border: 1px solid #8a7a5a; }
+        .sp-me .sp-bubble td { background: #f0e0b4; }
+    </style>
+
+    <div class="sp-thread">
         <?php
         // Merge original ticket as first post
         $thread = [];
         $thread[] = [
+            'uid' => $ticket['uid'],
             'username' => $ticket['username'],
             'date' => $ticket['date'],
             'message' => $ticket['message']
@@ -107,27 +123,33 @@
         // Add responses
         foreach ($responses as $resp) {
             $thread[] = [
+                'uid' => $resp['uid'] ?? 0,
                 'username' => $resp['username'],
                 'date' => $resp['date'],
                 'message' => $resp['message']
             ];
         }
 
-        // Render thread
+        // Render thread: quem escreveu = direita; suporte/admin = esquerda
         foreach ($thread as $post):
+            $isMine = ((int) ($post['uid'] ?? 0)) === ((int) ($user['id'] ?? 0));
             ?>
-            <tr>
-                <th colspan="2">
-                    <?= htmlspecialchars($post['username']) ?> - <?= $post['date'] ?>
-                </th>
-            </tr>
-            <tr>
-                <td colspan="2"  class="p-10">
-                    <?= \App\Helpers\BBCodeHelper::process(urldecode($post['message']), $user['id'] ?? 0) ?>
-                </td>
-            </tr>
+            <div class="sp-row <?= $isMine ? 'sp-me' : 'sp-them' ?>">
+                <table class="vis sp-bubble">
+                    <tr>
+                        <th>
+                            <?= htmlspecialchars($post['username']) ?> - <?= $post['date'] ?>
+                        </th>
+                    </tr>
+                    <tr>
+                        <td class="sp-body">
+                            <?= \App\Helpers\BBCodeHelper::process(urldecode($post['message']), $user['id'] ?? 0) ?>
+                        </td>
+                    </tr>
+                </table>
+            </div>
         <?php endforeach; ?>
-    </table>
+    </div>
 
     <?php if ($ticket['status'] !== 'closed'): ?>
         <br />
