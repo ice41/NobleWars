@@ -70,7 +70,7 @@ $adminBaseUrl = $is_standalone_admin ? 'admin.php?action=dashboard' : 'game.php?
                         <td align="center"><?= $player['villages'] ?? 0 ?></td>
                         <td align="center"><?= $player['rang'] ?? 0 ?></td>
                         <td align="center">
-                            <a href="<?= $adminBaseUrl ?>&mode=jogadores&tab=bans&gracz=<?= $player['id'] ?>"
+                            <a href="<?= $adminBaseUrl ?>&mode=jogadores&tab=bans&player=<?= $player['id'] ?>"
                                 class="btn" style="padding: 2px 8px; font-size: 10px; background: #8b0000; color: white; border-color: #5c0000;">
                                 <i class="fas fa-ban"></i> <?= __('admin.users.action_ban') ?>
                             </a>
@@ -94,20 +94,20 @@ $adminBaseUrl = $is_standalone_admin ? 'admin.php?action=dashboard' : 'game.php?
 <!-- ============================================== -->
 <?php if ($tab === 'bans'): ?>
     <div class="admin-card mb-20" >
-        <?php if (!empty($gr['username'])): ?>
-            <h3><i class="fas fa-user-slash"></i> <?= __('admin.bans.ban_player') ?>: <?= htmlspecialchars($gr['username']) ?></h3>
+        <?php if (!empty($selectedPlayer['username'])): ?>
+            <h3><i class="fas fa-user-slash"></i> <?= __('admin.bans.ban_player') ?>: <?= htmlspecialchars($selectedPlayer['username']) ?></h3>
         <?php else: ?>
             <h3><i class="fas fa-user-slash"></i> <?= __('admin.bans.ban_player') ?></h3>
         <?php endif; ?>
 
-        <form action="<?= $adminBaseUrl ?>&mode=jogadores&tab=bans&gracz=<?= $gracz ?? 0 ?>" method="post">
+        <form action="<?= $adminBaseUrl ?>&mode=jogadores&tab=bans&player=<?= $playerId ?? 0 ?>" method="post">
             <table class="vis" width="100%">
                 <tr>
                     <td width="150"><strong><?= __('admin.bans.player_nick') ?></strong></td>
                     <td>
-                        <input id="id" name="id" class="text" value="<?= htmlspecialchars($gr['username'] ?? '') ?>"
-                            type="text" <?php if (!empty($gr['username'])) echo 'readonly'; ?> style="width: 200px;">
-                        <?php if (empty($gr['username'])): ?>
+                        <input id="id" name="id" class="text" value="<?= htmlspecialchars($selectedPlayer['username'] ?? '') ?>"
+                            type="text" <?php if (!empty($selectedPlayer['username'])) echo 'readonly'; ?> style="width: 200px;">
+                        <?php if (empty($selectedPlayer['username'])): ?>
                             <br><small><?= __('admin.bans.insert_id_or_name') ?></small>
                         <?php endif; ?>
                     </td>
@@ -115,19 +115,19 @@ $adminBaseUrl = $is_standalone_admin ? 'admin.php?action=dashboard' : 'game.php?
                 <tr>
                     <td><strong><?= __('admin.bans.duration') ?></strong></td>
                     <td>
-                        <label><input type="radio" name="czas" value="1" /> <?= __('admin.bans.second') ?></label><br>
-                        <label><input type="radio" name="czas" value="60" /> <?= __('admin.bans.minute') ?></label><br>
-                        <label><input type="radio" name="czas" value="3600" /> <?= __('admin.bans.hour') ?></label><br>
-                        <label><input type="radio" checked="checked" name="czas" value="86400" /> <?= __('admin.bans.day') ?></label><br>
-                        <label><input type="radio" name="czas" value="604800" /> <?= __('admin.bans.week') ?></label><br>
-                        <label><input type="radio" name="czas" value="2419200" /> <?= __('admin.bans.month') ?></label><br>
-                        <label><input type="radio" name="czas" value="29030400" /> <?= __('admin.bans.year') ?></label>
+                        <label><input type="radio" name="duration" value="1" /> <?= __('admin.bans.second') ?></label><br>
+                        <label><input type="radio" name="duration" value="60" /> <?= __('admin.bans.minute') ?></label><br>
+                        <label><input type="radio" name="duration" value="3600" /> <?= __('admin.bans.hour') ?></label><br>
+                        <label><input type="radio" checked="checked" name="duration" value="86400" /> <?= __('admin.bans.day') ?></label><br>
+                        <label><input type="radio" name="duration" value="604800" /> <?= __('admin.bans.week') ?></label><br>
+                        <label><input type="radio" name="duration" value="2419200" /> <?= __('admin.bans.month') ?></label><br>
+                        <label><input type="radio" name="duration" value="29030400" /> <?= __('admin.bans.year') ?></label>
                     </td>
                 </tr>
                 <tr>
                     <td><strong><?= __('admin.bans.ban_end') ?></strong></td>
                     <td>
-                        <input id="koniec" name="koniec" class="text" value="<?= date('d.m.Y H:i', time() + 86400) ?>"
+                        <input id="ban_end" name="ban_end" class="text" value="<?= date('d.m.Y H:i', time() + 86400) ?>"
                             type="text" style="width: 200px;">
                         <i class="far fa-calendar-alt"></i>
                     </td>
@@ -135,7 +135,7 @@ $adminBaseUrl = $is_standalone_admin ? 'admin.php?action=dashboard' : 'game.php?
                 <tr>
                     <td><strong><?= __('admin.bans.reason') ?></strong></td>
                     <td>
-                        <textarea  style="height:80px; width:300px;" id="message" name="powod"><?= __('admin.bans.default_reason') ?></textarea>
+                        <textarea  style="height:80px; width:300px;" id="message" name="reason"><?= __('admin.bans.default_reason') ?></textarea>
                     </td>
                 </tr>
                 <tr>
@@ -156,8 +156,8 @@ $adminBaseUrl = $is_standalone_admin ? 'admin.php?action=dashboard' : 'game.php?
                 <th><?= __('admin.bans.col_ban_end') ?></th>
                 <th width="150"><?= __('admin.bans.col_actions') ?></th>
             </tr>
-            <?php if (!empty($bany)): ?>
-                <?php foreach ($bany as $ban): ?>
+            <?php if (!empty($bans)): ?>
+                <?php foreach ($bans as $ban): ?>
                     <tr>
                         <td>
                             <a href="game.php?village=<?= $village['id'] ?>&screen=info_player&id=<?= $ban['id'] ?>"
@@ -176,7 +176,7 @@ $adminBaseUrl = $is_standalone_admin ? 'admin.php?action=dashboard' : 'game.php?
                             ?>
                         </td>
                         <td align="center">
-                            <a href="<?= $adminBaseUrl ?>&mode=jogadores&tab=bans&action=unban&gracz=<?= $ban['id'] ?>"
+                            <a href="<?= $adminBaseUrl ?>&mode=jogadores&tab=bans&unban=1&player=<?= $ban['id'] ?>"
                                 class="btn" style="padding: 2px 8px; font-size: 10px; background: #4caf50; color: white; border-color: #2e7d32;">
                                 <i class="fas fa-check"></i> <?= __('admin.bans.action_unban') ?>
                             </a>
@@ -195,7 +195,7 @@ $adminBaseUrl = $is_standalone_admin ? 'admin.php?action=dashboard' : 'game.php?
     </div>
 
     <script type="text/javascript">
-        document.querySelectorAll('input[name="czas"]').forEach(function (radio) {
+        document.querySelectorAll('input[name="duration"]').forEach(function (radio) {
             radio.addEventListener('change', function () {
                 var duration = parseInt(this.value);
                 var now = new Date();
@@ -209,7 +209,7 @@ $adminBaseUrl = $is_standalone_admin ? 'admin.php?action=dashboard' : 'game.php?
 
                 var formattedDate = day + "." + month + "." + year + " " + hours + ":" + minutes;
 
-                document.getElementById('koniec').value = formattedDate;
+                document.getElementById('ban_end').value = formattedDate;
             });
         });
     </script>

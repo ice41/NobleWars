@@ -4,7 +4,8 @@
  * Returns HTML for confirmation screen with catapult selector
  */
 
-session_start();
+if (is_file(__DIR__ . '/../session_boot.php')) { require_once __DIR__ . '/../session_boot.php'; }
+if (function_exists('noblewars_start_session')) { noblewars_start_session(); } else { session_start(); }
 
 require_once __DIR__ . '/../../app/bootstrap_ajax.php';
 

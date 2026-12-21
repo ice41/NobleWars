@@ -1,3 +1,4 @@
+<?php $adminNewgen = (($GLOBALS['conf']['index_theme'] ?? 'classic') === 'newgen'); ?>
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -6,6 +7,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= __('admin.login.title') ?></title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <?php if ($adminNewgen): ?>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin_newgen.css">
+    <?php else: ?>
     <style>
         * {
             margin: 0;
@@ -187,9 +194,10 @@
         .lang-item:hover, .lang-item.active { background-color: #f4e4bc; }
         .lang-check { margin-left: auto; color: #217a21; font-weight: bold; font-size: 13px;}
     </style>
+    <?php endif; ?>
 </head>
 
-<body>
+<body class="nf-admin nf-admin-login">
     <div class="login-container">
         <div class="login-box">
             <div class="login-header">

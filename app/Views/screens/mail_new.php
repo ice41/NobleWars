@@ -1,4 +1,9 @@
-<?php if ($preview): ?>
+<?php
+// Fallback: o controlador pode vir de um core mais antigo sem estas chaves.
+$village = $village ?? ['id' => (int) ($_GET['village'] ?? 1)];
+$user = $user ?? [];
+$hkey = $hkey ?? ($session['hkey'] ?? '');
+?><?php if ($preview): ?>
     <div class="mail-preview-box">
         <h3><?= __('screens.mail.preview_title') ?></h3>
         <div class="mail-preview-content">

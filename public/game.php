@@ -49,7 +49,9 @@ if (!function_exists('nw_public_error_clean')) {
 }
 
 try {
-    session_start();
+    // Atributos do cookie de sessao num so sitio (HttpOnly, SameSite, Secure).
+    if (is_file(__DIR__ . '/session_boot.php')) { require_once __DIR__ . '/session_boot.php'; }
+    if (function_exists('noblewars_start_session')) { noblewars_start_session(); } else { session_start(); }
 
     require_once(__DIR__ . '/../app/CoreFetcher.php');
     

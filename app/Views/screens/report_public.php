@@ -65,7 +65,7 @@
                             style="width: 300px;">
                         &nbsp;
                         <b><?= __('report.link', 'Link:') ?></b>
-                        <input type="text" value="<?= $_SERVER['HTTP_HOST'] ?>/public_report/<?= $pr['hash'] ?>" readonly
+                        <input type="text" value="<?= htmlspecialchars($_SERVER['HTTP_HOST'] ?? '') ?>/public_report/<?= htmlspecialchars((string) $pr['hash']) ?>" readonly
                             onclick="this.select()" style="width: 400px;">
                     </td>
                 </tr>

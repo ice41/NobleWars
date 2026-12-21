@@ -76,6 +76,7 @@ return [
     'game_quickbar' => 'Quick access bar',
     'game_vacation' => 'Vacation mode',
     'game_command_sharing' => 'Command sharing',
+    'game_sleep_mode' => 'Sleep mode',
     'game_close' => 'Close',
     'game_inventory' => 'Inventory',
     'game_flags' => 'Flags',

@@ -7,6 +7,7 @@
  * @return string
  */
 return function(string $username, string $resetLink, string $logoUrl = ''): string {
+    $safeUsername = htmlspecialchars($username, ENT_QUOTES, 'UTF-8');
     if (empty($logoUrl)) {
         $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? "https://" : "http://";
         $logoUrl = $protocol . ($_SERVER['HTTP_HOST'] ?? '127.0.0.1:8000') . "graphic/index/noblewars.png";
@@ -38,7 +39,7 @@ return function(string $username, string $resetLink, string $logoUrl = ''): stri
                         <td style="padding: 40px 30px;">
                             <h2 style="margin-top: 0; font-family: 'Georgia', serif; font-size: 20px; color: #7d510f; border-bottom: 1px solid #dcd1b4; padding-bottom: 10px;">Recuperação de Senha</h2>
                             
-                            <p style="font-size: 16px; line-height: 1.6; margin: 20px 0;">Olá <strong>{$username}</strong>,</p>
+                            <p style="font-size: 16px; line-height: 1.6; margin: 20px 0;">Olá <strong>{$safeUsername}</strong>,</p>
                             
                             <p style="font-size: 16px; line-height: 1.6; margin: 20px 0;">Recebeu esta mensagem porque foi efetuado um pedido de recuperação de senha para a sua conta de jogo no NobleWars.</p>
                             

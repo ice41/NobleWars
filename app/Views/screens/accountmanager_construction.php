@@ -28,9 +28,10 @@ $building_types = [
 
 <h3><?= __('screens.am_construction.title') ?></h3>
 
-<form method="post"
+<form method="post" id="construction_form"
     action="game.php?village=<?= $village['id'] ?>&screen=accountmanager&mode=construction&action=confirm">
     <input type="hidden" name="h" value="<?= $hkey ?>">
+    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
 
     <!-- Village List -->
     <table class="vis" width="100%">
@@ -92,8 +93,8 @@ $building_types = [
                     </td>
                     <td  class="text-center">
                         <?php if ($automation): ?>
-                            <a href="game.php?village=<?= $village['id'] ?>&screen=accountmanager&mode=construction&action=remove&target=<?= $village_item['id'] ?>&h=<?= $hkey ?>">
-                                <img src="graphic/icons/delete.png" alt="Remover" />
+                            <a class="btn btn-cancel" href="game.php?village=<?= $village['id'] ?>&screen=accountmanager&mode=construction&action=remove&target=<?= $village_item['id'] ?>&h=<?= $hkey ?>">
+                                <?= __('screens.am_construction.remove') ?>
                             </a>
                         <?php else: ?>
                             -
@@ -102,12 +103,21 @@ $building_types = [
                 </tr>
             <?php endforeach; ?>
         <?php endif; ?>
+        <tr>
+            <td colspan="6" style="text-align: right; white-space: nowrap;">
+                <button type="submit" formaction="game.php?village=<?= $village['id'] ?>&screen=accountmanager&mode=construction&action=remove_all"
+                    onclick="return confirm('<?= htmlspecialchars(__('screens.am_construction.remove_all_confirm')) ?>');"
+                    class="btn btn-cancel">
+                    <?= __('screens.am_construction.remove_all') ?>
+                </button>
+            </td>
+        </tr>
     </table>
 
     <!-- Action Configuration -->
     <table class="vis mt-15" width="100%" >
         <tr>
-            <th colspan="5"><?= __('screens.am_construction.action') ?></th>
+            <th colspan="6"><?= __('screens.am_construction.action') ?></th>
         </tr>
         <tr>
             <td>
@@ -146,6 +156,7 @@ $building_types = [
                 <a href="javascript:void(0);" onclick="openTemplateModal();">&raquo;
                     <?= __('screens.am_construction.manage_templates') ?></a>
             </td>
+            <td></td>
         </tr>
     </table>
 </form>

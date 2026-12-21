@@ -663,6 +663,18 @@ $adminBaseUrl = $is_standalone_admin ? 'admin.php?action=dashboard' : 'game.php?
         }
     }
 
+    $winterEnd = $config['event_winter_end'] ?? '';
+    $winterDateVal = '';
+    if (!empty($winterEnd)) {
+        $parts = explode(' ', $winterEnd);
+        if (count($parts) === 2) {
+            $dateParts = explode('.', $parts[0]);
+            if (count($dateParts) === 3) {
+                $winterDateVal = $dateParts[2] . '-' . $dateParts[1] . '-' . $dateParts[0] . 'T' . $parts[1];
+            }
+        }
+    }
+
     $horseEnd = $config['event_horse_race_end'] ?? '';
     $horseDateVal = '';
     if (!empty($horseEnd)) {
@@ -674,7 +686,74 @@ $adminBaseUrl = $is_standalone_admin ? 'admin.php?action=dashboard' : 'game.php?
             }
         }
     }
-    ?>
+
+    $barricadeEnd = $config['event_barricade_end'] ?? '';
+    $barricadeDateVal = '';
+    if (!empty($barricadeEnd)) {
+        $parts = explode(' ', $barricadeEnd);
+        if (count($parts) === 2) {
+            $dateParts = explode('.', $parts[0]);
+            if (count($dateParts) === 3) {
+                $barricadeDateVal = $dateParts[2] . '-' . $dateParts[1] . '-' . $dateParts[0] . 'T' . $parts[1];
+            }
+        }
+    }
+    $caveEnd = $config['event_cave_end'] ?? '';
+    $caveDateVal = '';
+    if (!empty($caveEnd)) {
+        $parts = explode(' ', $caveEnd);
+        if (count($parts) === 2) {
+            $dateParts = explode('.', $parts[0]);
+            if (count($dateParts) === 3) {
+                                $caveDateVal = $dateParts[2] . '-' . $dateParts[1] . '-' . $dateParts[0] . 'T' . $parts[1];
+            }
+        }
+    }
+    $paladinEnd = $config['event_paladin_end'] ?? '';
+    $paladinDateVal = '';
+    if (!empty($paladinEnd)) {
+        $parts = explode(' ', $paladinEnd);
+        if (count($parts) === 2) {
+            $dateParts = explode('.', $parts[0]);
+            if (count($dateParts) === 3) {
+                $paladinDateVal = $dateParts[2] . '-' . $dateParts[1] . '-' . $dateParts[0] . 'T' . $parts[1];
+            }
+        }
+    }
+    $monsterEnd = $config['event_monster_end'] ?? '';
+    $monsterDateVal = '';
+    if (!empty($monsterEnd)) {
+        $parts = explode(' ', $monsterEnd);
+        if (count($parts) === 2) {
+            $dateParts = explode('.', $parts[0]);
+            if (count($dateParts) === 3) {
+                $monsterDateVal = $dateParts[2] . '-' . $dateParts[1] . '-' . $dateParts[0] . 'T' . $parts[1];
+            }
+        }
+    }
+    $catapultEnd = $config['event_catapult_end'] ?? '';
+    $catapultDateVal = '';
+    if (!empty($catapultEnd)) {
+        $parts = explode(' ', $catapultEnd);
+        if (count($parts) === 2) {
+            $dateParts = explode('.', $parts[0]);
+            if (count($dateParts) === 3) {
+                $catapultDateVal = $dateParts[2] . '-' . $dateParts[1] . '-' . $dateParts[0] . 'T' . $parts[1];
+            }
+        }
+    }
+    $wheelEnd = $config['event_wheel_end'] ?? '';
+    $wheelDateVal = '';
+    if (!empty($wheelEnd)) {
+        $parts = explode(' ', $wheelEnd);
+        if (count($parts) === 2) {
+            $dateParts = explode('.', $parts[0]);
+            if (count($dateParts) === 3) {
+                $wheelDateVal = $dateParts[2] . '-' . $dateParts[1] . '-' . $dateParts[0] . 'T' . $parts[1];
+            }
+        }
+    }
+?>
 
     <!-- Horde Event -->
     <div class="admin-card">
@@ -754,6 +833,57 @@ $adminBaseUrl = $is_standalone_admin ? 'admin.php?action=dashboard' : 'game.php?
         </form>
     </div>
 
+    <!-- Winter -->
+    <div class="admin-card">
+        <div style="font-size: 16px; font-weight: bold; border-bottom: 2px solid #5c3a1e; padding-bottom: 5px; margin-bottom: 15px; color: #5c3a1e;">
+            <i class="fas fa-snowflake"></i> Evento: Winter
+        </div>
+        <form action="<?= $adminBaseUrl ?>&mode=configs&tab=events" method="post">
+            <table class="vis" width="100%">
+                <tr>
+                    <td width="300"><strong>Estado do Evento:</strong></td>
+                    <td>
+                        <select name="event_winter_active">
+                            <option value="1" <?= ($config['event_winter_active'] ?? false) ? 'selected' : '' ?>>Ativado</option>
+                            <option value="0" <?= !($config['event_winter_active'] ?? false) ? 'selected' : '' ?>>Desativado</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Data e Hora de Fim:</strong><br><small style="color:#666;">O evento será encerrado automaticamente nesta data.</small></td>
+                    <td>
+                        <input type="datetime-local" name="event_winter_end_date" value="<?= $winterDateVal ?>" style="padding: 5px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Minutos por ponto:</strong><br><small style="color:#666;">Tempo para ganhar 1 ponto para abrir presentes.</small></td>
+                    <td>
+                        <input type="number" name="event_winter_point_minutes" value="<?= (int) ($config['event_winter_point_minutes'] ?? 20) ?>" min="1" max="1440" style="width: 100px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Custo de reiniciar tabuleiro:</strong><br><small style="color:#666;">Pontos premium (sacos de ouro). 0 = grátis.</small></td>
+                    <td>
+                        <input type="number" name="event_winter_reset_cost" value="<?= (int) ($config['event_winter_reset_cost'] ?? 50) ?>" min="0" max="100000" style="width: 100px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Fim do Evento Atual:</strong></td>
+                    <td>
+                        <span class="btn" style="padding: 3px 8px; font-size: 11px; background: <?= ($config['event_winter_active'] ?? false) ? '#4caf50' : '#f44336' ?>; color: white; border: none; cursor: default;">
+                            <?= htmlspecialchars($config['event_winter_end'] ?? 'Não definido') ?>
+                        </span>
+                    </td>
+                </tr>
+            </table>
+            <div style="margin-top: 15px; text-align: center;">
+                <button type="submit" name="save_winter_config" class="btn" style="background: #4caf50; border-color: #388e3c; color: white;">
+                    <i class="fas fa-save"></i> Atualizar Winter
+                </button>
+            </div>
+        </form>
+    </div>
+
     <!-- Horse Race -->
     <div class="admin-card">
         <div style="font-size: 16px; font-weight: bold; border-bottom: 2px solid #a36f26; padding-bottom: 5px; margin-bottom: 15px; color: #a36f26;">
@@ -803,6 +933,306 @@ $adminBaseUrl = $is_standalone_admin ? 'admin.php?action=dashboard' : 'game.php?
             <div style="margin-top: 15px; text-align: center;">
                 <button type="submit" name="save_horse_race_config" class="btn" style="background: #4caf50; border-color: #388e3c; color: white;">
                     <i class="fas fa-save"></i> Atualizar Corrida de Cavalos
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Barricade Battle -->
+    <div class="admin-card">
+        <div style="font-size: 16px; font-weight: bold; border-bottom: 2px solid #5c3a1e; padding-bottom: 5px; margin-bottom: 15px; color: #5c3a1e;">
+            <i class="fas fa-shield-alt"></i> Evento: Batalha da Barricada
+        </div>
+        <form action="<?= $adminBaseUrl ?>&mode=configs&tab=events" method="post">
+            <table class="vis" width="100%">
+                <tr>
+                    <td width="300"><strong>Estado do Evento:</strong></td>
+                    <td>
+                        <select name="event_barricade_active">
+                            <option value="1" <?= ($config['event_barricade_active'] ?? false) ? 'selected' : '' ?>>Ativado</option>
+                            <option value="0" <?= !($config['event_barricade_active'] ?? false) ? 'selected' : '' ?>>Desativado</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Data e Hora de Fim:</strong><br><small style="color:#666;">O evento será encerrado automaticamente nesta data. A loja fica aberta 24 h depois.</small></td>
+                    <td>
+                        <input type="datetime-local" name="event_barricade_end_date" value="<?= $barricadeDateVal ?>" style="padding: 5px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Meta da Barricada (pontos):</strong><br><small style="color:#666;">Soma dos pontos de todos os jogadores.</small></td>
+                    <td>
+                        <input type="number" name="event_barricade_goal" value="<?= (int) ($config['event_barricade_goal'] ?? 50000) ?>" min="1" step="1000" style="width: 120px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Fim do Evento Atual:</strong></td>
+                    <td>
+                        <span class="btn" style="padding: 3px 8px; font-size: 11px; background: <?= ($config['event_barricade_active'] ?? false) ? '#4caf50' : '#f44336' ?>; color: white; border: none; cursor: default;">
+                            <?= htmlspecialchars($config['event_barricade_end'] ?? 'Não definido') ?>
+                        </span>
+                    </td>
+                </tr>
+            </table>
+            <div style="margin-top: 15px; text-align: center;">
+                <button type="submit" name="save_barricade_config" class="btn" style="background: #4caf50; border-color: #388e3c; color: white;">
+                    <i class="fas fa-save"></i> Atualizar Batalha da Barricada
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Cave Explorer -->
+    <div class="admin-card">
+        <div style="font-size: 16px; font-weight: bold; border-bottom: 2px solid #5c3a1e; padding-bottom: 5px; margin-bottom: 15px; color: #5c3a1e;">
+            <i class="fas fa-gem"></i> Evento: Explorador da Caverna
+        </div>
+        <form action="<?= $adminBaseUrl ?>&mode=configs&tab=events" method="post">
+            <table class="vis" width="100%">
+                <tr>
+                    <td width="300"><strong>Estado do Evento:</strong></td>
+                    <td>
+                        <select name="event_cave_active">
+                            <option value="1" <?= ($config['event_cave_active'] ?? false) ? 'selected' : '' ?>>Ativado</option>
+                            <option value="0" <?= !($config['event_cave_active'] ?? false) ? 'selected' : '' ?>>Desativado</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Data e Hora de Fim:</strong><br><small style="color:#666;">O evento será encerrado automaticamente nesta data. A loja fica aberta 24 h depois.</small></td>
+                    <td>
+                        <input type="datetime-local" name="event_cave_end_date" value="<?= $caveDateVal ?>" style="padding: 5px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Tochas máximas:</strong><br><small style="color:#666;">Ganha-se 1 tocha a cada 5 minutos, até este limite.</small></td>
+                    <td>
+                        <input type="number" name="event_cave_energy_max" value="<?= (int) ($config['event_cave_energy_max'] ?? 10) ?>" min="1" max="100" style="width: 100px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Fim do Evento Atual:</strong></td>
+                    <td>
+                        <span class="btn" style="padding: 3px 8px; font-size: 11px; background: <?= ($config['event_cave_active'] ?? false) ? '#4caf50' : '#f44336' ?>; color: white; border: none; cursor: default;">
+                            <?= htmlspecialchars($config['event_cave_end'] ?? 'Não definido') ?>
+                        </span>
+                    </td>
+                </tr>
+            </table>
+            <div style="margin-top: 15px; text-align: center;">
+                <button type="submit" name="save_cave_config" class="btn" style="background: #4caf50; border-color: #388e3c; color: white;">
+                    <i class="fas fa-save"></i> Atualizar Explorador da Caverna
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Paladin Battle -->
+    <div class="admin-card">
+        <div style="font-size: 16px; font-weight: bold; border-bottom: 2px solid #5c3a1e; padding-bottom: 5px; margin-bottom: 15px; color: #5c3a1e;">
+            <i class="fas fa-chess-knight"></i> Evento: Batalha dos Paladinos
+        </div>
+        <form action="<?= $adminBaseUrl ?>&mode=configs&tab=events" method="post">
+            <table class="vis" width="100%">
+                <tr>
+                    <td width="300"><strong>Estado do Evento:</strong></td>
+                    <td>
+                        <select name="event_paladin_active">
+                            <option value="1" <?= ($config['event_paladin_active'] ?? false) ? 'selected' : '' ?>>Ativado</option>
+                            <option value="0" <?= !($config['event_paladin_active'] ?? false) ? 'selected' : '' ?>>Desativado</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Data e Hora de Fim:</strong><br><small style="color:#666;">O evento será encerrado automaticamente nesta data. A loja fica aberta 24 h depois.</small></td>
+                    <td>
+                        <input type="datetime-local" name="event_paladin_end_date" value="<?= $paladinDateVal ?>" style="padding: 5px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Bilhetes máximos:</strong><br><small style="color:#666;">Limite de bilhetes guardados para jogar.</small></td>
+                    <td>
+                        <input type="number" name="event_paladin_energy_max" value="<?= (int) ($config['event_paladin_energy_max'] ?? 10) ?>" min="1" max="100" style="width: 100px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Minutos por bilhete:</strong><br><small style="color:#666;">Tempo para recuperar 1 bilhete.</small></td>
+                    <td>
+                        <input type="number" name="event_paladin_ticket_minutes" value="<?= (int) ($config['event_paladin_ticket_minutes'] ?? 60) ?>" min="1" max="1440" style="width: 100px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Fim do Evento Atual:</strong></td>
+                    <td>
+                        <span class="btn" style="padding: 3px 8px; font-size: 11px; background: <?= ($config['event_paladin_active'] ?? false) ? '#4caf50' : '#f44336' ?>; color: white; border: none; cursor: default;">
+                            <?= htmlspecialchars($config['event_paladin_end'] ?? 'Não definido') ?>
+                        </span>
+                    </td>
+                </tr>
+            </table>
+            <div style="margin-top: 15px; text-align: center;">
+                <button type="submit" name="save_paladin_config" class="btn" style="background: #4caf50; border-color: #388e3c; color: white;">
+                    <i class="fas fa-save"></i> Atualizar Batalha dos Paladinos
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Monster Mountain -->
+    <div class="admin-card">
+        <div style="font-size: 16px; font-weight: bold; border-bottom: 2px solid #5c3a1e; padding-bottom: 5px; margin-bottom: 15px; color: #5c3a1e;">
+            <i class="fas fa-mountain"></i> Evento: Monstro da Montanha Negra
+        </div>
+        <form action="<?= $adminBaseUrl ?>&mode=configs&tab=events" method="post">
+            <table class="vis" width="100%">
+                <tr>
+                    <td width="300"><strong>Estado do Evento:</strong></td>
+                    <td>
+                        <select name="event_monster_active">
+                            <option value="1" <?= ($config['event_monster_active'] ?? false) ? 'selected' : '' ?>>Ativado</option>
+                            <option value="0" <?= !($config['event_monster_active'] ?? false) ? 'selected' : '' ?>>Desativado</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Data e Hora de Fim:</strong><br><small style="color:#666;">O evento será encerrado automaticamente nesta data. A loja fica aberta 24 h depois.</small></td>
+                    <td>
+                        <input type="datetime-local" name="event_monster_end_date" value="<?= $monsterDateVal ?>" style="padding: 5px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Energia máxima:</strong><br><small style="color:#666;">Limite de energia guardada para atacar os encontros.</small></td>
+                    <td>
+                        <input type="number" name="event_monster_energy_max" value="<?= (int) ($config['event_monster_energy_max'] ?? 24) ?>" min="1" max="100" style="width: 100px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Minutos por energia:</strong><br><small style="color:#666;">Tempo para recuperar 1 de energia.</small></td>
+                    <td>
+                        <input type="number" name="event_monster_energy_minutes" value="<?= (int) ($config['event_monster_energy_minutes'] ?? 30) ?>" min="1" max="1440" style="width: 100px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Fim do Evento Atual:</strong></td>
+                    <td>
+                        <span class="btn" style="padding: 3px 8px; font-size: 11px; background: <?= ($config['event_monster_active'] ?? false) ? '#4caf50' : '#f44336' ?>; color: white; border: none; cursor: default;">
+                            <?= htmlspecialchars($config['event_monster_end'] ?? 'Não definido') ?>
+                        </span>
+                    </td>
+                </tr>
+            </table>
+            <div style="margin-top: 15px; text-align: center;">
+                <button type="submit" name="save_monster_config" class="btn" style="background: #4caf50; border-color: #388e3c; color: white;">
+                    <i class="fas fa-save"></i> Atualizar Monstro da Montanha Negra
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Catapult Camp -->
+    <div class="admin-card">
+        <div style="font-size: 16px; font-weight: bold; border-bottom: 2px solid #5c3a1e; padding-bottom: 5px; margin-bottom: 15px; color: #5c3a1e;">
+            <i class="fas fa-crosshairs"></i> Evento: Acampamento das Catapultas
+        </div>
+        <form action="<?= $adminBaseUrl ?>&mode=configs&tab=events" method="post">
+            <table class="vis" width="100%">
+                <tr>
+                    <td width="300"><strong>Estado do Evento:</strong></td>
+                    <td>
+                        <select name="event_catapult_active">
+                            <option value="1" <?= ($config['event_catapult_active'] ?? false) ? 'selected' : '' ?>>Ativado</option>
+                            <option value="0" <?= !($config['event_catapult_active'] ?? false) ? 'selected' : '' ?>>Desativado</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Data e Hora de Fim:</strong><br><small style="color:#666;">O evento será encerrado automaticamente nesta data. A loja fica aberta 24 h depois.</small></td>
+                    <td>
+                        <input type="datetime-local" name="event_catapult_end_date" value="<?= $catapultDateVal ?>" style="padding: 5px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Munições máximas:</strong><br><small style="color:#666;">Limite de munições guardadas para disparar.</small></td>
+                    <td>
+                        <input type="number" name="event_catapult_energy_max" value="<?= (int) ($config['event_catapult_energy_max'] ?? 10) ?>" min="1" max="100" style="width: 100px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Minutos por munição:</strong><br><small style="color:#666;">Tempo para recuperar 1 munição.</small></td>
+                    <td>
+                        <input type="number" name="event_catapult_energy_minutes" value="<?= (int) ($config['event_catapult_energy_minutes'] ?? 30) ?>" min="1" max="1440" style="width: 100px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Fim do Evento Atual:</strong></td>
+                    <td>
+                        <span class="btn" style="padding: 3px 8px; font-size: 11px; background: <?= ($config['event_catapult_active'] ?? false) ? '#4caf50' : '#f44336' ?>; color: white; border: none; cursor: default;">
+                            <?= htmlspecialchars($config['event_catapult_end'] ?? 'Não definido') ?>
+                        </span>
+                    </td>
+                </tr>
+            </table>
+            <div style="margin-top: 15px; text-align: center;">
+                <button type="submit" name="save_catapult_config" class="btn" style="background: #4caf50; border-color: #388e3c; color: white;">
+                    <i class="fas fa-save"></i> Atualizar Acampamento das Catapultas
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Feira dos Nobres (Wheel) -->
+    <div class="admin-card">
+        <div style="font-size: 16px; font-weight: bold; border-bottom: 2px solid #5c3a1e; padding-bottom: 5px; margin-bottom: 15px; color: #5c3a1e;">
+            <i class="fas fa-dharmachakra"></i> Evento: Feira dos Nobres
+        </div>
+        <form action="<?= $adminBaseUrl ?>&mode=configs&tab=events" method="post">
+            <table class="vis" width="100%">
+                <tr>
+                    <td width="300"><strong>Estado do Evento:</strong></td>
+                    <td>
+                        <select name="event_wheel_active">
+                            <option value="1" <?= ($config['event_wheel_active'] ?? false) ? 'selected' : '' ?>>Ativado</option>
+                            <option value="0" <?= !($config['event_wheel_active'] ?? false) ? 'selected' : '' ?>>Desativado</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Data e Hora de Fim:</strong><br><small style="color:#666;">O evento será encerrado automaticamente nesta data.</small></td>
+                    <td>
+                        <input type="datetime-local" name="event_wheel_end_date" value="<?= $wheelDateVal ?>" style="padding: 5px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Minutos por giro grátis:</strong><br><small style="color:#666;">Tempo de espera entre giros da roda.</small></td>
+                    <td>
+                        <input type="number" name="event_wheel_spin_minutes" value="<?= (int) ($config['event_wheel_spin_minutes'] ?? 240) ?>" min="1" max="10080" style="width: 100px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Minutos da actividade:</strong><br><small style="color:#666;">Espera entre actividades da galinha.</small></td>
+                    <td>
+                        <input type="number" name="event_wheel_activity_minutes" value="<?= (int) ($config['event_wheel_activity_minutes'] ?? 60) ?>" min="1" max="10080" style="width: 100px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Custo de "Reabastecer e girar":</strong><br><small style="color:#666;">Pontos premium (sacos de ouro). 0 = grátis.</small></td>
+                    <td>
+                        <input type="number" name="event_wheel_refill_cost" value="<?= (int) ($config['event_wheel_refill_cost'] ?? 150) ?>" min="0" max="100000" style="width: 100px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Fim do Evento Atual:</strong></td>
+                    <td>
+                        <span class="btn" style="padding: 3px 8px; font-size: 11px; background: <?= ($config['event_wheel_active'] ?? false) ? '#4caf50' : '#f44336' ?>; color: white; border: none; cursor: default;">
+                            <?= htmlspecialchars($config['event_wheel_end'] ?? 'Não definido') ?>
+                        </span>
+                    </td>
+                </tr>
+            </table>
+            <div style="margin-top: 15px; text-align: center;">
+                <button type="submit" name="save_wheel_config" class="btn" style="background: #4caf50; border-color: #388e3c; color: white;">
+                    <i class="fas fa-save"></i> Atualizar Feira dos Nobres
                 </button>
             </div>
         </form>

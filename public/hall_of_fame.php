@@ -13,7 +13,17 @@ require_once __DIR__ . '/../app/bootstrap_public.php';
 // Autoloader manual para garantir carregamento
 require_once __DIR__ . '/../app/Controllers/Screens/HallOfFameScreen.php';
 
-$world = isset($_GET['world']) ? $_GET['world'] : '1';
+$world = $_GET['world'] ?? '1';
+if (!is_string($world) || !preg_match('/^[a-zA-Z0-9_-]{1,32}$/', $world)) {
+    http_response_code(400);
+    header('Content-Type: text/plain; charset=utf-8');
+    die('Parâmetro world inválido.');
+}
+if (!is_file(__DIR__ . '/../app/Config/Worlds/' . $world . '.php')) {
+    http_response_code(404);
+    header('Content-Type: text/plain; charset=utf-8');
+    die('Mundo não encontrado.');
+}
 
 try {
     $controller = new \App\Controllers\Screens\HallOfFameScreen($world);

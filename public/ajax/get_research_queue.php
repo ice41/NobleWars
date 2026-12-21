@@ -2,7 +2,8 @@
 // AJAX endpoint to get research queue HTML
 // Returns only the research queue table HTML for partial page updates
 
-session_start();
+if (is_file(__DIR__ . '/../session_boot.php')) { require_once __DIR__ . '/../session_boot.php'; }
+if (function_exists('noblewars_start_session')) { noblewars_start_session(); } else { session_start(); }
 session_write_close();
 
 require_once __DIR__ . '/../../app/bootstrap_ajax.php';
@@ -49,6 +50,15 @@ if (!$session) {
 }
 
 $db = Database::getInstance($worldDb, get_world_db_host(get_active_world()), get_world_db_user(get_active_world()), get_world_db_pass(get_active_world()));
+
+// Verify village ownership before returning the queue.
+$village = $db->fetch("SELECT id, userid FROM villages WHERE id = ?", [$villageId]);
+if (!$village || (int) $village['userid'] !== (int) $session['userid']) {
+    http_response_code(403);
+    echo '';
+    exit;
+}
+
 $unitsLib = new UnitsLibrary($worldDb);
 
 // Get research queue

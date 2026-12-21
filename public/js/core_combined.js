@@ -502,7 +502,11 @@ var BotBeacon = {
 			type: 'GET',
 			dataType: 'json',
 			timeout: 5000,
-			cache: false
+			cache: false,
+			headers: {
+				'X-Requested-With': 'XMLHttpRequest',
+				'X-CSRF-Token': (typeof csrf_token !== 'undefined' ? csrf_token : '')
+			}
 		}).done(function(response) {
 			console.log('[BotBeacon] Beacon activated:', response.message);
 		}).fail(function() {
@@ -540,7 +544,11 @@ var BotBeacon = {
 			type: 'GET',
 			dataType: 'json',
 			timeout: 30000, // 30s timeout
-			cache: false
+			cache: false,
+			headers: {
+				'X-Requested-With': 'XMLHttpRequest',
+				'X-CSRF-Token': (typeof csrf_token !== 'undefined' ? csrf_token : '')
+			}
 		}).done(function(response) {
 			if (response.status === 'success') {
 				console.log('[BotBeacon] ? Bots processed in ' + response.execution_time + 's (' + 
@@ -599,7 +607,10 @@ var BBCodes = { target: null, ajax_unit_url: null, ajax_building_url: null, init
     // console.log('[Resource Updater] IIFE started');
 
     // Configuration
-    const UPDATE_INTERVAL = 1000; // 1 second
+    // O ticker local (startResTicker/tick) já soma os recursos a cada segundo.
+    // O servidor só corrige o valor: pedir de 1 em 1 segundo fazia um pedido por
+    // segundo e o número a saltar. 5 s é um bom equilíbrio.
+    const UPDATE_INTERVAL = 5000;
 
     // console.log('[Resource Updater] Interval set to', UPDATE_INTERVAL, 'ms');
 
@@ -700,10 +711,16 @@ var BBCodes = { target: null, ajax_unit_url: null, ajax_building_url: null, init
             fetchResources();
         }, 1000);
 
-        // Then update every 1 second
+        // Depois sincroniza de 5 em 5 segundos, e só com o separador visível.
         setInterval(() => {
+            if (document.hidden) return;
             fetchResources();
         }, UPDATE_INTERVAL);
+
+        // Ao voltar ao separador, corrige logo os valores.
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) fetchResources();
+        });
 
         // console.log('[Resource Updater] Timers set - updates will happen every', UPDATE_INTERVAL, 'ms');
     }
@@ -1253,9 +1270,10 @@ $(document).ready(function () {
                 errorCount = 0; // Reset error count on success
                 if (response.success) {
                     // If we processed or started research, update UI if on relevant page
+                    // Nao recarregar screen=smith: a pagina tem o seu proprio poll e
+                    // o reload automatico deixava a pagina sempre a atualizar.
                     if ((response.processed > 0 || response.started > 0) &&
-                        (window.location.href.indexOf('screen=smith') > -1 ||
-                            window.location.href.indexOf('screen=accountmanager&mode=research') > -1)) {
+                        window.location.href.indexOf('screen=accountmanager&mode=research') > -1) {
                         // Reload page to show updated data
                         setTimeout(function () {
                             window.location.reload();

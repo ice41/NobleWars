@@ -1,4 +1,9 @@
 <?php
+// Fallback: o controlador pode vir de um core mais antigo sem estas chaves.
+$village = $village ?? ['id' => (int) ($_GET['village'] ?? 1)];
+$user = $user ?? [];
+$hkey = $hkey ?? ($session['hkey'] ?? '');
+?><?php
 /**
  * Consolidated Profile Settings View
  * Includes: Personal info, Email, Password, Username, Delete account

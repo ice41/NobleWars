@@ -20,13 +20,76 @@ global $conf;
 require_once __DIR__ . '/../../app/bootstrap_ajax.php';
 
 
+// Proteção: pedido AJAX autenticado com sessão de jogo válida e CSRF
+$worldParam = $_GET['world'] ?? '1';
+if (!is_string($worldParam) || !preg_match('/^[0-9]+$/', trim($worldParam)) || !is_file(__DIR__ . '/../../app/Config/Worlds/' . (int) trim($worldParam) . '.php')) {
+    ob_clean();
+    http_response_code(400);
+    header('Content-Type: application/json');
+    echo json_encode(['status' => 'error', 'message' => 'Invalid world']);
+    exit;
+}
+$world_id = (int) trim($worldParam);
+$isAjax = !empty($_SERVER['HTTP_X_REQUESTED_WITH'])
+    && strcasecmp((string) $_SERVER['HTTP_X_REQUESTED_WITH'], 'XMLHttpRequest') === 0;
+if (!$isAjax) {
+    ob_clean();
+    http_response_code(403);
+    header('Content-Type: application/json');
+    echo json_encode(['status' => 'error', 'message' => 'Forbidden']);
+    exit;
+}
+if (session_status() === PHP_SESSION_NONE) {
+    if (is_file(__DIR__ . '/../session_boot.php')) {
+        require_once __DIR__ . '/../session_boot.php';
+    }
+    if (function_exists('noblewars_start_session')) {
+        noblewars_start_session();
+    } else {
+        session_start();
+    }
+}
+$providedCsrf = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
+$sessionCsrf = $_SESSION['csrf_token'] ?? '';
+if (!is_string($sessionCsrf) || $sessionCsrf === '' || !is_string($providedCsrf) || !hash_equals($sessionCsrf, $providedCsrf)) {
+    ob_clean();
+    http_response_code(403);
+    header('Content-Type: application/json');
+    echo json_encode(['status' => 'error', 'message' => 'Forbidden']);
+    exit;
+}
+$sid = $_COOKIE['session_' . $world_id] ?? $_COOKIE['session'] ?? '';
+if (!is_string($sid) || $sid === '') {
+    ob_clean();
+    http_response_code(403);
+    header('Content-Type: application/json');
+    echo json_encode(['status' => 'error', 'message' => 'Forbidden']);
+    exit;
+}
+$worldDbName = get_world_db_name($world_id);
+$sessionModel = new \App\Models\SessionModel($worldDbName);
+$session = $sessionModel->checkSession($sid);
+if (!$session) {
+    ob_clean();
+    http_response_code(403);
+    header('Content-Type: application/json');
+    echo json_encode(['status' => 'error', 'message' => 'Forbidden']);
+    exit;
+}
+$account = \App\Core\Database::getInstance(\App\Core\Database::getGlobalDbName())->fetch(
+    "SELECT banned, activated FROM conta WHERE id = ?",
+    [(int) $session['userid']]
+);
+if (!$account || (int) ($account['banned'] ?? 0) !== 0 || (string) ($account['activated'] ?? '') !== '1') {
+    ob_clean();
+    http_response_code(403);
+    header('Content-Type: application/json');
+    echo json_encode(['status' => 'error', 'message' => 'Forbidden']);
+    exit;
+}
+
 // Set execution time limit to avoid long-running processes
 set_time_limit(60);
-
-
-// Only allow AJAX calls (but allow direct access for testing)
-$isAjax = (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && 
-           strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest');
 
 // Initialize cache directory
 $cacheDir = __DIR__ . '/../cache';
@@ -128,7 +191,6 @@ try {
     }
 
     // Determine world ID
-    $world_id = isset($_GET['world']) ? (int) $_GET['world'] : 1;
     $db_name = get_world_db_name($world_id);
 
     // Log start

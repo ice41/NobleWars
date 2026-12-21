@@ -597,13 +597,13 @@ $modes = [
                                         <tr>
                                             <th width="100"><?= __('screens.report.attacker') ?></th>
                                             <th><a
-                                                    href="game.php?village=<?= $village['id'] ?>&screen=info_player&id=<?= $report['from_user'] ?>"><?= $report['from_username'] ?></a>
+                                                    href="game.php?village=<?= $village['id'] ?>&screen=info_player&id=<?= $report['from_user'] ?>"><?= htmlspecialchars((string) ($report['from_username'] ?? ''), ENT_QUOTES, 'UTF-8') ?></a>
                                             </th>
                                         </tr>
                                         <tr>
                                             <td><?= __('screens.report.origin') ?></td>
                                             <td><a
-                                                    href="game.php?village=<?= $village['id'] ?>&screen=info_village&id=<?= $report['from_village'] ?>"><?= $report['from_villagename'] ?>
+                                                    href="game.php?village=<?= $village['id'] ?>&screen=info_village&id=<?= $report['from_village'] ?>"><?= htmlspecialchars((string) ($report['from_villagename'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                                                     (<?= $report['from_x'] ?>|<?= $report['from_y'] ?>)</a></td>
                                         </tr>
                                         <tr>
@@ -653,13 +653,13 @@ $modes = [
                                         <tr>
                                             <th width="100"><?= __('screens.report.defender') ?></th>
                                             <th><a
-                                                    href="game.php?village=<?= $village['id'] ?>&screen=info_player&id=<?= $report['to_user'] ?>"><?= $report['to_username'] ?></a>
+                                                    href="game.php?village=<?= $village['id'] ?>&screen=info_player&id=<?= $report['to_user'] ?>"><?= htmlspecialchars((string) ($report['to_username'] ?? ''), ENT_QUOTES, 'UTF-8') ?></a>
                                             </th>
                                         </tr>
                                         <tr>
                                             <td><?= __('screens.report.destination') ?></td>
                                             <td><a
-                                                    href="game.php?village=<?= $village['id'] ?>&screen=info_village&id=<?= $report['to_village'] ?>"><?= $report['to_villagename'] ?>
+                                                    href="game.php?village=<?= $village['id'] ?>&screen=info_village&id=<?= $report['to_village'] ?>"><?= htmlspecialchars((string) ($report['to_villagename'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                                                     (<?= $report['to_x'] ?>|<?= $report['to_y'] ?>)</a></td>
                                         </tr>
                                         <tr>
@@ -998,13 +998,13 @@ $modes = [
                                         <tr>
                                             <th width="100"><?= __('screens.report.from') ?></th>
                                             <th><a
-                                                    href="game.php?village=<?= $village['id'] ?>&screen=info_player&id=<?= $report['from_user'] ?>"><?= $report['from_username'] ?></a>
+                                                    href="game.php?village=<?= $village['id'] ?>&screen=info_player&id=<?= $report['from_user'] ?>"><?= htmlspecialchars((string) ($report['from_username'] ?? ''), ENT_QUOTES, 'UTF-8') ?></a>
                                             </th>
                                         </tr>
                                         <tr>
                                             <td><?= __('screens.report.origin') ?></td>
                                             <td><a
-                                                    href="game.php?village=<?= $village['id'] ?>&screen=info_village&id=<?= $report['from_village'] ?>"><?= $report['from_villagename'] ?>
+                                                    href="game.php?village=<?= $village['id'] ?>&screen=info_village&id=<?= $report['from_village'] ?>"><?= htmlspecialchars((string) ($report['from_villagename'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                                                     (<?= $report['from_x'] ?>|<?= $report['from_y'] ?>)</a></td>
                                         </tr>
                                     </table>
@@ -1014,13 +1014,13 @@ $modes = [
                                         <tr>
                                             <th width="100"><?= __('screens.report.to') ?></th>
                                             <th><a
-                                                    href="game.php?village=<?= $village['id'] ?>&screen=info_player&id=<?= $report['to_user'] ?>"><?= $report['to_username'] ?></a>
+                                                    href="game.php?village=<?= $village['id'] ?>&screen=info_player&id=<?= $report['to_user'] ?>"><?= htmlspecialchars((string) ($report['to_username'] ?? ''), ENT_QUOTES, 'UTF-8') ?></a>
                                             </th>
                                         </tr>
                                         <tr>
                                             <td><?= __('screens.report.destination') ?></td>
                                             <td><a
-                                                    href="game.php?village=<?= $village['id'] ?>&screen=info_village&id=<?= $report['to_village'] ?>"><?= $report['to_villagename'] ?>
+                                                    href="game.php?village=<?= $village['id'] ?>&screen=info_village&id=<?= $report['to_village'] ?>"><?= htmlspecialchars((string) ($report['to_villagename'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                                                     (<?= $report['to_x'] ?>|<?= $report['to_y'] ?>)</a></td>
                                         </tr>
                                         <tr>
@@ -1178,6 +1178,101 @@ $modes = [
                             </td>
                         </tr>
                     </table>
+
+                <?php elseif (in_array($report['type'] ?? '', ['weekly_top', 'event_notice'], true)): ?>
+                    <!-- Relatorio do top dez semanal e avisos de evento -->
+                    <?php
+                    $is_weekly_top = ($report['type'] ?? '') === 'weekly_top';
+                    // Cada evento tem a sua imagem. A chave do evento vem na coluna hives
+                    // e aqui escolhe-se o logotipo grande desse evento.
+                    // hives pode vir como lista (cache antiga do ReportScreen); nesse
+                    // caso fica vazio e usa-se a imagem pequena do aviso.
+                    $hives_raw = $report['hives'] ?? '';
+                    $event_key = '';
+                    $event_phase = '';
+                    if (!$is_weekly_top && is_string($hives_raw) && trim($hives_raw) !== '') {
+                        // hives = "evento:fase" (ex: horde:start)
+                        $parts = explode(':', trim($hives_raw), 2);
+                        $event_key = $parts[0];
+                        $event_phase = isset($parts[1]) ? $parts[1] : '';
+                    }
+                    $event_logos = [
+                        'horde' => 'graphic/events/ataque_horda/event_logo@2x.webp',
+                        'spring' => 'graphic/events/festival_de_primavera/logo.webp',
+                        'horse_race' => 'graphic/events/horse_race/event_logo.webp',
+                        'barricade' => 'graphic/events/batalha_de_barricada/event_logo@2x.webp',
+                        'cave' => 'graphic/events/cave_explorer/event_logo.webp',
+                        'paladin' => 'graphic/events/Batalha_dos_Paladinos/event_logo.webp',
+                        'monster' => 'graphic/events/Monstro_da_montanha_negra/logo.webp',
+                        'catapult' => 'graphic/events/Acampamento_de_catapultas/event_logo.webp',
+                        'wheel' => 'graphic/events/feira_dos_nobres/wheel.webp',
+                        'winter' => 'graphic/events/winter/door.png',
+                    ];
+                    $event_screens = [
+                        'horde' => 'event_horde',
+                        'spring' => 'event_spring',
+                        'horse_race' => 'event_horse_race',
+                        'barricade' => 'event_barricade',
+                        'cave' => 'event_cave',
+                        'paladin' => 'event_paladin',
+                        'monster' => 'event_monster',
+                        'catapult' => 'event_catapult',
+                        'wheel' => 'event_wheel',
+                        'winter' => 'event_winter',
+                    ];
+                    // Ecra da loja de cada evento. A loja fica aberta nas 24 h
+                    // depois da data de fim, por isso o aviso de fim leva o botao.
+                    // (O evento de Primavera nao tem ecra de loja separado.)
+                    $event_shops = [
+                        'horde' => 'event_horde_shop',
+                        'horse_race' => 'event_horse_race_shop',
+                        'spring' => 'event_spring',
+                        'barricade' => 'event_barricade_shop',
+                        'cave' => 'event_cave_shop',
+                        'paladin' => 'event_paladin_shop',
+                        'monster' => 'event_monster_shop',
+                        'catapult' => 'event_catapult_shop',
+                    ];
+                    $notice_image = $is_weekly_top
+                        ? 'graphic/icons/vip.png'
+                        : ($event_logos[$event_key] ?? (string) ($report['title_image'] ?? 'graphic/icons/award.png'));
+
+                    // Botao do aviso: Participar no inicio, Loja no fim.
+                    $action_url = '';
+                    $action_label = '';
+                    if (!$is_weekly_top && $event_key !== '') {
+                        if ($event_phase === 'start' && isset($event_screens[$event_key])) {
+                            $action_url = $event_screens[$event_key];
+                            $action_label = __('screens.events.notice_join', 'Participar');
+                        } elseif ($event_phase === 'end' && isset($event_shops[$event_key])) {
+                            $action_url = $event_shops[$event_key];
+                            $action_label = __('screens.events.notice_shop', 'Loja do evento');
+                        }
+                    }
+                    if ($action_url !== '') {
+                        $action_url = 'game.php?village=' . (int) $village['id'] . '&amp;screen=' . $action_url;
+                    }
+                    ?>
+                    <div class="content-border" style="max-width: 100%; margin: 0 auto;">
+                        <div style="background: #F4E4BC; border: 2px solid #DED3B9; padding: 12px; overflow: hidden;">
+                            <h3 style="margin: 0 0 8px 0;"><?= htmlspecialchars($report['title']) ?></h3>
+                            <!-- Imagem no mesmo molde dos awards (moldura frame2, 60x60) -->
+                            <div class="award level2" style="float: left; margin-right: 10px;">
+                                <img src="<?= $notice_image ?>" alt=""
+                                    style="display: block; width: 46px; height: 46px; object-fit: contain;">
+                            </div>
+                            <p><?= nl2br(htmlspecialchars($report['message'] ?? '')) ?></p>
+                            <?php if ($action_url !== ''): ?>
+                                <p style="margin: 10px 0 0 0;">
+                                    <a class="btn" href="<?= $action_url ?>"><?= $action_label ?></a>
+                                </p>
+                            <?php endif; ?>
+                            <?php if ($is_weekly_top): ?>
+                                <p><a href="game.php?village=<?= $village['id'] ?>&amp;screen=premium"><?= __('screens.report.premium_link', '» Premium') ?></a></p>
+                            <?php endif; ?>
+                            <div style="clear: both;"></div>
+                        </div>
+                    </div>
 
                 <?php else: ?>
                     <!-- Generic Report -->
@@ -1338,7 +1433,8 @@ $modes = [
                                 }
 
                                 if (!empty($r['title_image'])) {
-                                    echo '<img src="' . $r['title_image'] . '"> ';
+                                    $tw_icon_size = (isset($r['type']) && in_array($r['type'], ['weekly_top', 'event_notice'], true)) ? ' width="15" height="15"' : '';
+                                    echo '<img src="' . $r['title_image'] . '"' . $tw_icon_size . '> ';
                                 } elseif (isset($is_direct_path) && $is_direct_path) {
                                     echo '<img src="' . $icon . '" width="15" /> ';
                                 } else {
@@ -1371,6 +1467,14 @@ $modes = [
                         name="del" /></td>
                 <td>&nbsp;</td>
                 <td>
+                    <a href="game.php?village=<?= $village['id'] ?>&screen=report&mode=<?= $mode ?>&action=mark_read&h=<?= $hkey ?>"
+                       class="btn"
+                       id="report_mark_all_read_btn">
+                        <?= __('screens.report.mark_all_read_btn') ?: 'Marcar todos como lidos' ?>
+                    </a>
+                </td>
+                <td>&nbsp;</td>
+                <td>
                     <a href="game.php?village=<?= $village['id'] ?>&screen=report&mode=<?= $mode ?>&action=del_all"
                        class="btn btn-cancel"
                        id="report_delete_all_btn"
@@ -1384,6 +1488,11 @@ $modes = [
 <?php if (isset($_GET['deleted'])): ?>
     <p style="color: green; font-weight: bold; margin-top: 8px;">
         <?= __('screens.report.delete_all_success') ?: 'Todos os relatórios foram apagados com sucesso.' ?>
+    </p>
+<?php endif; ?>
+<?php if (isset($_GET['marked'])): ?>
+    <p style="color: green; font-weight: bold; margin-top: 8px;">
+        <?= __('screens.report.mark_all_read_success') ?: 'Todos os relatórios foram marcados como lidos.' ?>
     </p>
 <?php endif; ?>
 <?php endif; ?>

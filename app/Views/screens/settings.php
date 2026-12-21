@@ -1,14 +1,40 @@
+<?php
+// Fallback robusto: a aldeia actual pode não estar sempre presente nos dados da view
+$settingsVillageId = $village['id'] ?? ($_GET['village'] ?? 1);
+?>
+<style>
+    /* Texto escuro em todas as paginas de Definicoes (fora das tabelas):
+       o tema deixava o texto quase invisivel */
+    .settings-page,
+    .settings-page h2,
+    .settings-page h3,
+    .settings-page h4,
+    .settings-page p,
+    .settings-page li,
+    .settings-page ul,
+    .settings-page ol,
+    .settings-page label,
+    .settings-page legend,
+    .settings-page small,
+    .settings-page b,
+    .settings-page strong,
+    .settings-page span:not([class]) {
+        color: #2b1d0e !important;
+    }
+    .settings-page a:not([class]) { color: #7a3b00 !important; }
+    .settings-page .error { color: #b00020 !important; }
+    .settings-page .success { color: #1b5e20 !important; }
+    .settings-page .grey,
+    .settings-page .gray { color: #555555 !important; }
+</style>
+<div class="settings-page">
+
 <?php if (!empty($error)): ?>
     <span class="error"><?= $error ?></span>
 <?php endif; ?>
 <?php if (!empty($success)): ?>
     <span class="success"><?= $success ?></span>
 <?php endif; ?>
-
-<?php
-// Fallback robusto: a aldeia actual pode não estar sempre presente nos dados da view
-$settingsVillageId = $village['id'] ?? ($_GET['village'] ?? 1);
-?>
 
 <h2><?= __('screens.settings.title') ?></h2>
 
@@ -42,3 +68,5 @@ if (file_exists($viewPath)) {
     echo "Modo não implementado: " . htmlspecialchars($mode);
 }
 ?>
+
+</div>

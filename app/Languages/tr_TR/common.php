@@ -76,6 +76,7 @@ return [
     'game_quickbar' => 'Hızlı erişim çubuğu',
     'game_vacation' => 'Tatil modu',
     'game_command_sharing' => 'Komut paylaşımı',
+    'game_sleep_mode' => 'Uyku modu',
     'game_close' => 'Kapat',
     'game_inventory' => 'Envanter',
     'game_flags' => 'Bayraklar',

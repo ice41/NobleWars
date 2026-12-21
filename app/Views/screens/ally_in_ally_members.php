@@ -31,7 +31,9 @@
                         <input type="radio" name="id" value="<?= $arr['id'] ?>" />
                         <?php if (!empty($arr['icons'])): ?>
                             <?php foreach ($arr['icons'] as $graphic): ?>
-                                <img src="graphic/stat/<?= $graphic ?>.png" title="" alt="" />
+                                <img src="graphic/dots/stat/<?= $graphic ?>.png"
+                                    title="<?= __('screens.ally.' . ($graphic === 'green' ? 'active' : ($graphic === 'yellow' ? 'inactive_2_days' : ($graphic === 'red' ? 'inactive_week' : ($graphic === 'vacation' ? 'replacement_status' : ($graphic === 'birthday' ? 'birthday' : 'blocked')))))) ?>"
+                                    alt="" />
                             <?php endforeach; ?>
                         <?php endif; ?>
                     <?php endif; ?>
@@ -122,7 +124,7 @@
                     </td>
 
                     <td class="lit-item">
-                        <?php if (!empty($arr['vacation_id'])): ?>
+                        <?php if (!empty($arr['vacation_id']) && (int) ($arr['vacation_accept'] ?? 0) === 1): ?>
                             <a
                                 href="game.php?village=<?= $village['id'] ?>&screen=info_player&id=<?= $arr['vacation_id'] ?>"><?= htmlspecialchars($arr['vacation_name']) ?></a>
                         <?php endif; ?>

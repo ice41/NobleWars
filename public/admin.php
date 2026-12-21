@@ -42,6 +42,9 @@ try {
         case 'save_global_settings':
             $controller->saveGlobalSettings();
             break;
+        case 'create_voted_world':
+            $controller->createVotedWorld();
+            break;
         case 'client_update':
             $controller->clientUpdate();
             break;

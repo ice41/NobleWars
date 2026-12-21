@@ -9,6 +9,18 @@ $settings = $stock_settings ?? [];
 
 <h3><?= __('screens.accountmanager.stock.title') ?></h3>
 
+<?php if (!empty($success)): ?>
+    <div class="success_box" style="margin-bottom: 15px;">
+        <?= htmlspecialchars($success) ?>
+    </div>
+<?php endif; ?>
+
+<?php if (!empty($error)): ?>
+    <div class="error_box" style="margin-bottom: 15px;">
+        <?= htmlspecialchars($error) ?>
+    </div>
+<?php endif; ?>
+
 <div  class="mb-20" style="background: #f4e4bc; padding: 15px; border: 1px solid #7d510f;">
     <h4  style="margin-top: 0;"><?= __('screens.accountmanager.stock.distribute') ?></h4>
     <p  style="margin: 0;">
@@ -17,6 +29,7 @@ $settings = $stock_settings ?? [];
 </div>
 
 <form method="post" action="game.php?village=<?= $village['id'] ?>&screen=accountmanager&mode=stock&action=save">
+    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES) ?>">
 
     <!-- Settings -->
     <h4><?= __('screens.accountmanager.stock.settings') ?></h4>
@@ -193,11 +206,14 @@ $settings = $stock_settings ?? [];
 
     <div  class="text-center">
         <button type="submit" class="btn"><?= __('screens.accountmanager.stock.save_changes') ?></button>
-        <button type="button" class="btn"  style="margin-left: 10px;"
-            onclick="if(confirm('<?= __('screens.accountmanager.stock.confirm_reset') ?>')) window.location.href='game.php?village=<?= $village['id'] ?>&screen=accountmanager&mode=stock&action=reset';">
-            <?= __('screens.accountmanager.stock.reset_default') ?>
-        </button>
     </div>
 
-    <input type="hidden" name="h" value="<?= $session['hkey'] ?? '' ?>">
+    <input type="hidden" name="h" value="<?= $hkey ?? '' ?>">
+</form>
+
+<form method="post" class="text-center" style="margin-top: 10px;"
+    action="game.php?village=<?= $village['id'] ?>&screen=accountmanager&mode=stock&action=reset"
+    onsubmit="return confirm('<?= htmlspecialchars(__('screens.accountmanager.stock.confirm_reset'), ENT_QUOTES) ?>');">
+    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES) ?>">
+    <button type="submit" class="btn"><?= __('screens.accountmanager.stock.reset_default') ?></button>
 </form>

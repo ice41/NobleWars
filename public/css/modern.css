@@ -1,0 +1,1796 @@
+/* ============================================================
+   MODERN — CSS comum das paginas *_modern.php (public/css/modern.css)
+   Cada pagina usa o seu body.modern-<pagina> como ambito.
+   Gerado a partir dos <style> das views app/Views/*_modern.php
+   ============================================================ */
+
+:root { --medieval-gold: #c2b280; --medieval-brown: #3e2723; --parchment: #f4e4bc; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===================== index ===================== */
+
+body.modern-index {
+            font-family: 'Outfit', sans-serif;
+            background: #2b1d12;
+            color: #f4e4bc;
+            overflow-y: auto;
+            /* Alterado de hidden para permitir scroll no mobile */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.4)), url('../graphic/index/bg_modern2.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            /* Alterado de height para min-height */
+            display: flex;
+            flex-direction: column;
+        }
+
+body.modern-index .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(43, 29, 18, 0.6);
+            border-bottom: 2px solid var(--medieval-gold);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+        }
+
+body.modern-index .logo {
+            font-family: 'MedievalSharp', cursive;
+            font-size: 32px;
+            color: var(--medieval-gold);
+            text-decoration: none;
+            text-shadow: 2px 2px 0 #000;
+            letter-spacing: 2px;
+        }
+
+body.modern-index .nav-links a {
+            margin-left: 25px;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.3s;
+            opacity: 0.8;
+        }
+
+body.modern-index .nav-links a:hover {
+            opacity: 1;
+            color: var(--medieval-gold);
+            transform: translateY(-2px);
+        }
+
+body.modern-index .main-container {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            padding: 40px 5% 20px 5%;
+            align-items: start;
+            max-width: 1400px;
+            margin: 0 auto;
+            flex: 1;
+            overflow: visible;
+            position: relative;
+            /* Necessário para o login-block usar position: absolute */
+        }
+
+body.modern-index .hero-text h1 {
+            font-family: 'MedievalSharp', cursive;
+            font-size: 54px;
+            line-height: 1.0;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+        }
+
+body.modern-index .hero-text p {
+            font-size: 16px;
+            line-height: 1.4;
+            opacity: 0.9;
+            margin-bottom: 25px;
+            max-width: 500px;
+        }
+
+body.modern-index .login-block {
+            background-color: var(--parchment);
+            background-image:
+                radial-gradient(circle at center, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 70%),
+                url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.1'/%3E%3C/svg%3E");
+            border: 2px solid var(--medieval-gold);
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(160, 82, 45, 0.2);
+            padding: 25px !important;
+            width: 100%;
+            max-width: 340px;
+            color: var(--medieval-brown);
+            font-family: 'MedievalSharp', cursive;
+            justify-self: end;
+            transform: rotate(0.5deg);
+            z-index: 10;
+        }
+
+body.modern-index .login-block::after {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid rgba(93, 64, 55, 0.2);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+body.modern-index .login-block h2 {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #8c5f0d;
+            padding-bottom: 5px;
+            text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+body.modern-index .login-block label strong {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 5px;
+            font-weight: normal;
+        }
+
+body.modern-index .medieval-input {
+            width: 100%;
+            padding: 8px 12px;
+            margin-bottom: 12px;
+            background: #e6d5ac;
+            border: 2px solid #5d4037;
+            border-radius: 4px;
+            color: #2d1b10;
+            font-family: 'MedievalSharp', cursive;
+            font-size: 16px;
+            box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2);
+            outline: none;
+        }
+
+body.modern-index .medieval-button {
+            display: block;
+            width: 100%;
+            height: 40px;
+            line-height: 40px;
+            background: linear-gradient(to bottom, #8b5a2b 0%, #6d4c41 50%, #5d4037 100%);
+            border: 2px solid #3e2723;
+            border-radius: 4px;
+            color: #f5f5dc !important;
+            font-family: 'MedievalSharp', cursive;
+            font-size: 20px;
+            text-align: center;
+            text-decoration: none !important;
+            text-shadow: 2px 2px 2px #000;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            transition: 0.2s;
+        }
+
+body.modern-index .medieval-button:hover {
+            background: linear-gradient(to bottom, #a16b35 0%, #7e584a 50%, #6d4c41 100%);
+            transform: translateY(-2px);
+        }
+
+body.modern-index .news-section {
+            background: rgba(43, 29, 18, 0.7);
+            padding: 25px 40px;
+            border-radius: 12px;
+            border: 1px solid var(--medieval-gold);
+            backdrop-filter: blur(8px);
+            max-height: 320px;
+            overflow-y: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto 30px auto;
+        }
+
+body.modern-index .news-title {
+            font-family: 'MedievalSharp', cursive;
+            font-size: 22px;
+            color: var(--medieval-gold);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(194, 178, 128, 0.3);
+            padding-bottom: 5px;
+        }
+
+body.modern-index .news-slider {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+body.modern-index .news-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(194, 178, 128, 0.2);
+            text-align: center;
+        }
+
+body.modern-index .news-card h3 {
+            font-family: 'MedievalSharp', cursive;
+            color: white;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+body.modern-index .news-card span {
+            font-size: 11px;
+            opacity: 0.6;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+body.modern-index .news-card p {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #f4e4bc;
+        }
+
+body.modern-index .theme-switcher {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: var(--medieval-brown);
+            color: var(--parchment);
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'MedievalSharp', cursive;
+            border: 2px solid var(--medieval-gold);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            transition: 0.3s;
+        }
+
+body.modern-index .theme-switcher:hover {
+            background: #5d4037;
+            transform: scale(1.05);
+        }
+
+body.modern-index .world-scroll {
+            padding-right: 10px;
+            margin-bottom: 20px;
+        }
+
+body.modern-index .world-item {
+            margin-bottom: 12px;
+        }
+
+@media (max-width: 1000px) {
+    body.modern-index .navbar {
+                    flex-direction: column;
+                    gap: 15px;
+                    padding: 15px;
+                }
+    
+    body.modern-index .nav-links {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    gap: 10px;
+                }
+    
+    body.modern-index .nav-links a {
+                    margin-left: 0;
+                }
+    
+    body.modern-index .main-container {
+                    grid-template-columns: 1fr;
+                    text-align: center;
+                }
+    
+    body.modern-index .hero-text h1 {
+                    font-size: 38px;
+                }
+    
+    body.modern-index .hero-text p {
+                    margin: 0 auto 30px auto;
+                }
+    
+    body.modern-index .login-block {
+                    margin: 0 auto;
+                }
+    
+    body.modern-index .news-section {
+                    width: 100%;
+                    margin-top: 30px;
+                }
+    
+}
+
+@media (max-width: 600px) {
+    body.modern-index .hero-text h1 {
+                    font-size: 32px;
+                }
+    
+    body.modern-index .medieval-button {
+                    font-size: 16px;
+                }
+    
+    body.modern-index .login-block {
+                    padding: 15px !important;
+                }
+    
+}
+/* ===================== ativar ===================== */
+
+body.modern-ativar {
+            font-family: 'Outfit', sans-serif; background: #2b1d12; color: #f4e4bc;
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('../graphic/index/bg_modern.png');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            min-height: 100vh; display: flex; flex-direction: column; overflow-y: auto;
+        }
+
+body.modern-ativar .navbar {
+            display: flex; justify-content: space-between; align-items: center; width: 100%;
+            padding: 15px 5%; background: rgba(43, 29, 18, 0.8);
+            border-bottom: 2px solid var(--medieval-gold);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4); backdrop-filter: blur(8px);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+body.modern-ativar .logo { font-family: 'MedievalSharp', cursive; font-size: 28px; color: var(--medieval-gold); text-decoration: none; text-shadow: 2px 2px 0 #000; }
+
+body.modern-ativar .nav-links a { margin-left: 20px; color: white; text-decoration: none; font-size: 14px; font-weight: bold; opacity: 0.8; }
+
+body.modern-ativar .nav-links a:hover { opacity: 1; color: var(--medieval-gold); }
+
+body.modern-ativar .main-content {
+            flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; padding: 20px;
+        }
+
+body.modern-ativar .activation-card {
+            background-color: var(--parchment);
+            background-image: radial-gradient(circle at center, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 70%),
+                url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.1'/%3E%3C/svg%3E");
+            border: 3px solid var(--medieval-gold); border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), inset 0 0 40px rgba(160, 82, 45, 0.2);
+            padding: 30px; width: 100%; max-width: 480px; color: var(--medieval-brown);
+            position: relative; transform: rotate(-0.5deg);
+        }
+
+body.modern-ativar .activation-card::before {
+            content: ""; position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(93, 64, 55, 0.2); border-radius: 8px; pointer-events: none;
+        }
+
+body.modern-ativar h2 { font-family: 'MedievalSharp', cursive; font-size: 32px; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #8c5f0d; padding-bottom: 10px; }
+
+body.modern-ativar .instructions { font-size: 15px; line-height: 1.5; color: #5d4037; text-align: center; margin-bottom: 20px; font-weight: 500; }
+
+body.modern-ativar .form-group { margin-bottom: 20px; }
+
+body.modern-ativar label { display: block; font-family: 'MedievalSharp', cursive; font-size: 16px; margin-bottom: 5px; font-weight: bold; }
+
+body.modern-ativar .input-container { position: relative; }
+
+body.modern-ativar .input-container i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #5d4037; }
+
+body.modern-ativar .input-container input {
+            width: 100%; padding: 12px 12px 12px 38px; background: #e6d5ac; border: 2px solid #5d4037;
+            border-radius: 4px; color: #2d1b10; font-family: 'MedievalSharp', cursive; font-size: 16px;
+            outline: none; transition: 0.3s;
+        }
+
+body.modern-ativar .input-container input:focus { border-color: #8b5a2b; box-shadow: 0 0 8px rgba(139, 90, 43, 0.3); }
+
+body.modern-ativar .medieval-button {
+            display: block; width: 100%; height: 50px; line-height: 50px;
+            background: linear-gradient(to bottom, #8b5a2b 0%, #6d4c41 50%, #5d4037 100%);
+            border: 2px solid #3e2723; border-radius: 4px; color: #f5f5dc;
+            font-family: 'MedievalSharp', cursive; font-size: 22px; text-align: center;
+            text-decoration: none; text-shadow: 2px 2px 2px #000; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4); margin-top: 25px; transition: 0.2s;
+        }
+
+body.modern-ativar .medieval-button:hover { transform: translateY(-2px); filter: brightness(1.1); color: #fff; }
+
+body.modern-ativar .error-box { background: rgba(139, 35, 35, 0.1); border: 1px solid #8b2323; color: #8b2323; padding: 10px; border-radius: 4px; margin-bottom: 20px; font-weight: bold; text-align: center; font-size: 14px; }
+
+body.modern-ativar .success-box { background: rgba(46, 125, 50, 0.1); border: 1px solid #2e7d32; color: #2e7d32; padding: 12px; border-radius: 4px; margin-bottom: 25px; font-weight: bold; text-align: center; font-size: 16px; }
+
+body.modern-ativar .footer-info { position: fixed; bottom: 20px; color: var(--medieval-gold); font-size: 12px; opacity: 0.7; }
+/* ===================== password_recovery ===================== */
+
+body.modern-password-recovery {
+            font-family: 'Outfit', sans-serif; background: #2b1d12; color: #f4e4bc;
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('../graphic/index/bg_modern.png');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            min-height: 100vh; display: flex; flex-direction: column; overflow-y: auto;
+        }
+
+body.modern-password-recovery .navbar {
+            display: flex; justify-content: space-between; align-items: center; width: 100%;
+            padding: 15px 5%; background: rgba(43, 29, 18, 0.8);
+            border-bottom: 2px solid var(--medieval-gold);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4); backdrop-filter: blur(8px);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+body.modern-password-recovery .logo { font-family: 'MedievalSharp', cursive; font-size: 28px; color: var(--medieval-gold); text-decoration: none; text-shadow: 2px 2px 0 #000; }
+
+body.modern-password-recovery .nav-links a { margin-left: 20px; color: white; text-decoration: none; font-size: 14px; font-weight: bold; opacity: 0.8; }
+
+body.modern-password-recovery .nav-links a:hover { opacity: 1; color: var(--medieval-gold); }
+
+body.modern-password-recovery .main-content {
+            flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; padding: 20px;
+        }
+
+body.modern-password-recovery .recovery-card {
+            background-color: var(--parchment);
+            background-image: radial-gradient(circle at center, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 70%),
+                url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.1'/%3E%3C/svg%3E");
+            border: 3px solid var(--medieval-gold); border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), inset 0 0 40px rgba(160, 82, 45, 0.2);
+            padding: 30px; width: 100%; max-width: 480px; color: var(--medieval-brown);
+            position: relative; transform: rotate(-0.5deg);
+        }
+
+body.modern-password-recovery .recovery-card::before {
+            content: ""; position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(93, 64, 55, 0.2); border-radius: 8px; pointer-events: none;
+        }
+
+body.modern-password-recovery h2 { font-family: 'MedievalSharp', cursive; font-size: 36px; text-align: center; margin-bottom: 25px; border-bottom: 2px solid #8c5f0d; padding-bottom: 10px; }
+
+body.modern-password-recovery .form-group { margin-bottom: 20px; }
+
+body.modern-password-recovery label { display: block; font-family: 'MedievalSharp', cursive; font-size: 16px; margin-bottom: 5px; font-weight: bold; }
+
+body.modern-password-recovery input {
+            width: 100%; padding: 12px; background: #e6d5ac; border: 2px solid #5d4037;
+            border-radius: 4px; color: #2d1b10; font-family: 'MedievalSharp', cursive; font-size: 16px;
+            outline: none; transition: 0.3s;
+        }
+
+body.modern-password-recovery input:focus { border-color: #8b5a2b; box-shadow: 0 0 8px rgba(139, 90, 43, 0.3); }
+
+body.modern-password-recovery .medieval-button {
+            display: block; width: 100%; height: 50px; line-height: 50px;
+            background: linear-gradient(to bottom, #8b5a2b 0%, #6d4c41 50%, #5d4037 100%);
+            border: 2px solid #3e2723; border-radius: 4px; color: #f5f5dc;
+            font-family: 'MedievalSharp', cursive; font-size: 24px; text-align: center;
+            text-decoration: none; text-shadow: 2px 2px 2px #000; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4); margin-top: 25px; transition: 0.2s;
+        }
+
+body.modern-password-recovery .medieval-button:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+body.modern-password-recovery .back-link { display: block; text-align: center; margin-top: 20px; color: #7d510f; font-weight: bold; text-decoration: none; font-size: 14px; }
+
+body.modern-password-recovery .back-link:hover { text-decoration: underline; }
+
+body.modern-password-recovery .error-box { background: rgba(139, 35, 35, 0.1); border: 1px solid #8b2323; color: #8b2323; padding: 10px; border-radius: 4px; margin-bottom: 20px; font-weight: bold; text-align: center; }
+
+body.modern-password-recovery .success-box { background: rgba(46, 125, 50, 0.1); border: 1px solid #2e7d32; color: #2e7d32; padding: 10px; border-radius: 4px; margin-bottom: 20px; font-weight: bold; text-align: center; }
+
+body.modern-password-recovery .footer-info { position: fixed; bottom: 20px; color: var(--medieval-gold); font-size: 12px; opacity: 0.7; }
+/* ===================== register ===================== */
+
+body.modern-register {
+            font-family: 'Outfit', sans-serif; background: #2b1d12; color: #f4e4bc;
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('../graphic/index/bg_modern.png');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            min-height: 100vh; display: flex; flex-direction: column; overflow-y: auto;
+        }
+
+body.modern-register .navbar {
+            display: flex; justify-content: space-between; align-items: center; width: 100%;
+            padding: 15px 5%; background: rgba(43, 29, 18, 0.8);
+            border-bottom: 2px solid var(--medieval-gold);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4); backdrop-filter: blur(8px);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+body.modern-register .logo { font-family: 'MedievalSharp', cursive; font-size: 28px; color: var(--medieval-gold); text-decoration: none; text-shadow: 2px 2px 0 #000; }
+
+body.modern-register .nav-links a { margin-left: 20px; color: white; text-decoration: none; font-size: 14px; font-weight: bold; opacity: 0.8; }
+
+body.modern-register .nav-links a:hover { opacity: 1; color: var(--medieval-gold); }
+
+body.modern-register .main-content {
+            flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; padding: 20px;
+        }
+
+body.modern-register .register-card {
+            background-color: var(--parchment);
+            background-image: radial-gradient(circle at center, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 70%),
+                url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.1'/%3E%3C/svg%3E");
+            border: 3px solid var(--medieval-gold); border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), inset 0 0 40px rgba(160, 82, 45, 0.2);
+            padding: 30px; width: 100%; max-width: 480px; color: var(--medieval-brown);
+            position: relative; transform: rotate(-0.5deg);
+        }
+
+body.modern-register .register-card::before {
+            content: ""; position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(93, 64, 55, 0.2); border-radius: 8px; pointer-events: none;
+        }
+
+body.modern-register h2 { font-family: 'MedievalSharp', cursive; font-size: 38px; text-align: center; margin-bottom: 25px; border-bottom: 2px solid #8c5f0d; padding-bottom: 10px; }
+
+body.modern-register .form-group { margin-bottom: 15px; }
+
+body.modern-register label { display: block; font-family: 'MedievalSharp', cursive; font-size: 16px; margin-bottom: 5px; font-weight: bold; }
+
+body.modern-register input {
+            width: 100%; padding: 12px; background: #e6d5ac; border: 2px solid #5d4037;
+            border-radius: 4px; color: #2d1b10; font-family: 'MedievalSharp', cursive; font-size: 16px;
+            outline: none; transition: 0.3s;
+        }
+
+body.modern-register input:focus { border-color: #8b5a2b; box-shadow: 0 0 8px rgba(139, 90, 43, 0.3); }
+
+body.modern-register .medieval-button {
+            display: block; width: 100%; height: 50px; line-height: 50px;
+            background: linear-gradient(to bottom, #8b5a2b 0%, #6d4c41 50%, #5d4037 100%);
+            border: 2px solid #3e2723; border-radius: 4px; color: #f5f5dc;
+            font-family: 'MedievalSharp', cursive; font-size: 24px; text-align: center;
+            text-decoration: none; text-shadow: 2px 2px 2px #000; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4); margin-top: 25px; transition: 0.2s;
+        }
+
+body.modern-register .medieval-button:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+body.modern-register .back-link { display: block; text-align: center; margin-top: 20px; color: #7d510f; font-weight: bold; text-decoration: none; font-size: 14px; }
+
+body.modern-register .back-link:hover { text-decoration: underline; }
+
+body.modern-register .error-box { background: rgba(139, 35, 35, 0.1); border: 1px solid #8b2323; color: #8b2323; padding: 10px; border-radius: 4px; margin-bottom: 20px; font-weight: bold; text-align: center; }
+
+body.modern-register .footer-info { position: fixed; bottom: 20px; color: var(--medieval-gold); font-size: 12px; opacity: 0.7; }
+/* ===================== reset_password ===================== */
+
+body.modern-reset-password {
+            font-family: 'Outfit', sans-serif; background: #2b1d12; color: #f4e4bc;
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('../graphic/index/bg_modern.png');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            min-height: 100vh; display: flex; flex-direction: column; overflow-y: auto;
+        }
+
+body.modern-reset-password .navbar {
+            display: flex; justify-content: space-between; align-items: center; width: 100%;
+            padding: 15px 5%; background: rgba(43, 29, 18, 0.8);
+            border-bottom: 2px solid var(--medieval-gold);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4); backdrop-filter: blur(8px);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+body.modern-reset-password .logo { font-family: 'MedievalSharp', cursive; font-size: 28px; color: var(--medieval-gold); text-decoration: none; text-shadow: 2px 2px 0 #000; }
+
+body.modern-reset-password .nav-links a { margin-left: 20px; color: white; text-decoration: none; font-size: 14px; font-weight: bold; opacity: 0.8; }
+
+body.modern-reset-password .nav-links a:hover { opacity: 1; color: var(--medieval-gold); }
+
+body.modern-reset-password .main-content {
+            flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; padding: 20px;
+        }
+
+body.modern-reset-password .reset-card {
+            background-color: var(--parchment);
+            background-image: radial-gradient(circle at center, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 70%),
+                url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.1'/%3E%3C/svg%3E");
+            border: 3px solid var(--medieval-gold); border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), inset 0 0 40px rgba(160, 82, 45, 0.2);
+            padding: 30px; width: 100%; max-width: 480px; color: var(--medieval-brown);
+            position: relative; transform: rotate(-0.5deg);
+        }
+
+body.modern-reset-password .reset-card::before {
+            content: ""; position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(93, 64, 55, 0.2); border-radius: 8px; pointer-events: none;
+        }
+
+body.modern-reset-password h2 { font-family: 'MedievalSharp', cursive; font-size: 34px; text-align: center; margin-bottom: 25px; border-bottom: 2px solid #8c5f0d; padding-bottom: 10px; }
+
+body.modern-reset-password .form-group { margin-bottom: 15px; }
+
+body.modern-reset-password label { display: block; font-family: 'MedievalSharp', cursive; font-size: 16px; margin-bottom: 5px; font-weight: bold; }
+
+body.modern-reset-password input {
+            width: 100%; padding: 12px; background: #e6d5ac; border: 2px solid #5d4037;
+            border-radius: 4px; color: #2d1b10; font-family: 'MedievalSharp', cursive; font-size: 16px;
+            outline: none; transition: 0.3s;
+        }
+
+body.modern-reset-password input:focus { border-color: #8b5a2b; box-shadow: 0 0 8px rgba(139, 90, 43, 0.3); }
+
+body.modern-reset-password .medieval-button {
+            display: block; width: 100%; height: 50px; line-height: 50px;
+            background: linear-gradient(to bottom, #8b5a2b 0%, #6d4c41 50%, #5d4037 100%);
+            border: 2px solid #3e2723; border-radius: 4px; color: #f5f5dc;
+            font-family: 'MedievalSharp', cursive; font-size: 22px; text-align: center;
+            text-decoration: none; text-shadow: 2px 2px 2px #000; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4); margin-top: 25px; transition: 0.2s;
+        }
+
+body.modern-reset-password .medieval-button:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+body.modern-reset-password .back-link { display: block; text-align: center; margin-top: 20px; color: #7d510f; font-weight: bold; text-decoration: none; font-size: 14px; }
+
+body.modern-reset-password .back-link:hover { text-decoration: underline; }
+
+body.modern-reset-password .error-box { background: rgba(139, 35, 35, 0.1); border: 1px solid #8b2323; color: #8b2323; padding: 10px; border-radius: 4px; margin-bottom: 20px; font-weight: bold; text-align: center; }
+
+body.modern-reset-password .success-box { background: rgba(46, 125, 50, 0.1); border: 1px solid #2e7d32; color: #2e7d32; padding: 10px; border-radius: 4px; margin-bottom: 20px; font-weight: bold; text-align: center; }
+
+body.modern-reset-password .info-box { background: rgba(12, 84, 96, 0.1); border: 1px solid #bee5eb; color: #0c5460; padding: 12px; border-radius: 4px; margin-bottom: 20px; font-size: 14px; text-align: center; }
+
+body.modern-reset-password .footer-info { position: fixed; bottom: 20px; color: var(--medieval-gold); font-size: 12px; opacity: 0.7; }
+/* ===================== privacy ===================== */
+
+body.modern-privacy {
+            font-family: 'Outfit', sans-serif;
+            background: #2b1d12;
+            color: #f4e4bc;
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('../graphic/index/bg_modern.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+body.modern-privacy .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 5%; background: rgba(43, 29, 18, 0.8);
+            border-bottom: 2px solid var(--medieval-gold);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+            backdrop-filter: blur(8px);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+body.modern-privacy .logo { font-family: 'MedievalSharp', cursive; font-size: 28px; color: var(--medieval-gold); text-decoration: none; text-shadow: 2px 2px 0 #000; }
+
+body.modern-privacy .nav-links a { margin-left: 20px; color: white; text-decoration: none; font-size: 14px; font-weight: bold; opacity: 0.8; }
+
+body.modern-privacy .nav-links a:hover { opacity: 1; color: var(--medieval-gold); }
+
+body.modern-privacy .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+
+body.modern-privacy .privacy-header { text-align: center; margin-bottom: 40px; }
+
+body.modern-privacy .privacy-header h1 { font-family: 'MedievalSharp', cursive; font-size: 48px; color: var(--medieval-gold); text-shadow: 3px 3px 0 #000; margin-bottom: 10px; }
+
+body.modern-privacy .privacy-header p { font-size: 16px; opacity: 0.8; }
+
+body.modern-privacy .privacy-card {
+            background: rgba(43, 29, 18, 0.7);
+            border: 1px solid var(--medieval-gold);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            line-height: 1.7;
+        }
+
+body.modern-privacy .privacy-card h2 {
+            font-family: 'MedievalSharp', cursive;
+            color: var(--medieval-gold);
+            font-size: 22px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(194, 178, 128, 0.3);
+            padding-bottom: 8px;
+        }
+
+body.modern-privacy .privacy-card p { margin-bottom: 12px; }
+
+body.modern-privacy .privacy-card ul { padding-left: 20px; margin: 10px 0; }
+
+body.modern-privacy .privacy-card li { margin-bottom: 8px; }
+
+body.modern-privacy .privacy-card a { color: var(--medieval-gold); text-decoration: none; }
+
+body.modern-privacy .privacy-card a:hover { text-decoration: underline; }
+
+body.modern-privacy .email-placeholder { font-weight: bold; color: var(--medieval-gold); }
+
+body.modern-privacy .back-link { text-align: center; margin: 30px 0; }
+
+body.modern-privacy .back-link a { color: var(--medieval-gold); text-decoration: none; font-weight: bold; }
+
+body.modern-privacy .footer { text-align: center; padding: 40px; opacity: 0.7; font-size: 14px; }
+
+body.modern-privacy .footer-privacy-link { display: block; margin-top: 8px; color: var(--medieval-gold); text-decoration: none; }
+
+body.modern-privacy .footer-privacy-link:hover { text-decoration: underline; }
+/* ===================== rules ===================== */
+
+body.modern-rules {
+            font-family: 'Outfit', sans-serif; background: #2b1d12; color: #f4e4bc;
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('../graphic/index/bg_modern.png');
+            background-size: cover; background-position: center; background-attachment: fixed; min-height: 100vh;
+        }
+
+body.modern-rules .navbar {
+            display: flex; justify-content: space-between; align-items: center; padding: 15px 5%;
+            background: rgba(43, 29, 18, 0.8); border-bottom: 2px solid var(--medieval-gold);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4); backdrop-filter: blur(8px);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+body.modern-rules .logo { font-family: 'MedievalSharp', cursive; font-size: 28px; color: var(--medieval-gold); text-decoration: none; text-shadow: 2px 2px 0 #000; }
+
+body.modern-rules .nav-links a { margin-left: 20px; color: white; text-decoration: none; font-size: 14px; font-weight: bold; opacity: 0.8; }
+
+body.modern-rules .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+
+body.modern-rules .rules-header { text-align: center; margin-bottom: 40px; }
+
+body.modern-rules .rules-header h1 { font-family: 'MedievalSharp', cursive; font-size: 48px; color: var(--medieval-gold); text-shadow: 3px 3px 0 #000; margin-bottom: 10px; }
+
+body.modern-rules .rules-header p { font-size: 18px; opacity: 0.9; }
+
+body.modern-rules .rule-section {
+            background: rgba(43, 29, 18, 0.6); border: 1px solid var(--medieval-gold);
+            border-radius: 12px; margin-bottom: 20px; overflow: hidden; backdrop-filter: blur(5px);
+            transition: 0.3s;
+        }
+
+body.modern-rules .rule-section:hover { background: rgba(43, 29, 18, 0.8); border-color: #fff; }
+
+body.modern-rules .rule-header {
+            padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+        }
+
+body.modern-rules .rule-header h2 { font-family: 'MedievalSharp', cursive; font-size: 20px; color: var(--medieval-gold); }
+
+body.modern-rules .rule-header i { transition: 0.3s; }
+
+body.modern-rules .rule-header.active i { transform: rotate(180deg); }
+
+body.modern-rules .rule-content {
+            padding: 0 20px 20px; display: none; line-height: 1.6; color: #f4e4bc; border-top: 1px solid rgba(194, 178, 128, 0.2);
+            padding-top: 20px;
+        }
+
+body.modern-rules .rule-content.active { display: block; }
+
+body.modern-rules .footer { text-align: center; padding: 40px; opacity: 0.7; font-size: 14px; }
+/* ===================== team ===================== */
+
+body.modern-team {
+            font-family: 'Outfit', sans-serif;
+            background: #2b1d12;
+            color: #f4e4bc;
+            overflow-y: auto;
+            /* Alterado de hidden para permitir scroll no mobile */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.4)), url('../graphic/index/bg_modern2.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            /* Alterado de height para min-height */
+            display: flex;
+            flex-direction: column;
+        }
+
+body.modern-team .navbar {
+            display: flex; justify-content: space-between; align-items: center; padding: 15px 5%;
+            background: rgba(43, 29, 18, 0.8); border-bottom: 2px solid var(--medieval-gold);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4); backdrop-filter: blur(8px);
+        }
+
+body.modern-team .logo { font-family: 'MedievalSharp', cursive; font-size: 28px; color: var(--medieval-gold); text-decoration: none; text-shadow: 2px 2px 0 #000; }
+
+body.modern-team .nav-links a { margin-left: 20px; color: white; text-decoration: none; font-size: 14px; font-weight: bold; opacity: 0.8; }
+
+body.modern-team .container { max-width: 900px; margin: 60px auto; padding: 0 20px; }
+
+body.modern-team .team-card {
+            background: rgba(43, 29, 18, 0.7); border: 2px solid var(--medieval-gold);
+            border-radius: 15px; padding: 40px; backdrop-filter: blur(10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+body.modern-team h1 { font-family: 'MedievalSharp', cursive; font-size: 42px; color: var(--medieval-gold); text-align: center; margin-bottom: 20px; }
+
+body.modern-team .subtitle { text-align: center; opacity: 0.8; margin-bottom: 40px; line-height: 1.6; }
+
+body.modern-team .team-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+
+body.modern-team .team-table th { text-align: left; padding: 15px; border-bottom: 2px solid var(--medieval-gold); color: var(--medieval-gold); font-family: 'MedievalSharp', cursive; font-size: 18px; }
+
+body.modern-team .team-table td { padding: 15px; border-bottom: 1px solid rgba(194, 178, 128, 0.2); font-size: 16px; }
+
+body.modern-team .team-table tr:hover td { background: rgba(255,255,255,0.05); }
+
+body.modern-team .role-badge { 
+            display: inline-block; padding: 4px 12px; border-radius: 20px; 
+            background: rgba(194, 178, 128, 0.2); border: 1px solid var(--medieval-gold);
+            font-size: 12px; font-weight: bold; color: var(--medieval-gold);
+        }
+
+body.modern-team .footer { text-align: center; padding: 40px; opacity: 0.6; font-size: 14px; margin-top: 40px; }
+
+body.modern-team .team-wrapper {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 30px;
+        background: transparent;
+        border: 2px solid #c9a961;
+        border-radius: 4px;
+        box-shadow:
+            0 0 0 1px #8b6f3a inset,
+            0 10px 30px rgba(62, 39, 35, 0.25);
+        position: relative;
+        font-family: 'Crimson Text', serif;
+    }
+
+body.modern-team .team-wrapper::before,
+body.modern-team .team-wrapper::after {
+        content: "❖";
+        position: absolute;
+        color: #c9a961;
+        font-size: 1.4em;
+        top: 8px;
+    }
+
+body.modern-team .team-wrapper::before { left: 12px; }
+
+body.modern-team .team-wrapper::after { right: 12px; }
+
+body.modern-team .team-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        color: #3e2723;
+    }
+
+body.modern-team .team-table thead th {
+        font-family: 'Cinzel', serif;
+        font-weight: 600;
+        font-size: 0.85em;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #5d4037;
+        padding: 18px 16px;
+        text-align: left;
+        border-bottom: 2px solid #c9a961;
+        color: #f5e6c8;
+    }
+
+body.modern-team .team-table td {
+        padding: 14px 16px;
+        border-bottom: 1px dashed rgba(139, 111, 58, 0.3);
+        font-size: 1.05em;
+        vertical-align: middle;
+        transition: all 0.3s ease;
+        color: #f5e6c8;
+    }
+
+body.modern-team .team-table tbody tr:not(.category-row):hover td {
+        background: rgba(201, 169, 97, 0.1);
+        color: #2e1a0f;
+    }
+
+body.modern-team .team-table tbody tr:not(.category-row):hover i {
+        transform: scale(1.15);
+        transition: transform 0.3s ease;
+    }
+
+body.modern-team .team-table td i {
+        font-size: 1.15em;
+        transition: transform 0.3s ease;
+        filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
+    }
+
+body.modern-team .role-badge {
+        display: inline-block;
+        padding: 5px 14px;
+        font-family: 'Cinzel', serif;
+        font-size: 0.75em;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #5d4037;
+        background: linear-gradient(135deg, #f5e6c8 0%, #e8d9b0 100%);
+        border: 1px solid #c9a961;
+        border-radius: 2px;
+        box-shadow:
+            0 1px 3px rgba(62, 39, 35, 0.15),
+            inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        position: relative;
+    }
+
+body.modern-team .role-badge::before {
+        content: "✦";
+        margin-right: 6px;
+        color: #c9a961;
+        font-size: 0.8em;
+    }
+
+body.modern-team .category-row td {
+        padding: 12px 16px;
+        font-family: 'Cinzel', serif;
+        font-size: 0.8em;
+        font-weight: 700;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: #faf3e0;
+        background:
+            linear-gradient(to right,
+                rgba(62, 39, 35, 0) 0%,
+                rgba(62, 39, 35, 0.85) 15%,
+                rgba(62, 39, 35, 0.85) 85%,
+                rgba(62, 39, 35, 0) 100%);
+        border-bottom: 1px solid #c9a961;
+        border-top: 1px solid #c9a961;
+        text-align: center;
+        pointer-events: none; /* Remove qualquer interação */
+    }
+
+body.modern-team .category-row td::before,
+body.modern-team .category-row td::after {
+        content: "⚜";
+        color: #c9a961;
+        margin: 0 12px;
+        font-size: 0.9em;
+    }
+
+@media (max-width: 600px) {
+    body.modern-team .team-wrapper { padding: 15px; margin: 20px 10px; }
+    
+    body.modern-team .team-table td,
+    body.modern-team .team-table th { padding: 10px 8px; font-size: 0.95em; }
+    
+    body.modern-team .role-badge { font-size: 0.65em; letter-spacing: 1px; padding: 4px 8px; }
+    
+    body.modern-team .category-row td { letter-spacing: 2px; font-size: 0.7em; }
+    
+}
+/* ===================== hall_of_fame ===================== */
+
+body.modern-hall-of-fame {
+            font-family: 'Outfit', sans-serif;
+            background: #2b1d12;
+            color: #f4e4bc;
+            overflow-y: auto;
+            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('../graphic/index/bg_modern.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+body.modern-hall-of-fame .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 5%; background: rgba(43, 29, 18, 0.6);
+            border-bottom: 2px solid var(--medieval-gold);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+            backdrop-filter: blur(8px);
+        }
+
+body.modern-hall-of-fame .logo { font-family: 'MedievalSharp', cursive; font-size: 32px; color: var(--medieval-gold); text-decoration: none; text-shadow: 2px 2px 0 #000; letter-spacing: 2px; }
+
+body.modern-hall-of-fame .nav-links a { margin-left: 25px; color: white; text-decoration: none; font-size: 15px; font-weight: bold; transition: 0.3s; opacity: 0.8; }
+
+body.modern-hall-of-fame .nav-links a:hover { opacity: 1; color: var(--medieval-gold); transform: translateY(-2px); }
+
+body.modern-hall-of-fame .main-container {
+            display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px;
+            padding: 40px 5%; align-items: start; max-width: 1400px; margin: 0 auto;
+            flex: 1;
+        }
+
+body.modern-hall-of-fame .hero-text h1 { 
+            font-family: 'MedievalSharp', cursive; font-size: 48px; line-height: 1.1; 
+            margin-bottom: 25px; color: #fff; text-shadow: 3px 3px 0 rgba(0,0,0,0.5); 
+        }
+
+body.modern-hall-of-fame .hof-section {
+            background: rgba(43, 29, 18, 0.7);
+            border: 1px solid var(--medieval-gold);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+        }
+
+body.modern-hall-of-fame .hof-section h2 {
+            font-family: 'MedievalSharp', cursive;
+            color: var(--medieval-gold);
+            font-size: 26px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(194, 178, 128, 0.3);
+            padding-bottom: 10px;
+        }
+
+body.modern-hall-of-fame .hof-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+body.modern-hall-of-fame .hof-card {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(194, 178, 128, 0.2);
+        }
+
+body.modern-hall-of-fame .hof-card h3 {
+            font-family: 'MedievalSharp', cursive;
+            color: white;
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+body.modern-hall-of-fame .hof-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+body.modern-hall-of-fame .hof-table th {
+            color: var(--medieval-gold);
+            text-align: left;
+            padding: 0 8px 10px 0;
+            border-bottom: 1px solid rgba(194, 178, 128, 0.3);
+            font-size: 14px;
+        }
+
+body.modern-hall-of-fame .hof-table td {
+            padding: 10px 8px 10px 0;
+            color: #fff;
+            border-bottom: 1px dashed rgba(255,255,255,0.1);
+        }
+
+body.modern-hall-of-fame .hof-table th:first-child,
+body.modern-hall-of-fame .hof-table td:first-child {
+            width: 44px;
+            min-width: 44px;
+            padding-right: 12px;
+        }
+
+body.modern-hall-of-fame .hof-table th.text-right,
+body.modern-hall-of-fame .hof-table td.text-right {
+            text-align: right;
+            padding-right: 0;
+        }
+
+body.modern-hall-of-fame .hof-table tr:last-child td {
+            border-bottom: none;
+        }
+
+body.modern-hall-of-fame .hof-table a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+body.modern-hall-of-fame .hof-table a:hover {
+            color: var(--medieval-gold);
+        }
+
+body.modern-hall-of-fame .hof-rank {
+            background: var(--medieval-gold);
+            color: var(--medieval-brown);
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+body.modern-hall-of-fame .text-right {
+            text-align: right !important;
+        }
+
+body.modern-hall-of-fame .text-center {
+            text-align: center !important;
+        }
+
+body.modern-hall-of-fame .login-block {
+            background-color: var(--parchment);
+            background-image: 
+                radial-gradient(circle at center, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 70%),
+                url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.1'/%3E%3C/svg%3E");
+            border: 2px solid var(--medieval-gold);
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(160, 82, 45, 0.2);
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            color: var(--medieval-brown);
+            font-family: 'MedievalSharp', cursive;
+            position: relative;
+            margin: 0 auto;
+        }
+
+body.modern-hall-of-fame .login-block::after {
+            content: ""; position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(93, 64, 55, 0.2); border-radius: 4px; pointer-events: none;
+        }
+
+body.modern-hall-of-fame .login-block h2 {
+            font-size: 28px; text-align: center; margin-bottom: 20px;
+            border-bottom: 2px solid #8c5f0d; padding-bottom: 10px;
+            text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+body.modern-hall-of-fame .medieval-button {
+            display: block; width: 100%; height: 40px; line-height: 40px;
+            background: linear-gradient(to bottom, #8b5a2b 0%, #6d4c41 50%, #5d4037 100%);
+            border: 2px solid #3e2723; border-radius: 4px;
+            color: #f5f5dc !important; font-family: 'MedievalSharp', cursive; font-size: 18px;
+            text-align: center; text-decoration: none !important; text-shadow: 2px 2px 2px #000;
+            cursor: pointer; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            transition: 0.2s; margin-bottom: 10px;
+        }
+
+body.modern-hall-of-fame .medieval-button:hover { 
+            background: linear-gradient(to bottom, #a16b35 0%, #7e584a 50%, #6d4c41 100%); 
+            transform: translateY(-2px); 
+        }
+
+body.modern-hall-of-fame .medieval-button.active {
+            background: linear-gradient(to bottom, #4a6b35 0%, #3e582a 50%, #2d4017 100%);
+            border-color: #1a260f;
+        }
+
+body.modern-hall-of-fame .world-scroll {
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+body.modern-hall-of-fame .world-scroll::-webkit-scrollbar { width: 8px; }
+
+body.modern-hall-of-fame .world-scroll::-webkit-scrollbar-track { background: rgba(93, 64, 55, 0.1); border-radius: 4px; }
+
+body.modern-hall-of-fame .world-scroll::-webkit-scrollbar-thumb { background: #8b5a2b; border-radius: 4px; }
+
+body.modern-hall-of-fame .closed-icon { font-size: 0.8em; margin-left: 5px; }
+
+@media (max-width: 1000px) {
+    body.modern-hall-of-fame .main-container { grid-template-columns: 1fr; }
+    
+    body.modern-hall-of-fame .hof-grid { grid-template-columns: 1fr; }
+    
+    body.modern-hall-of-fame .hero-text h1 { font-size: 40px; text-align: center; }
+    
+}
+
+body.modern-hall-of-fame .medieval-button.closed {
+            background: linear-gradient(to bottom, #5a4a3a 0%, #4a3a2a 50%, #3a2a1a 100%);
+            opacity: 0.7;
+            cursor: not-allowed;
+            border-color: #2a1a0a;
+        }
+
+body.modern-hall-of-fame .medieval-button.closed:hover {
+            transform: none;
+            background: linear-gradient(to bottom, #5a4a3a 0%, #4a3a2a 50%, #3a2a1a 100%);
+        }
+
+body.modern-hall-of-fame .closed-icon {
+            font-size: 0.8em;
+            margin-left: 8px;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+/* ===================== world_info ===================== */
+
+body.modern-world-info {
+            font-family: 'Outfit', sans-serif;
+            background: #2b1d12;
+            color: #f4e4bc;
+            overflow-y: auto;
+            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('../graphic/index/bg_modern.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+body.modern-world-info .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 5%; background: rgba(43, 29, 18, 0.6);
+            border-bottom: 2px solid var(--medieval-gold);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+            backdrop-filter: blur(8px);
+        }
+
+body.modern-world-info .logo { font-family: 'MedievalSharp', cursive; font-size: 32px; color: var(--medieval-gold); text-decoration: none; text-shadow: 2px 2px 0 #000; letter-spacing: 2px; }
+
+body.modern-world-info .nav-links a { margin-left: 25px; color: white; text-decoration: none; font-size: 15px; font-weight: bold; transition: 0.3s; opacity: 0.8; }
+
+body.modern-world-info .nav-links a:hover { opacity: 1; color: var(--medieval-gold); transform: translateY(-2px); }
+
+body.modern-world-info .main-container {
+            display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px;
+            padding: 40px 5%; align-items: start; max-width: 1400px; margin: 0 auto;
+            flex: 1;
+        }
+
+body.modern-world-info .hero-text h1 {
+            font-family: 'MedievalSharp', cursive; font-size: 48px; line-height: 1.1;
+            margin-bottom: 15px; color: #fff; text-shadow: 3px 3px 0 rgba(0,0,0,0.5);
+        }
+
+body.modern-world-info .hero-intro {
+            font-size: 16px; line-height: 1.5; opacity: 0.85;
+            max-width: 700px; margin-bottom: 30px;
+        }
+
+body.modern-world-info .hof-section {
+            background: rgba(43, 29, 18, 0.7);
+            border: 1px solid var(--medieval-gold);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+        }
+
+body.modern-world-info .hof-section h2 {
+            font-family: 'MedievalSharp', cursive;
+            color: var(--medieval-gold);
+            font-size: 26px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(194, 178, 128, 0.3);
+            padding-bottom: 10px;
+        }
+
+body.modern-world-info .world-badge {
+            font-family: 'Outfit', sans-serif;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: linear-gradient(to bottom, #4a6b35 0%, #3e582a 50%, #2d4017 100%);
+            border: 1px solid #1a260f;
+            color: #f5f5dc;
+            text-shadow: 1px 1px 1px #000;
+        }
+
+body.modern-world-info .hof-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+body.modern-world-info .hof-card {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(194, 178, 128, 0.2);
+        }
+
+body.modern-world-info .hof-card h3 {
+            font-family: 'MedievalSharp', cursive;
+            color: white;
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+body.modern-world-info .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(255,255,255,0.1);
+        }
+
+body.modern-world-info .setting-row:last-child { border-bottom: none; }
+
+body.modern-world-info .setting-label { color: #ccc; font-size: 14px; }
+
+body.modern-world-info .setting-value { color: #fff; font-weight: bold; font-size: 14px; text-align: right; }
+
+body.modern-world-info .setting-value .resource-icon {
+            width: 16px;
+            height: 16px;
+            vertical-align: -3px;
+            margin-right: 2px;
+        }
+
+body.modern-world-info .text-center { text-align: center !important; }
+
+body.modern-world-info .login-block {
+            background-color: var(--parchment);
+            background-image:
+                radial-gradient(circle at center, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 70%),
+                url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.1'/%3E%3C/svg%3E");
+            border: 2px solid var(--medieval-gold);
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(160, 82, 45, 0.2);
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            color: var(--medieval-brown);
+            font-family: 'MedievalSharp', cursive;
+            position: relative;
+            margin: 0 auto;
+        }
+
+body.modern-world-info .login-block::after {
+            content: ""; position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(93, 64, 55, 0.2); border-radius: 4px; pointer-events: none;
+        }
+
+body.modern-world-info .login-block h2 {
+            font-size: 28px; text-align: center; margin-bottom: 20px;
+            border-bottom: 2px solid #8c5f0d; padding-bottom: 10px;
+            text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+body.modern-world-info .medieval-button {
+            display: block; width: 100%; height: 40px; line-height: 40px;
+            background: linear-gradient(to bottom, #8b5a2b 0%, #6d4c41 50%, #5d4037 100%);
+            border: 2px solid #3e2723; border-radius: 4px;
+            color: #f5f5dc !important; font-family: 'MedievalSharp', cursive; font-size: 18px;
+            text-align: center; text-decoration: none !important; text-shadow: 2px 2px 2px #000;
+            cursor: pointer; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            transition: 0.2s; margin-bottom: 10px;
+        }
+
+body.modern-world-info .medieval-button:hover {
+            background: linear-gradient(to bottom, #a16b35 0%, #7e584a 50%, #6d4c41 100%);
+            transform: translateY(-2px);
+        }
+
+body.modern-world-info .medieval-button.active {
+            background: linear-gradient(to bottom, #4a6b35 0%, #3e582a 50%, #2d4017 100%);
+            border-color: #1a260f;
+        }
+
+body.modern-world-info .world-scroll {
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+body.modern-world-info .world-scroll::-webkit-scrollbar { width: 8px; }
+
+body.modern-world-info .world-scroll::-webkit-scrollbar-track { background: rgba(93, 64, 55, 0.1); border-radius: 4px; }
+
+body.modern-world-info .world-scroll::-webkit-scrollbar-thumb { background: #8b5a2b; border-radius: 4px; }
+
+body.modern-world-info .back-home a { color: var(--medieval-gold); text-decoration: none; font-weight: bold; }
+
+@media (max-width: 1000px) {
+    body.modern-world-info .navbar { flex-direction: column; gap: 15px; padding: 15px; }
+    
+    body.modern-world-info .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    
+    body.modern-world-info .nav-links a { margin-left: 0; }
+    
+    body.modern-world-info .main-container { grid-template-columns: 1fr; }
+    
+    body.modern-world-info .hof-grid { grid-template-columns: 1fr; }
+    
+    body.modern-world-info .hero-text h1 { font-size: 40px; text-align: center; }
+    
+    body.modern-world-info .hero-intro { margin-left: auto; margin-right: auto; text-align: center; }
+    
+}
+
+@media (max-width: 600px) {
+    body.modern-world-info .setting-row { flex-direction: column; gap: 2px; }
+    
+    body.modern-world-info .setting-value { text-align: left; }
+    
+}
+
+/* ===================== paginas internas: statistics, vote, panel, user_info, shop, help ===================== */
+
+body.modern-statistics,
+body.modern-vote,
+body.modern-panel,
+body.modern-user-info,
+body.modern-shop,
+body.modern-help {
+    font-family: 'Outfit', sans-serif;
+    background: #2b1d12;
+    color: #f4e4bc;
+    overflow-y: auto;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('../graphic/index/bg_modern2.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body.modern-statistics .navbar,
+body.modern-vote .navbar,
+body.modern-panel .navbar,
+body.modern-user-info .navbar,
+body.modern-shop .navbar,
+body.modern-help .navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 5%; background: rgba(43, 29, 18, 0.6);
+    border-bottom: 2px solid var(--medieval-gold);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+}
+
+body.modern-statistics .logo,
+body.modern-vote .logo,
+body.modern-panel .logo,
+body.modern-user-info .logo,
+body.modern-shop .logo,
+body.modern-help .logo { font-size: 0; line-height: 0; }
+
+body.modern-statistics .nav-links a,
+body.modern-vote .nav-links a,
+body.modern-panel .nav-links a,
+body.modern-user-info .nav-links a,
+body.modern-shop .nav-links a,
+body.modern-help .nav-links a { margin-left: 25px; color: white; text-decoration: none; font-size: 15px; font-weight: bold; transition: 0.3s; opacity: 0.8; }
+
+body.modern-statistics .nav-links a:hover,
+body.modern-vote .nav-links a:hover,
+body.modern-panel .nav-links a:hover,
+body.modern-user-info .nav-links a:hover,
+body.modern-shop .nav-links a:hover,
+body.modern-help .nav-links a:hover { opacity: 1; color: var(--medieval-gold); transform: translateY(-2px); }
+
+body.modern-statistics .container,
+body.modern-vote .container,
+body.modern-panel .container,
+body.modern-user-info .container,
+body.modern-shop .container,
+body.modern-help .container { width: min(1000px, 94%); margin: 40px auto; padding: 0; flex: 1; }
+
+body.modern-shop .container.container-wide,
+body.modern-help .container.container-wide { width: min(1240px, 96%); }
+
+/* cartao base */
+body.modern-statistics .m-card,
+body.modern-vote .m-card,
+body.modern-panel .m-card,
+body.modern-user-info .m-card,
+body.modern-shop .m-card {
+    background: rgba(43, 29, 18, 0.72);
+    border: 2px solid var(--medieval-gold);
+    border-radius: 15px;
+    padding: 35px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+body.modern-statistics h1,
+body.modern-vote h1,
+body.modern-panel h1,
+body.modern-user-info h1,
+body.modern-shop h1 {
+    font-family: 'MedievalSharp', cursive;
+    font-size: 38px;
+    color: var(--medieval-gold);
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+body.modern-vote h2,
+body.modern-panel h2,
+body.modern-shop h2 {
+    font-family: 'MedievalSharp', cursive;
+    font-size: 24px;
+    color: var(--medieval-gold);
+    margin-bottom: 12px;
+}
+
+body.modern-vote p,
+body.modern-shop p.m-subtitle { font-size: 15px; opacity: 0.85; margin-bottom: 12px; }
+
+body.modern-statistics .m-subtitle,
+body.modern-vote .m-vote-meta { font-size: 14px; opacity: 0.8; }
+
+body.modern-vote a.inline { color: var(--medieval-gold); font-weight: bold; text-decoration: underline; }
+
+/* alertas */
+.m-alert { padding: 12px 14px; margin-bottom: 16px; font-size: 14px; border-radius: 6px; border: 1px solid var(--medieval-gold); background: rgba(194, 178, 128, 0.12); color: #f4e4bc; }
+.m-alert.ok { border-color: #6fbf73; background: rgba(74, 107, 53, 0.25); color: #d6f0c2; }
+.m-alert.err { border-color: #d97a6c; background: rgba(160, 50, 40, 0.28); color: #f6c9c2; }
+
+/* estatisticas */
+body.modern-statistics .m-world-pick { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+body.modern-statistics .m-world-pick label { font-size: 13px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: var(--medieval-gold); }
+body.modern-statistics .m-world-pick select { min-width: 220px; height: 40px; padding: 0 12px; background: rgba(20, 13, 8, 0.8); border: 1px solid var(--medieval-gold); border-radius: 6px; color: #f4e4bc; font-family: 'Outfit', sans-serif; font-size: 14px; outline: none; }
+body.modern-statistics .m-world-title { font-family: 'MedievalSharp', cursive; font-size: 26px; color: #fff; margin: 10px 0 16px; }
+body.modern-statistics .m-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+body.modern-statistics .m-table tr { border-bottom: 1px solid rgba(194, 178, 128, 0.2); }
+body.modern-statistics .m-table td { padding: 12px 10px; vertical-align: middle; }
+body.modern-statistics .m-table td.k { width: 200px; color: var(--medieval-gold); font-weight: bold; }
+body.modern-statistics .m-table td.v small { opacity: 0.7; }
+body.modern-statistics .m-res { display: inline-flex; align-items: center; gap: 5px; margin-right: 14px; }
+body.modern-statistics .m-res img { height: 16px; width: 16px; }
+body.modern-statistics .m-units-row { display: flex; flex-wrap: wrap; gap: 8px; }
+body.modern-statistics .m-unit-cell { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 44px; padding: 6px 4px; background: rgba(20, 13, 8, 0.6); border: 1px solid rgba(194, 178, 128, 0.3); border-radius: 6px; font-size: 12px; }
+body.modern-statistics .m-unit-cell img { height: 26px; width: 26px; object-fit: contain; }
+
+/* votacoes */
+body.modern-vote .m-q { margin-bottom: 22px; }
+body.modern-vote .m-q > h4 { font-size: 16px; color: #fff; margin-bottom: 10px; }
+body.modern-vote .m-q-desc { font-size: 14px; opacity: 0.8; margin-bottom: 10px; }
+body.modern-vote .m-opt-form { margin-bottom: 8px; }
+body.modern-vote .m-opt-btn,
+body.modern-vote .m-opt { display: grid; grid-template-columns: 1fr; gap: 6px; width: 100%; text-align: left; padding: 12px 14px; background: rgba(20, 13, 8, 0.6); border: 1px solid rgba(194, 178, 128, 0.35); border-radius: 8px; color: #f4e4bc; font-family: 'Outfit', sans-serif; font-size: 14px; cursor: pointer; transition: 0.2s; }
+body.modern-vote .m-opt-btn:hover { border-color: var(--medieval-gold); background: rgba(194, 178, 128, 0.12); }
+body.modern-vote .m-opt-btn.mine { border-color: var(--medieval-gold); background: rgba(194, 178, 128, 0.18); }
+body.modern-vote .m-opt .lbl,
+body.modern-vote .m-opt-btn .lbl { display: flex; justify-content: space-between; gap: 8px; font-weight: bold; }
+body.modern-vote .m-opt .lbl em,
+body.modern-vote .m-opt-btn .lbl em { color: var(--medieval-gold); font-style: normal; font-size: 12px; }
+body.modern-vote .track { display: block; height: 8px; background: rgba(0, 0, 0, 0.4); border-radius: 4px; overflow: hidden; }
+body.modern-vote .fill { display: block; height: 100%; background: linear-gradient(90deg, #8b6f3a, var(--medieval-gold)); }
+body.modern-vote .pct { font-size: 12px; opacity: 0.8; }
+body.modern-vote .m-empty { font-size: 15px; opacity: 0.8; }
+
+/* painel / user_info */
+body.modern-panel .m-panel-layout { display: grid; grid-template-columns: 190px minmax(0, 1fr) 240px; gap: 24px; align-items: start; }
+body.modern-panel .m-tabs { display: grid; gap: 6px; }
+body.modern-panel .m-tabs a { display: block; padding: 12px 14px; border-radius: 8px; border: 1px solid transparent; font-size: 13px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: #f4e4bc; opacity: 0.75; transition: 0.2s; }
+body.modern-panel .m-tabs a:hover { opacity: 1; background: rgba(194, 178, 128, 0.1); }
+body.modern-panel .m-tabs a.active { opacity: 1; color: var(--medieval-gold); border-color: var(--medieval-gold); background: rgba(194, 178, 128, 0.15); }
+body.modern-panel .m-panel-body { min-width: 0; }
+body.modern-panel .m-panel-body > h2 { margin-bottom: 14px; }
+
+body.modern-user-info .m-info-grid,
+body.modern-panel .m-info-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 22px; align-items: start; }
+.m-profile { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 26px 20px; background: rgba(20, 13, 8, 0.65); border: 1px solid var(--medieval-gold); border-radius: 12px; }
+.m-avatar { width: 84px; height: 84px; display: grid; place-items: center; margin-bottom: 14px; font-family: 'MedievalSharp', cursive; font-size: 34px; color: #fff; background: linear-gradient(160deg, #9a6631, #5c3a1e); border: 2px solid var(--medieval-gold); border-radius: 10px; }
+.m-profile h2 { font-family: 'MedievalSharp', cursive; font-size: 24px; color: #fff; margin-bottom: 10px; word-break: break-word; }
+.m-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; border: 1px solid; }
+.m-badge.active { color: #d6f0c2; border-color: #6fbf73; background: rgba(74, 107, 53, 0.3); }
+.m-badge.inactive { color: #f6c9c2; border-color: #d97a6c; background: rgba(160, 50, 40, 0.3); }
+.m-info-meta { width: 100%; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(194, 178, 128, 0.25); display: grid; gap: 3px; }
+.m-info-meta .k { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.7; }
+.m-info-meta .v { color: var(--medieval-gold); font-weight: bold; font-size: 14px; }
+.m-info-actions { width: 100%; display: grid; gap: 8px; margin-top: 18px; }
+.m-info-col { display: grid; gap: 16px; min-width: 0; }
+.m-card-inner { background: rgba(20, 13, 8, 0.55); border: 1px solid rgba(194, 178, 128, 0.35); border-radius: 10px; padding: 20px 22px; }
+.m-card-inner h3 { font-family: 'MedievalSharp', cursive; font-size: 18px; color: var(--medieval-gold); margin-bottom: 12px; }
+.m-card-inner > strong { font-size: 26px; color: var(--medieval-gold); margin-right: 6px; }
+.m-info-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(194, 178, 128, 0.15); font-size: 14px; }
+.m-info-row:last-child { border-bottom: 0; }
+.m-info-row .k { opacity: 0.8; }
+.m-info-row .v { color: var(--medieval-gold); font-weight: bold; word-break: break-word; text-align: right; }
+.m-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.m-stat { background: rgba(20, 13, 8, 0.55); border: 1px solid rgba(194, 178, 128, 0.35); border-radius: 10px; padding: 16px 18px; display: grid; gap: 4px; }
+.m-stat.gold { border-color: var(--medieval-gold); }
+.m-stat .k { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.8; }
+.m-stat strong { font-size: 24px; color: var(--medieval-gold); }
+.m-profile-card { display: flex; flex-direction: column; justify-content: flex-end; min-height: 280px; padding: 20px; border: 1px solid var(--medieval-gold); border-radius: 12px; background: linear-gradient(180deg, rgba(20, 13, 8, 0.05) 0%, rgba(20, 13, 8, 0.55) 55%, rgba(20, 13, 8, 0.95) 100%), url('../graphic/index/bg_modern2.png') center / cover no-repeat, #1b1612; }
+.m-profile-card .kicker { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--medieval-gold); margin-bottom: 4px; }
+.m-profile-card h3 { font-family: 'MedievalSharp', cursive; font-size: 24px; color: #fff; margin-bottom: 10px; }
+.m-profile-card .worlds { align-self: flex-start; padding: 4px 10px; background: rgba(20, 13, 8, 0.75); border: 1px solid rgba(194, 178, 128, 0.4); border-radius: 6px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+.m-donate-text { font-size: 15px; opacity: 0.85; margin-bottom: 18px; }
+
+/* formularios e botoes */
+.m-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 14px 0 18px; }
+.m-field label { display: block; font-size: 12px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: var(--medieval-gold); margin-bottom: 6px; }
+.m-input { width: 100%; height: 42px; padding: 0 12px; background: rgba(20, 13, 8, 0.8); border: 1px solid rgba(194, 178, 128, 0.45); border-radius: 6px; color: #f4e4bc; font-family: 'Outfit', sans-serif; font-size: 15px; outline: none; }
+.m-input:focus { border-color: var(--medieval-gold); box-shadow: 0 0 0 3px rgba(194, 178, 128, 0.2); }
+.m-form-actions { display: flex; justify-content: flex-end; }
+.m-btn, .m-btn-gold { display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 22px; border-radius: 8px; font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: 0.2s; }
+.m-btn { border: 1px solid var(--medieval-gold); background: rgba(194, 178, 128, 0.1); color: #f4e4bc; }
+.m-btn:hover { background: rgba(194, 178, 128, 0.22); }
+.m-btn.gold, .m-btn-gold { border: 1px solid #f3d59e; background: linear-gradient(180deg, #edc680, #c2b280); color: #1a140d; }
+.m-btn.gold:hover, .m-btn-gold:hover { filter: brightness(1.08); }
+
+/* loja */
+body.modern-shop .m-balance-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
+body.modern-shop .m-balance { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; background: rgba(20, 13, 8, 0.7); border: 1px solid var(--medieval-gold); border-radius: 8px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+body.modern-shop .m-balance strong { font-size: 16px; color: var(--medieval-gold); }
+body.modern-shop .m-connected { font-size: 14px; opacity: 0.85; }
+body.modern-shop .m-connected strong { color: var(--medieval-gold); }
+body.modern-shop .m-shop-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+body.modern-shop .m-pack { position: relative; display: flex; flex-direction: column; padding: 20px 16px 16px; background: rgba(20, 13, 8, 0.7); border: 1px solid rgba(194, 178, 128, 0.4); border-top: 2px solid var(--medieval-gold); border-radius: 10px; transition: 0.2s; }
+body.modern-shop .m-pack:hover { border-color: var(--medieval-gold); transform: translateY(-2px); }
+body.modern-shop .m-pack.popular { border-top-color: #fff; }
+body.modern-shop .m-pack.selected { border-color: var(--medieval-gold); box-shadow: 0 0 18px rgba(194, 178, 128, 0.35); }
+body.modern-shop .m-pack .bonus { align-self: center; margin: -32px 0 12px; padding: 4px 12px; border-radius: 999px; background: #2f7a45; border: 1px solid #4fbf72; color: #fff; font-size: 11px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+body.modern-shop .m-pack .amount { font-family: 'MedievalSharp', cursive; font-size: 30px; color: #fff; line-height: 1; text-align: center; }
+body.modern-shop .m-pack .unit { font-size: 11px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; color: var(--medieval-gold); margin: 6px 0 10px; text-align: center; }
+body.modern-shop .m-pack .pack-img { display: flex; align-items: center; justify-content: center; height: 84px; margin: 8px 0 12px; }
+body.modern-shop .m-pack .pack-img img { max-height: 84px; width: auto; max-width: 100%; object-fit: contain; }
+body.modern-shop .m-pack .price { padding: 9px 10px; border-radius: 6px; background: rgba(194, 178, 128, 0.16); border: 1px solid rgba(194, 178, 128, 0.45); text-align: center; font-size: 15px; font-weight: bold; color: var(--medieval-gold); margin-bottom: 12px; }
+body.modern-shop .m-pack .pop { align-self: center; padding: 4px 12px; margin: 0 0 10px; border-radius: 6px; background: #2563eb; color: #fff; font-size: 11px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; }
+body.modern-shop .m-pack .actions { display: grid; gap: 8px; margin-top: auto; }
+body.modern-shop .m-btn-buy { display: flex; align-items: center; justify-content: center; height: 40px; padding: 0 10px; background: linear-gradient(180deg, #edc680, #c2b280); border: 1px solid #f3d59e; border-radius: 8px; color: #1a140d; font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+body.modern-shop .m-btn-buy:hover { filter: brightness(1.08); }
+body.modern-shop .m-pay { margin-top: 24px; padding: 18px 20px; background: rgba(20, 13, 8, 0.75); border: 1px solid var(--medieval-gold); border-radius: 10px; }
+body.modern-shop .m-pay[hidden] { display: none; }
+body.modern-shop .m-pay-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+body.modern-shop .m-pay-head strong { font-size: 15px; color: #fff; }
+body.modern-shop .m-pay-close { width: 30px; height: 30px; border: 1px solid var(--medieval-gold); border-radius: 6px; background: transparent; color: #f4e4bc; cursor: pointer; }
+body.modern-shop .m-pay-close:hover { background: rgba(194, 178, 128, 0.15); }
+body.modern-shop .m-pay-buttons { max-width: 320px; }
+body.modern-shop .m-pay-msg { margin-top: 10px; font-size: 13px; opacity: 0.85; }
+body.modern-shop .m-pay-msg.err { color: #f6c9c2; opacity: 1; }
+body.modern-shop .m-shop-note { margin-top: 24px; font-size: 14px; font-weight: bold; color: #fff; }
+body.modern-shop .m-shop-text { margin-top: 10px; font-size: 13px; opacity: 0.75; line-height: 1.7; }
+
+/* ajuda */
+body.modern-help .m-help-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 20px; align-items: start; }
+body.modern-help .m-help-nav { display: grid; gap: 4px; padding: 14px; background: rgba(43, 29, 18, 0.72); border: 2px solid var(--medieval-gold); border-radius: 12px; position: sticky; top: 20px; }
+body.modern-help .m-help-nav a { display: block; padding: 9px 12px; border-radius: 6px; border-left: 2px solid transparent; font-size: 14px; font-weight: bold; color: #f4e4bc; opacity: 0.8; }
+body.modern-help .m-help-nav a:hover { opacity: 1; background: rgba(194, 178, 128, 0.12); }
+body.modern-help .m-help-nav a.active { opacity: 1; color: var(--medieval-gold); background: rgba(194, 178, 128, 0.18); border-left-color: var(--medieval-gold); }
+body.modern-help .m-help-body { background: var(--parchment); color: #3b260e; border: 2px solid var(--medieval-gold); border-radius: 12px; padding: 26px 28px; font-family: 'Outfit', sans-serif; font-size: 15px; line-height: 1.7; overflow-x: auto; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+body.modern-help .m-help-body h1, body.modern-help .m-help-body h2, body.modern-help .m-help-body h3 { font-family: 'MedievalSharp', cursive; color: #3b260e; margin: 14px 0 8px; }
+body.modern-help .m-help-body h1:first-child, body.modern-help .m-help-body h2:first-child { margin-top: 0; }
+body.modern-help .m-help-body p { margin-bottom: 10px; }
+body.modern-help .m-help-body a { color: #7d510f; font-weight: bold; }
+body.modern-help .m-help-body table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+body.modern-help .m-help-body th, body.modern-help .m-help-body td { border: 1px solid #c2b280; padding: 6px 8px; font-size: 14px; text-align: left; }
+body.modern-help .m-help-body th { background: #d4c4a0; }
+body.modern-help .m-help-body img { max-width: 100%; }
+
+@media (max-width: 1000px) {
+    body.modern-statistics .navbar,
+    body.modern-vote .navbar,
+    body.modern-panel .navbar,
+    body.modern-user-info .navbar,
+    body.modern-shop .navbar,
+    body.modern-help .navbar { flex-direction: column; gap: 12px; padding: 15px; }
+    body.modern-statistics .nav-links,
+    body.modern-vote .nav-links,
+    body.modern-panel .nav-links,
+    body.modern-user-info .nav-links,
+    body.modern-shop .nav-links,
+    body.modern-help .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    body.modern-statistics .nav-links a,
+    body.modern-vote .nav-links a,
+    body.modern-panel .nav-links a,
+    body.modern-user-info .nav-links a,
+    body.modern-shop .nav-links a,
+    body.modern-help .nav-links a { margin-left: 0; }
+    body.modern-panel .m-panel-layout { grid-template-columns: 1fr; }
+    body.modern-panel .m-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.modern-user-info .m-info-grid,
+    body.modern-panel .m-info-grid { grid-template-columns: 1fr; }
+    body.modern-shop .m-shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+    body.modern-help .m-help-layout { grid-template-columns: 1fr; }
+    body.modern-help .m-help-nav { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.modern-statistics .m-card,
+    body.modern-vote .m-card,
+    body.modern-panel .m-card,
+    body.modern-user-info .m-card,
+    body.modern-shop .m-card { padding: 22px 18px; }
+    body.modern-statistics h1,
+    body.modern-vote h1,
+    body.modern-panel h1,
+    body.modern-user-info h1,
+    body.modern-shop h1 { font-size: 28px; }
+    body.modern-statistics .m-table td.k { width: auto; display: block; padding-bottom: 2px; border: 0; }
+    body.modern-statistics .m-table td.v { display: block; padding-top: 2px; }
+    .m-form-row { grid-template-columns: 1fr; }
+    body.modern-shop .m-shop-grid { grid-template-columns: 1fr; }
+    .m-stats-grid { grid-template-columns: 1fr; }
+}
+
+/* ===================== rodape comum (components/footer_modern.php) ===================== */
+
+.mf-footer {
+    margin-top: auto;
+    border-top: 2px solid var(--medieval-gold);
+    background: rgba(20, 13, 8, 0.92);
+    backdrop-filter: blur(8px);
+    padding: 38px 0 22px;
+    color: #f4e4bc;
+    font-family: 'Outfit', sans-serif;
+}
+
+.mf-footer-inner {
+    width: min(1400px, 92%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.6fr repeat(4, 1fr);
+    gap: 28px;
+}
+
+.mf-brand {
+    display: inline-block;
+    margin-bottom: 10px;
+    font-family: 'MedievalSharp', cursive;
+    font-size: 26px;
+    color: var(--medieval-gold);
+    text-decoration: none;
+    text-shadow: 2px 2px 0 #000;
+    letter-spacing: 1px;
+}
+
+.mf-footer-brand p {
+    font-size: 13px;
+    color: #f4e4bc;
+    opacity: 0.75;
+}
+
+.mf-footer h4 {
+    font-family: 'MedievalSharp', cursive;
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: var(--medieval-gold);
+    margin-bottom: 12px;
+}
+
+.mf-footer ul {
+    list-style: none;
+    display: grid;
+    gap: 7px;
+}
+
+.mf-footer ul a {
+    font-size: 14px;
+    color: #f4e4bc;
+    opacity: 0.8;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.mf-footer ul a:hover {
+    opacity: 1;
+    color: var(--medieval-gold);
+}
+
+.mf-footer-bottom {
+    width: min(1400px, 92%);
+    margin: 26px auto 0;
+    padding-top: 16px;
+    border-top: 1px solid rgba(194, 178, 128, 0.25);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #f4e4bc;
+    opacity: 0.8;
+}
+
+.mf-footer-bottom a {
+    color: var(--medieval-gold);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.mf-footer-bottom a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+    .mf-footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mf-footer-brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 520px) {
+    .mf-footer-inner { grid-template-columns: 1fr; gap: 20px; }
+    .mf-brand { font-size: 22px; }
+}

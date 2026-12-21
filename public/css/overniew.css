@@ -665,11 +665,12 @@ img.align_event_halloween_top {
     top: 205px;
 }
 
+/* Grass behind the main building; drawn under the buildings (z-index 1) */
 img.align_event_christmas {
     position: absolute;
-    z-index: 10;
-    left: 500px;
-    top: 190px;
+    z-index: 1;
+    left: 405px;
+    top: 60px;
 }
 
 img.align_theater {

@@ -11,7 +11,8 @@
     <link rel="stylesheet" type="text/css" href="css/index.css" />
     <link rel="shortcut icon" href="graphic/icons/nwfavicon.ico" />
     <style>
-        .rules-container { max-width: 900px; margin: 20px auto; font-family: Verdana, Arial, sans-serif; }
+        .rules-container { max-width: 700px; margin: 20px auto; font-family: Verdana, Arial, sans-serif; }
+        #header .paladin { left: -120px; }
         .rules-header { background: linear-gradient(to bottom, #f4e4bc, #d4c4a0); border: 2px solid #8b6c42; padding: 15px 20px; margin-bottom: 20px; border-radius: 5px; text-align: center; }
         .rule-section { background: #f8f4e8; border: 2px solid #8b6c42; border-radius: 5px; margin-bottom: 15px; overflow: hidden; }
         .rule-section-header { background: linear-gradient(to bottom, #d4c4a0, #b4a480); padding: 12px 15px; border-bottom: 2px solid #8b6c42; cursor: pointer; }
@@ -28,7 +29,7 @@
                     <div class="navigation-holder">
                         <div class="navigation-wrapper">
                             <div id="navigation_span">
-                                <?php foreach ($linki as $link => $value) { echo '<a href="' . $link . '">' . $value . '</a> - '; } ?>
+                                <?php foreach ($links as $link => $value) { echo '<a href="' . $link . '">' . $value . '</a> - '; } ?>
                                 <span style="float: right; margin-right: 10px;">
                                     <?php include __DIR__ . '/components/language_selector_public.php'; ?>
                                 </span>

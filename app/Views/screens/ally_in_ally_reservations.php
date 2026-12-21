@@ -1,4 +1,9 @@
-<?php if ($res_disabled ?? false): ?>
+<?php
+// Fallback: o controlador pode vir de um core mais antigo sem estas chaves.
+$village = $village ?? ['id' => (int) ($_GET['village'] ?? 1)];
+$user = $user ?? [];
+$hkey = $hkey ?? ($session['hkey'] ?? '');
+?><?php if ($res_disabled ?? false): ?>
 
     <!-- System disabled -->
     <p><?= __('screens.ally.res_disabled_msg') ?></p>

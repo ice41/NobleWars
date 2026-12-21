@@ -2,7 +2,8 @@
 // AJAX endpoint to check research status
 // Returns JSON with current research queue and tech levels
 
-session_start();
+if (is_file(__DIR__ . '/../session_boot.php')) { require_once __DIR__ . '/../session_boot.php'; }
+if (function_exists('noblewars_start_session')) { noblewars_start_session(); } else { session_start(); }
 session_write_close();
 
 require_once __DIR__ . '/../../app/bootstrap_ajax.php';
@@ -48,6 +49,19 @@ if (!$session) {
 
 $db = Database::getInstance($worldDb, get_world_db_host(get_active_world()), get_world_db_user(get_active_world()), get_world_db_pass(get_active_world()));
 
+// Verify village ownership before processing events or returning data.
+$village = $db->fetch("SELECT * FROM villages WHERE id = ?", [$villageId]);
+if (!$village) {
+    http_response_code(404);
+    echo json_encode(['error' => 'Village not found']);
+    exit;
+}
+if ((int) $village['userid'] !== (int) $session['userid']) {
+    http_response_code(403);
+    echo json_encode(['error' => 'Permission denied']);
+    exit;
+}
+
 // CRITICAL: Process any completed events BEFORE checking status
 // This ensures research completes in real-time without page reload
 use App\Services\EventProcessor;
@@ -62,7 +76,6 @@ $research_queue = $db->fetchAll(
 );
 
 // Get current tech levels
-$village = $db->fetch("SELECT * FROM villages WHERE id = ?", [$villageId]);
 
 $valid_units = [
     'unit_spear',

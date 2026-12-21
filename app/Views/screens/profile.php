@@ -1,4 +1,9 @@
 <?php
+// Fallback: o controlador pode vir de um core mais antigo sem estas chaves.
+$village = $village ?? ['id' => (int) ($_GET['village'] ?? 1)];
+$user = $user ?? [];
+$hkey = $hkey ?? ($session['hkey'] ?? '');
+?><?php
 // Layout helpers
 $is_own_profile = ($user['id'] === $village['userid']);
 ?>
@@ -810,7 +815,7 @@ $is_own_profile = ($user['id'] === $village['userid']);
                                     </tr>
                                     <?php foreach ($blocked as $buser): ?>
                                         <tr>
-                                            <td><?php echo $buser['username']; ?></td>
+                                            <td><?php echo htmlspecialchars((string) $buser['username'], ENT_QUOTES, 'UTF-8'); ?></td>
                                             <td><a href="#"><?= __('screens.profile.unblock') ?></a></td>
                                         </tr>
                                     <?php endforeach; ?>

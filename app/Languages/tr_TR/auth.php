@@ -3,6 +3,8 @@
 return [
     'no_user' => 'Bu isimde bir oyuncu yok',
     'wrong_password' => 'Şifre yanlış',
+    'account_banned' => 'Hesabınız yasaklandı.',
+    'account_not_activated' => 'Hesabınız henüz etkinleştirilmedi.',
     'confirm_rules' => '<a href="rules.php">Kuralları</a> onaylamalısınız!',
     'password_too_short' => 'Şifre en az 4 karakter olmalıdır',
     'passwords_dont_match' => 'Şifre ve şifre tekrarı aynı olmalıdır',
@@ -14,5 +16,6 @@ return [
     'email_in_use' => 'Bu e-posta kullanımda!',
     'email_host_invalid' => 'E-posta alan adı geçerli değil (örn. gmail, hotmail geçerlidir)',
     'name_in_use' => 'Bu isimde bir oyuncu var. Farklı bir ad seçin.',
+    'name_invalid' => 'Ad yalnızca harf, rakam ve alt çizgi içerebilir.',
     'free_license_limit' => 'Bu sunucu Ücretsiz (Free) lisans anahtarı kullanıyor ve en fazla 10 kayıtlı oyuncuyla sınırlıdır. Sınırsız kayıt için lütfen Gold veya Diamond anahtar edinin.',
 ];

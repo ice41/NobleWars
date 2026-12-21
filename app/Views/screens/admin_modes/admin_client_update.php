@@ -1,6 +1,6 @@
 <h2><i class="fas fa-cloud-download-alt"></i> Atualizações do Motor</h2>
 <p style="color: #5c3a1e;">
-    Atualiza as <strong>páginas do lado cliente</strong> a partir de uma release assinada no GitHub.
+    Atualiza as <strong>páginas do lado cliente</strong> a partir do arquivo da tag mais recente no GitHub.
 </p>
 
 <?php $flash = $flash ?? null; ?>
@@ -38,10 +38,8 @@
             <tr>
                 <td><strong>Estado</strong></td>
                 <td>
-                    <?php if (!empty($check['has_update']) && !empty($check['assets'])): ?>
+                    <?php if (!empty($check['has_update'])): ?>
                         <span style="color:#b8860b;font-weight:bold;">Atualização disponível</span>
-                    <?php elseif (!empty($check['has_update'])): ?>
-                        <span style="color:#8b2f2f;font-weight:bold;">Release sem assets válidos</span>
                     <?php elseif (($check['available'] ?? null) === null): ?>
                         <span style="color:#8b2f2f;font-weight:bold;">Sem dados do GitHub</span>
                     <?php else: ?>
@@ -51,7 +49,13 @@
             </tr>
         </table>
 
-        <?php if (!empty($check['has_update']) && !empty($check['assets'])): ?>
+        <?php if (!empty($check['has_update'])): ?>
+            <div class="admin-alert info"
+                style="margin-top:10px;padding:10px 14px;border-radius:6px;background:#fff3cd;border:1px solid #ffeeba;color:#856404;">
+                <i class="fas fa-file-archive"></i>
+                Será aplicado o arquivo <strong><?= htmlspecialchars((string) ($check['available'] ?? '')) ?>.tar.gz</strong>
+                da tag no GitHub. Os ficheiros atuais são guardados em backup antes de substituir.
+            </div>
             <form method="post" action="<?= $adminBaseUrl ?>&mode=client_update"
                 onsubmit="return confirm('Aplicar a atualização? Os ficheiros atuais são guardados em backup.');">
                 <input type="hidden" name="apply_client_update" value="1">
@@ -62,17 +66,10 @@
                     <i class="fas fa-download"></i> Descarregar e aplicar
                 </button>
             </form>
-        <?php elseif (!empty($check['has_update']) && empty($check['assets'])): ?>
-            <div class="admin-alert error"
-                style="margin-top:10px;padding:10px 14px;border-radius:6px;background:#f8d7da;border:1px solid #f5c6cb;color:#721c24;">
-                <i class="fas fa-exclamation-triangle"></i>
-                <?= htmlspecialchars((string) ($check['asset_problem'] ?? 'A release mais recente não tem os 3 assets (tar.gz + manifest + assinatura).')) ?>
-            </div>
         <?php elseif (($check['available'] ?? null) === null && empty($error)): ?>
             <div class="admin-alert info" style="margin-top:10px;">
                 <i class="fas fa-info-circle"></i>
-                <?= htmlspecialchars((string) ($check['asset_problem'] ?? ('Nenhuma release com assets válidos foi encontrada no repositório ' . ($nwRepo ?? 'ice41/NobleWars') . '.'))) ?>
-                Publica uma release com os 3 assets (tar.gz + manifest + assinatura).
+                Nenhuma release/tag encontrada no repositório <?= htmlspecialchars((string) ($nwRepo ?? 'ice41/NobleWars')) ?>.
             </div>
         <?php endif; ?>
     <?php else: ?>

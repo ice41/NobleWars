@@ -17,10 +17,12 @@
             </td>
 
             <td>
-                <?php if (!empty($v['flag_type'])): ?>
-                    <img src="graphic/flags/<?= $v['flag_type'] ?>-<?= $v['flag_level'] ?>.png" 
-                         alt="<?= \App\Models\FlagsModel::getFlagName($v['flag_type']) ?>" 
-                         style="width:24px; vertical-align:middle; margin-right:5px;">
+                <?php if (!empty($v['flag_type'])):
+                    $flagTypeId = \App\Models\FlagsModel::getFlagTypeId($v['flag_type']);
+                    ?>
+                    <img src="graphic/flags/medium/<?= $flagTypeId ?>_<?= $v['flag_level'] ?>.png"
+                         alt="<?= \App\Models\FlagsModel::getFlagName($v['flag_type']) ?>"
+                         style="width:24px; height:24px; vertical-align:middle; margin-right:5px;">
                     <?= \App\Models\FlagsModel::getFlagName($v['flag_type']) . ' (' . __('screens.common.level') . ' ' . $v['flag_level'] . ')' ?>
                 <?php else: ?>
                     <span class="grey"><?= __('screens.flags.no_active_flag') ?></span>

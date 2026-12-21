@@ -24,10 +24,10 @@ if (NOBLEWARS_DEBUG) {
     ini_set('display_startup_errors', '0');
 }
 
-// Iniciar sessão uma única vez
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+// Iniciar sessão uma única vez, com atributos de cookie seguros.
+// Tolerante a instalacoes antigas sem o helper: nunca falha com erro fatal.
+if (is_file(__DIR__ . '/../public/session_boot.php')) { require_once __DIR__ . '/../public/session_boot.php'; }
+if (function_exists('noblewars_start_session')) { noblewars_start_session(); } else { session_start(); }
 
 // Carregar e inicializar o CoreFetcher
 require_once __DIR__ . '/CoreFetcher.php';

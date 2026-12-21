@@ -1,3 +1,4 @@
+<?php $adminNewgen = (($GLOBALS['conf']['index_theme'] ?? 'classic') === 'newgen'); ?>
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -6,6 +7,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Configurações Globais | NobleWars Admin</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <?php if ($adminNewgen): ?>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin_newgen.css">
+    <?php else: ?>
     <style>
         * {
             margin: 0;
@@ -134,9 +141,10 @@
             border: 1px solid #c3e6cb;
         }
     </style>
+    <?php endif; ?>
 </head>
 
-<body>
+<body class="nf-admin nf-admin-settings">
     <div style="max-width: 600px; margin: 0 auto;">
         <a href="admin.php?action=select_world" class="back-link"><i class="fas fa-arrow-left"></i> Voltar ao
             Seletor</a>
@@ -157,6 +165,8 @@
                 <?php endif; ?>
 
                 <form action="admin.php?action=save_global_settings" method="POST">
+                    <?php if (empty($_SESSION['admin_csrf_token'])) { $_SESSION['admin_csrf_token'] = bin2hex(random_bytes(32)); } ?>
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['admin_csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
                     <div class="form-group">
                         <label>Aparência do Site (Páginas Públicas):</label>
                         <div class="theme-options">
@@ -171,6 +181,12 @@
                                 <i class="fas fa-clapperboard"></i>
                                 <h3>Moderno</h3>
                                 <p>Fundo cinematográfico e layout de ecrã inteiro.</p>
+                            </label>
+                            <label class="theme-card <?= $currentTheme === 'newgen' ? 'active' : '' ?>">
+                                <input type="radio" name="index_theme" value="newgen" <?= $currentTheme === 'newgen' ? 'checked' : '' ?> onchange="updateCards(this)">
+                                <i class="fas fa-fire"></i>
+                                <h3>Newgen</h3>
+                                <p>Escuro com acento de fogo, navegação em maiúsculas e painel central de registo.</p>
                             </label>
                         </div>
                     </div>
@@ -279,6 +295,42 @@
                 </form>
             </div>
         </div>
+    </div>
+
+    <div class="form-container" style="margin-top: 24px;">
+        <h2>Criar mundo com as configurações votadas</h2>
+        <p style="margin-bottom: 12px; font-size: 13px;">
+            Votação do próximo mundo (vote.php) — votantes: <strong><?= (int)($voteVoters ?? 0) ?></strong>.
+        </p>
+
+        <?php if (!empty($voteWinners)): ?>
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px;">
+                <tr>
+                    <th style="text-align: left; padding: 8px; border-bottom: 2px solid #8b6c42;">Pergunta</th>
+                    <th style="text-align: left; padding: 8px; border-bottom: 2px solid #8b6c42;">Vencedora</th>
+                    <th style="text-align: left; padding: 8px; border-bottom: 2px solid #8b6c42;">Votos</th>
+                </tr>
+                <?php foreach ($voteWinners as $w): ?>
+                    <tr>
+                        <td style="padding: 8px; border-bottom: 1px solid #d4c4a0;"><?= htmlspecialchars($w['question_label']) ?></td>
+                        <td style="padding: 8px; border-bottom: 1px solid #d4c4a0; font-weight: bold;"><?= htmlspecialchars($w['label']) ?></td>
+                        <td style="padding: 8px; border-bottom: 1px solid #d4c4a0;"><?= (int)$w['votes'] ?> / <?= (int)$w['total'] ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </table>
+        <?php else: ?>
+            <p style="margin-bottom: 12px; font-size: 13px;">Ainda não há votos. O mundo será criado com a configuração base (1.php).</p>
+        <?php endif; ?>
+
+        <form method="post" action="admin.php?action=create_voted_world" onsubmit="return confirm('Criar o mundo com as configurações votadas? A votação será reiniciada.');">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['admin_csrf_token'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+            <div class="form-group">
+                <label for="world_id">ID do novo mundo (ex.: 3 ou classico2):</label>
+                <input type="text" id="world_id" name="world_id" required maxlength="16" pattern="[A-Za-z0-9_-]{1,16}" style="width: 100%; padding: 12px; border: 2px solid #8b6c42; border-radius: 4px; background: #fff; color: #3b260e; font-size: 14px;">
+                <p style="font-size: 11px; margin-top: 5px; opacity: 0.8; color: #5c3a1e;">Cria <code>app/Config/Worlds/&lt;id&gt;.php</code> com as opções vencedoras, a BD <code>lan_&lt;id&gt;</code> e reinicia os votos.</p>
+            </div>
+            <button type="submit" class="btn-save">Criar mundo com configurações votadas</button>
+        </form>
     </div>
 
     <script>

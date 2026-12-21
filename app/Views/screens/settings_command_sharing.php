@@ -1,4 +1,9 @@
-<?php if (!empty($error)): ?>
+<?php
+// Fallback: o controlador pode vir de um core mais antigo sem estas chaves.
+$village = $village ?? ['id' => (int) ($_GET['village'] ?? 1)];
+$user = $user ?? [];
+$hkey = $hkey ?? ($session['hkey'] ?? '');
+?><?php if (!empty($error)): ?>
     <div class="error_box"><?= $error ?></div>
 <?php elseif (!empty($success)): ?>
     <div class="success_box"><?= $success ?></div>
@@ -28,7 +33,7 @@
             <tr>
                 <td>
                     <a href="game.php?village=<?= $village['id'] ?>&screen=info_player&id=<?= $member['id'] ?>">
-                        <?= $member['username'] ?>
+                        <?= htmlspecialchars((string) $member['username'], ENT_QUOTES, 'UTF-8') ?>
                     </a>
                 </td>
                 <td>

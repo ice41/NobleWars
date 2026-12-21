@@ -99,9 +99,9 @@
                             <div class="navigation-wrapper">
                                 <div id="navigation_span">
                                     <?php
-                                    $lcount = count($linki);
+                                    $lcount = count($links);
                                     $i = 0;
-                                    foreach ($linki as $link => $value):
+                                    foreach ($links as $link => $value):
                                         $i++;
                                         ?>
                                         <a href="<?= $link ?>"><?= $value ?></a>
@@ -204,7 +204,7 @@
                             <?php foreach ($news as $id => $ogloszenie): ?>
                                 <div>
                                     <span
-                                        class="<?= ($ogloszenie['typ'] !== 0) ? 'global-' : '' ?>news"><?= $ogloszenie['nazwa'] ?></span>
+                                        class="<?= ($ogloszenie['typ'] !== 0) ? 'global-' : '' ?>news"><?= htmlspecialchars((string) $ogloszenie['nazwa'], ENT_QUOTES, 'UTF-8') ?></span>
                                     <strong><?= $ogloszenie['data'] ?></strong>
                                     <p><?= $bbParser->parse($ogloszenie['text']) ?></p>
                                 </div>
@@ -235,12 +235,12 @@
     <?php if (!empty($error)): ?>
         {"error":"<?= $error ?>"}
     <?php else: ?>
-        {"res":"<form action=\"/index.php?action=zaloguj\" method=\"post\" class=\"server-form\" id=\"server_select_list\">
+        {"res":"<form action=\"/index.php?action=login\" method=\"post\" class=\"server-form\" id=\"server_select_list\">
             \n\n\t\t\n\t<input name=\"user\" type=\"hidden\" value=\"<?= $user_info['id'] ?>\"><input name=\"password\"
                 type=\"hidden\" value=\"<?= $user_info['haslo'] ?>\">\n\n\t\t\n\t<div id=\"active_server\">\n\t\t\t\t\t<p
-                    class=\"pseudo-heading\">Em que mundo quer entrar?<\ /p>\n\t\t\t\t\t\t\t<div class=\"clearfix\"><?php foreach ($serwery as $serw): ?>\n\t\t\t\t\t\t<a href=\"#\" onclick=\"return
-                                    Index.submit_login('serwer=<?= $serw ?>');\">\n\t\t\t\t<span
-                            class=\"world_button_<?= (!in_array($serw, $user_info['serwery_gry'])) ? 'in' : '' ?>active\">Mundo <?= $serw ?><\ /span>\n\t\t\t<\ /a><?php endforeach; ?>\n\t\t\t\t\t\t<\
+                    class=\"pseudo-heading\">Em que mundo quer entrar?<\ /p>\n\t\t\t\t\t\t\t<div class=\"clearfix\"><?php foreach ($servers as $server): ?>\n\t\t\t\t\t\t<a href=\"#\" onclick=\"return
+                                    Index.submit_login('server=<?= $server ?>');\">\n\t\t\t\t<span
+                            class=\"world_button_<?= (!in_array($server, $user_info['serwery_gry'])) ? 'in' : '' ?>active\">Mundo <?= $server ?><\ /span>\n\t\t\t<\ /a><?php endforeach; ?>\n\t\t\t\t\t\t<\
                                         /div>\n\t\t\n\t\t\n\t\t\t\t\t<p class=\"pseudo-heading\" id=\"show_all_server\">
                                             \n\t\t\t\t<?php if ($user_info['admin'] === 0): ?><a
                                                 href=\"admin.php\">Entrar como admin<\ /a><?php endif; ?>\n\t\t\t<\ /p>

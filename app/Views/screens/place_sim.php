@@ -19,9 +19,9 @@
                                         <td><img src="graphic/unit/<?= $unit ?>.png" alt="" />
                                             <?= $units_names[$unit] ?></td>
                                         <td><input type="text" name="att_<?= $unit ?>"
-                                                value="<?= $_POST['att_' . $unit] ?? 0 ?>" size="5" /></td>
+                                                value="<?= htmlspecialchars((string) ($_POST['att_' . $unit] ?? 0)) ?>" size="5" /></td>
                                         <td><input type="text" name="def_<?= $unit ?>"
-                                                value="<?= $_POST['def_' . $unit] ?? 0 ?>" size="5" /></td>
+                                                value="<?= htmlspecialchars((string) ($_POST['def_' . $unit] ?? 0)) ?>" size="5" /></td>
                                     </tr>
                                 <?php endforeach; ?>
                                 <tr>
@@ -32,18 +32,18 @@
                                 <tr>
                                     <td>Muralha (<?= __('screens.common.level') ?>):</td>
                                     <td></td>
-                                    <td><input type="text" name="wall" value="<?= $_POST['wall'] ?? 0 ?>" size="5" />
+                                    <td><input type="text" name="wall" value="<?= htmlspecialchars((string) ($_POST['wall'] ?? 0)) ?>" size="5" />
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><strong>Moral (%)</strong></td>
-                                    <td><input type="text" name="moral" value="<?= $_POST['moral'] ?? 100 ?>"
+                                    <td><input type="text" name="moral" value="<?= htmlspecialchars((string) ($_POST['moral'] ?? 100)) ?>"
                                             size="5" /></td>
                                     <td></td>
                                 </tr>
                                 <tr>
                                     <td><strong>Sorte (%)</strong></td>
-                                    <td><input type="text" name="luck" value="<?= $_POST['luck'] ?? 0 ?>" size="5" />
+                                    <td><input type="text" name="luck" value="<?= htmlspecialchars((string) ($_POST['luck'] ?? 0)) ?>" size="5" />
                                         (-25 a 25)</td>
                                     <td></td>
                                 </tr>

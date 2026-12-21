@@ -218,7 +218,7 @@
                         <?php if (!$activated): ?>
                             <h2><?= __('public.activation.title') ?></h2>
                             <form action="ativar.php" method="post">
-                                <input type="hidden" name="akcja" value="aktywuj">
+                                <input type="hidden" name="action" value="activate">
 
                                 <div style="margin-bottom:15px;">
                                     <label>
@@ -234,8 +234,8 @@
                                     <label>
                                         <strong><?= __('public.activation.activation_code') ?></strong>
                                         <span>
-                                            <input name="password" type="text"
-                                                value="<?= htmlspecialchars($_REQUEST['kod'] ?? '') ?>" />
+                                            <input name="code" type="text"
+                                                value="<?= htmlspecialchars($_REQUEST['code'] ?? '') ?>" />
                                         </span>
                                     </label>
                                 </div>

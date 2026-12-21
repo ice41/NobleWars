@@ -13,6 +13,7 @@
             content="NobleWars é um jogo online para browser. Cada jogador possui uma pequena aldeia que deve liderar rumo ao poder e à glória." />
         <link rel="stylesheet" type="text/css" href="css/index.css" />
         <script type="text/javascript" src="js/index.js?1349701368"></script>
+        <?php if (!empty($turnstileEnabled)): ?><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><?php endif; ?>
     </head>
 
     <body>
@@ -25,9 +26,9 @@
                             <div class="navigation-wrapper">
                                 <div id="navigation_span">
                                     <?php
-                                    $lcount = count($linki);
+                                    $lcount = count($links);
                                     $i = 0;
-                                    foreach ($linki as $link => $value):
+                                    foreach ($links as $link => $value):
                                         $i++;
                                         ?>
                                         <a href="<?= $link ?>"><?= $value ?></a>
@@ -47,7 +48,7 @@
                     <div class="container-block-full">
                         <div class="container-top-full"></div>
                         <div class="container">
-                            <?php if ($mode === 'rejestracja'): ?>
+                            <?php if ($mode === 'register'): ?>
                                 <div class="info-block register" style="margin-left:10px">
                                     <script type="text/javascript">
                                         //<![CDATA[
@@ -116,7 +117,7 @@
                                             <table width="100%">
 
                                                 <tr>
-                                                    <td valign="top" width="20px"><input id="agb" value="1" name="agb"
+                                                    <td valign="top" width="20px"><input id="terms" value="1" name="terms"
                                                             type="checkbox" /></td>
                                                     <td>
                                                         Veja as regras antes de aceitar <a href="rules.php">Regras</a>.
@@ -125,25 +126,31 @@
                                             </table>
                                         </div><br />
 
-                                        <input class="button_middle" id="register_button" type="submit" value="Registar" />
+                                        <div><br />
+                                            <?php if (!empty($turnstileEnabled)): ?>
+                                                <div class="cf-turnstile" data-sitekey="<?= htmlspecialchars($turnstileSiteKey) ?>" data-theme="dark"></div>
+                                                <br />
+                                            <?php endif; ?>
+                                            <input class="button_middle" id="register_button" type="submit" value="Registar" />
+                                        </div>
                                     </form>
                                 </div>
                             <?php endif; ?>
 
-                            <?php if ($mode === 'powodzenie' && $pokaz): ?>
+                            <?php if ($mode === 'success' && $showSuccess): ?>
                                 <div class="info-block register" style="margin-left:10px">
-                                    <h3>Seu Registo no site <a href="index.php?log=<?= $username ?>"></a> executado com sucesso!
-                                        <?php if ($wa): ?>
-                                            Seu código de ativação é: <strong><?= $kod ?></strong> Agora pode usá-lo para
+                                    <h3>Seu Registo no site <a href="index.php?log=<?= htmlspecialchars(urlencode($username), ENT_QUOTES, 'UTF-8') ?>"></a> executado com sucesso!
+                                        <?php if ($activationEnabled): ?>
+                                            Seu código de ativação é: <strong><?= htmlspecialchars((string) $activationCode, ENT_QUOTES, 'UTF-8') ?></strong> Agora pode usá-lo para
                                             ativar sua conta! A ativação da conta pode ser encontrada nesta página:<a
                                                 href="ativar.php">Activar</a>
                                         <?php endif; ?>
                                     </h3><br>
                                     <p>
-                                        <?php if ($p_admin === 'false'): ?>
+                                        <?php if ($adminExists === 'false'): ?>
                                         <h3 class="error">Observação! O site ainda não tem um proprietário! Pode ativar sua
                                             conta + adicionar um administrador em <a
-                                                href="wlasciciel.php?gracz=<?= $username ?>">esta pgina: First administrador</a>
+                                                href="wlasciciel.php?player=<?= htmlspecialchars(urlencode($username), ENT_QUOTES, 'UTF-8') ?>">esta pgina: First administrador</a>
                                         </h3>
                                     <?php endif; ?>
                                 </div>

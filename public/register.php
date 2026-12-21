@@ -49,48 +49,63 @@ function cmp_str($str, $min, $max)
 	return $str;
 }
 
-function Kod($length)
+function generateActivationCode($length)
 {
 	try {
-		return bin2hex(random_bytes($length / 2));
+		return bin2hex(random_bytes(intdiv($length, 2)));
 	} catch (\Exception $e) {
 		$chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 		$str = "";
 		for ($i = 0; $i < $length; $i++) {
-			$str .= $chars[rand(0, strlen($chars) - 1)];
+			$str .= $chars[random_int(0, strlen($chars) - 1)];
 		}
 		return $str;
 	}
 }
 
 // Variáveis
-$mode = $_GET['mode'] ?? 'rejestracja';
+$mode = $_GET['mode'] ?? 'register';
 $error = '';
 $success = false;
-$new_user_id = 0;
+$newUserId = 0;
 $new_username = '';
 $activation_code = '';
 
-// Processar Registo
-if ($mode === 'rejestracja' && isset($_GET['action']) && $_GET['action'] === 'create') {
-	$name = trim($_POST['name'] ?? '');
-	$pass = $_POST['password'] ?? '';
-	$pass_confirm = $_POST['password_confirm'] ?? '';
-	$email = trim($_POST['email'] ?? '');
-	$agb = $_POST['agb'] ?? 0;
+// Cloudflare Turnstile (ativo apenas com as chaves preenchidas no config.php)
+$turnstileSiteKey = trim((string) ($conf['turnstile_site_key'] ?? ''));
+$turnstileEnabled = !empty($conf['turnstile_enabled'])
+    && $conf['turnstile_enabled'] !== 'false'
+    && $turnstileSiteKey !== ''
+    && trim((string) ($conf['turnstile_secret_key'] ?? '')) !== '';
 
-	if ($agb !== 1) {
+// Processar Registo
+if ($mode === 'register' && isset($_GET['action']) && $_GET['action'] === 'create') {
+	$name = trim($_POST['name'] ?? '');
+	$password = $_POST['password'] ?? '';
+	$passwordConfirm = $_POST['password_confirm'] ?? '';
+	$email = trim($_POST['email'] ?? '');
+	$termsAccepted = $_POST['terms'] ?? 0;
+
+	if ($turnstileEnabled && !\App\Helpers\TurnstileHelper::verify(
+		(string) ($_POST['cf-turnstile-response'] ?? ''),
+		(string) $conf['turnstile_secret_key'],
+		(string) ($_SERVER['REMOTE_ADDR'] ?? '')
+	)) {
+		$error = __('public.register.errors.captcha_failed');
+	} elseif ((int) $termsAccepted !== 1) {
 		$error = __('public.register.errors.confirm_rules');
-	} elseif (strlen($pass) < 8) {
+	} elseif (strlen($password) < 8) {
 		$error = __('public.register.errors.pass_too_short', ['min' => 8]);
-	} elseif ($pass !== $pass_confirm) {
+	} elseif ($password !== $passwordConfirm) {
 		$error = __('public.register.errors.pass_mismatch');
 	} else {
-		$check_name = cmp_str($name, 4, 24);
-		if ($check_name === "\005SHORT")
+		$nameCheck = cmp_str($name, 4, 24);
+		if ($nameCheck === "\005SHORT")
 			$error = __('public.register.errors.name_too_short', ['min' => 4]);
-		elseif ($check_name === "\005LONG")
+		elseif ($nameCheck === "\005LONG")
 			$error = __('public.register.errors.name_too_long', ['max' => 24]);
+		elseif (!preg_match('/^[\p{L}\p{N}_]+$/u', $name))
+			$error = __('public.register.errors.name_invalid');
 
 		if (empty($error)) {
 			if (strlen($email) < 4) {
@@ -99,8 +114,8 @@ if ($mode === 'rejestracja' && isset($_GET['action']) && $_GET['action'] === 'cr
 				$error = __('public.register.errors.email_invalid');
 			} else {
 				$domain = substr(strrchr($email, "@"), 1);
-				$dnsActive = @checkdnsrr("gmail.com", "MX");
-				if ($dnsActive && !@checkdnsrr($domain, "MX")) {
+				$dnsAvailable = @checkdnsrr("gmail.com", "MX");
+				if ($dnsAvailable && !@checkdnsrr($domain, "MX")) {
 					$error = __('public.register.errors.email_host_invalid');
 				}
 			}
@@ -108,40 +123,43 @@ if ($mode === 'rejestracja' && isset($_GET['action']) && $_GET['action'] === 'cr
 
 		if (empty($error)) {
 			// Verificar duplicados
-			$name_esc = mysqli_real_escape_string($conn, $name);
-			$email_esc = mysqli_real_escape_string($conn, $email);
+			$stmtUsername = mysqli_prepare($conn, "SELECT COUNT(id) FROM conta WHERE nazwa = ?");
+			mysqli_stmt_bind_param($stmtUsername, 's', $name);
+			mysqli_stmt_execute($stmtUsername);
+			$usernameCount = mysqli_fetch_array(mysqli_stmt_get_result($stmtUsername))[0];
+			mysqli_stmt_close($stmtUsername);
 
-			$stmt_name = mysqli_prepare($conn, "SELECT COUNT(id) FROM conta WHERE nazwa = ?");
-			mysqli_stmt_bind_param($stmt_name, 's', $name);
-			mysqli_stmt_execute($stmt_name);
-			$count_name = mysqli_fetch_array(mysqli_stmt_get_result($stmt_name))[0];
-			mysqli_stmt_close($stmt_name);
+			$stmtEmail = mysqli_prepare($conn, "SELECT COUNT(id) FROM conta WHERE email = ?");
+			mysqli_stmt_bind_param($stmtEmail, 's', $email);
+			mysqli_stmt_execute($stmtEmail);
+			$emailCount = mysqli_fetch_array(mysqli_stmt_get_result($stmtEmail))[0];
+			mysqli_stmt_close($stmtEmail);
 
-			$stmt_email = mysqli_prepare($conn, "SELECT COUNT(id) FROM conta WHERE email = ?");
-			mysqli_stmt_bind_param($stmt_email, 's', $email);
-			mysqli_stmt_execute($stmt_email);
-			$count_email = mysqli_fetch_array(mysqli_stmt_get_result($stmt_email))[0];
-			mysqli_stmt_close($stmt_email);
-
-			if ($count_name > 0) {
+			if ($usernameCount > 0) {
 				$error = __('public.register.errors.name_taken');
-			} elseif ($count_email > 0) {
+			} elseif ($emailCount > 0) {
 				$error = __('public.register.errors.email_taken');
 			} else {
 				// Criar conta
-				$pass_hash = \App\Helpers\SecurityHelper::hashPassword($pass);
-				$date_reg = time();
-				$ip_reg = $_SERVER['REMOTE_ADDR'];
+				$passwordHash = \App\Helpers\SecurityHelper::hashPassword($password);
+				$dateReg = time();
+				$ipReg = $_SERVER['REMOTE_ADDR'];
 
 				// Gerar código de ativação (32 caracteres)
-				$kod_caly = Kod(32);
+				$activation_code = generateActivationCode(32);
 
 				// SECURITY FIX: Explicitly set admin = 0 to prevent privilege escalation
-				$stmt_ins = mysqli_prepare($conn, "INSERT INTO conta (nazwa, haslo, email, date_reg, ip_reg, kod, admin, activated) VALUES (?, ?, ?, ?, ?, ?, 0, 0)");
-				mysqli_stmt_bind_param($stmt_ins, 'ssssss', $name, $pass_hash, $email, $date_reg, $ip_reg, $kod_caly);
-				if (mysqli_stmt_execute($stmt_ins)) {
-					$new_user_id = mysqli_insert_id($conn);
-					header("Location: register.php?mode=powodzenie&gracz=$new_user_id");
+				$stmtInsert = mysqli_prepare($conn, "INSERT INTO conta (nazwa, haslo, email, date_reg, ip_reg, kod, admin, activated) VALUES (?, ?, ?, ?, ?, ?, 0, 0)");
+				mysqli_stmt_bind_param($stmtInsert, 'ssssss', $name, $passwordHash, $email, $dateReg, $ipReg, $activation_code);
+				if (mysqli_stmt_execute($stmtInsert)) {
+					$newUserId = mysqli_insert_id($conn);
+					if (session_status() === PHP_SESSION_NONE) { session_start(); }
+					$_SESSION['register_success'] = [
+						'id' => (int) $newUserId,
+						'username' => $name,
+						'activation_code' => $activation_code,
+					];
+					header("Location: register.php?mode=success");
 					exit;
 				} else {
 					$error = __('public.register.errors.create_error', ['error' => mysqli_error($conn)]);
@@ -152,26 +170,22 @@ if ($mode === 'rejestracja' && isset($_GET['action']) && $_GET['action'] === 'cr
 }
 
 // Navigation menu
-$linki = [
+$links = [
 	'index.php' => __('public.index.title'),
 	'rules.php' => __('public.rules.title'),
 	'team.php' => __('public.team.title'),
 	'hall_of_fame.php' => __('public.hall_of_fame.title'),
+	'world_info.php' => __('public.world_info.title'),
 	'help.php' => __('public.help.title'),
 ];
 
-// Modo Sucesso
-if ($mode === 'powodzenie' && isset($_GET['gracz'])) {
-	$uid = (int) $_GET['gracz'];
-	$stmt_user = mysqli_prepare($conn, "SELECT nazwa, kod FROM conta WHERE id = ?");
-	mysqli_stmt_bind_param($stmt_user, 'i', $uid);
-	mysqli_stmt_execute($stmt_user);
-	$user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt_user));
-	mysqli_stmt_close($stmt_user);
-	if ($user) {
+// Modo Sucesso (apenas dados da propria sessao; nunca por ID no URL)
+if ($mode === 'success') {
+	$regSuccess = $_SESSION['register_success'] ?? null;
+	if (is_array($regSuccess) && !empty($regSuccess['username'])) {
 		$success = true;
-		$new_username = $user['nazwa'];
-		$activation_code = $user['kod'];
+		$new_username = (string) $regSuccess['username'];
+		$activation_code = (string) ($regSuccess['activation_code'] ?? '');
 	}
 }
 
@@ -181,7 +195,10 @@ $current_theme = $conf['index_theme'] ?? 'classic';
 mysqli_close($conn);
 
 // Carregar a vista correspondente
-if ($current_theme === 'modern') {
+if ($current_theme === 'newgen') {
+    include __DIR__ . '/../app/Views/components/newgen_context.php';
+    include __DIR__ . '/../app/Views/register_newgen.php';
+} elseif ($current_theme === 'modern') {
     include __DIR__ . '/../app/Views/register_modern.php';
 } else {
     include __DIR__ . '/../app/Views/register_classic.php';

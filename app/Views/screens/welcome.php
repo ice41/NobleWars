@@ -105,10 +105,16 @@
                             $counter = 0;
                             foreach ($news as $item): 
                                 $counter++;
+                                $newsTitle = trim((string) ($item['nazwa'] ?? ''));
+                                $newsDate = trim((string) ($item['data'] ?? ''));
                             ?>
                                 <div class="news-item welcome-news-item" style="<?= $counter < $total_news ? 'border-bottom: 1px dashed #dfbc7a;' : '' ?>">
-                                    <span class="<?= ($item['typ'] !== 0) ? 'global-' : '' ?>news welcome-news-title"><?= htmlspecialchars($item['nazwa']) ?></span>
-                                    <span class="welcome-news-date">(<?= htmlspecialchars($item['data']) ?>)</span>
+                                    <?php if ($newsTitle !== ''): ?>
+                                        <span class="<?= ($item['typ'] !== 0) ? 'global-' : '' ?>news welcome-news-title"><?= htmlspecialchars($newsTitle) ?></span>
+                                    <?php endif; ?>
+                                    <?php if ($newsDate !== ''): ?>
+                                        <span class="welcome-news-date">(<?= htmlspecialchars($newsDate) ?>)</span>
+                                    <?php endif; ?>
                                     <div class="welcome-news-text"><?= $bbParser->parse($item['text']) ?></div>
                                 </div>
                             <?php endforeach; ?>

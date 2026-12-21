@@ -3,6 +3,15 @@
  * Sleep mode (screen=settings&mode=sleep)
  * Dados em SettingsScreen::getSleepSettings().
  */
+
+// O controlador pode vir de uma versao anterior do core e nao enviar
+// $village nem $hkey. Valores por defeito evitam "Undefined variable".
+$village = $village ?? ['id' => (int) ($_GET['village'] ?? 1)];
+$hkey = $hkey ?? ($session['hkey'] ?? '');
+
+$sleep_used_total = $sleep_used_total ?? '-';
+$sleep_last_session_used = $sleep_last_session_used ?? '-';
+$sleep_last_session_balance = $sleep_last_session_balance ?? '-';
 ?>
 <h3><?= __('screens.sleep.title') ?></h3>
 
@@ -23,8 +32,11 @@
 <p><a
         href="game.php?village=<?= $village['id'] ?>&screen=premium&mode=night"><?= __('screens.sleep.buy_hours') ?></a></p>
 
-<?php if (isset($sleep_can_activate) && !$sleep_can_activate): ?>
+<?php if (!empty($sleep_in_protection)): ?>
     <p class="error"><?= __('screens.sleep.error_protection') ?></p>
+    <p class="grey"><?= __('screens.sleep.protection_until', ['date' => $sleep_protection_end]) ?></p>
+<?php elseif (isset($sleep_can_activate) && !$sleep_can_activate): ?>
+    <p class="error"><?= __('screens.sleep.error_last_attack', ['date' => $sleep_attack_unlock]) ?></p>
 <?php endif; ?>
 
 <?php if (!empty($sleep_active_until)): ?>
@@ -39,6 +51,18 @@
             <tr>
                 <th width="180"><?= __('screens.sleep.duration') ?></th>
                 <td><?= $sleep_duration ?></td>
+            </tr>
+            <tr>
+                <th><?= __('screens.sleep.used_total') ?></th>
+                <td><?= $sleep_used_total ?></td>
+            </tr>
+            <tr>
+                <th><?= __('screens.sleep.last_session_used') ?></th>
+                <td><?= $sleep_last_session_used ?></td>
+            </tr>
+            <tr>
+                <th><?= __('screens.sleep.last_session_balance') ?></th>
+                <td><?= $sleep_last_session_balance ?></td>
             </tr>
             <tr>
                 <th><?= __('screens.sleep.last_used') ?></th>

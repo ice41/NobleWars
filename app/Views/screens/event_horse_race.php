@@ -439,7 +439,9 @@ function openHorseShop() {
     $('#horse-shop-overlay, #horse-shop-modal').show();
     $('#horse-shop-content').html(msgLoadingShop);
     $.get('/game.php?village=' + villageId + '&screen=event_horse_race_shop&ajax=shop_html', function(html) {
-        $('#horse-shop-content').html(html);
+        var $holder = $('<div>').html(html);
+        var $shop = $holder.find('#event-shop-root');
+        $('#horse-shop-content').html($shop.length ? $shop.prop('outerHTML') : html);
     });
 }
 </script>

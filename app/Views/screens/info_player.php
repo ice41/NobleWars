@@ -78,7 +78,7 @@ if (!function_exists('format_number')) {
             </script>
             
             <table class="vis" width="100%">
-                <tr><th colspan="2"><?php echo $info_user['username']; ?></th></tr>
+                <tr><th colspan="2"><?php echo htmlspecialchars((string) $info_user['username'], ENT_QUOTES, 'UTF-8'); ?></th></tr>
                 <tr><td width="80"><?= __('screens.ally.points') ?: 'Pontos:' ?></td><td><?php echo format_number($info_user['points']); ?></td></tr>
                 <tr><td><?= __('screens.ally.ranking') ?: 'Ranking:' ?></td><td><?php echo format_number($info_user['rang']); ?></td></tr>
                 <tr>

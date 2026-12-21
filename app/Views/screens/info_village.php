@@ -3,6 +3,17 @@
  * Info Village View - Village information screen
  * Shows village details, owner, tribe, and admin features
  */
+
+// Sem id valido o controlador devolve so ['error' => ...].
+if (empty($info_village) || !is_array($info_village)) {
+    echo '<span class="error">' . htmlspecialchars($error ?? 'Aldeia não encontrada') . '</span>';
+    return;
+}
+
+$noob = $noob ?? false;
+$noob_end = $noob_end ?? '';
+$info_user = $info_user ?? [];
+$info_ally = $info_ally ?? [];
 ?>
 
 <?php if ($noob): ?>

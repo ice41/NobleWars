@@ -84,11 +84,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $valid_token) {
 }
 
 // Navigation menu
-$linki = [
+$links = [
     'index.php' => __('public.index.title'),
     'rules.php' => __('public.rules.title'),
     'team.php' => __('public.team.title'),
     'hall_of_fame.php' => __('public.hall_of_fame.title'),
+    'world_info.php' => __('public.world_info.title'),
     'help.php' => __('public.help.title'),
 ];
 

@@ -33,7 +33,7 @@ $iron_s = $iron_s ?? 0;
 <html lang="pt">
 
 <head>
-    <title><?= $village['name'] ?? __('common.game_village') ?> (<?= $village['x'] ?? 0 ?>|<?= $village['y'] ?? 0 ?>) -
+    <title><?= htmlspecialchars((string) ($village['name'] ?? __('common.game_village')), ENT_QUOTES, 'UTF-8') ?> (<?= $village['x'] ?? 0 ?>|<?= $village['y'] ?? 0 ?>) -
         <?= __('common.game_name') ?> - <?= __('common.game_world') ?>
         <?= $serverid ?>
     </title>
@@ -246,7 +246,7 @@ $iron_s = $iron_s ?? 0;
         var game_data = {
             "player": {
                 "id": "<?= $user['id'] ?? 0 ?>",
-                "name": "<?= $user['username'] ?? 'Guest' ?>",
+                "name": <?= json_encode($user['username'] ?? 'Guest', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
                 "ally_id": "<?= $user['ally'] ?? 0 ?>",
                 "villages": "<?= $user['villages'] ?? 0 ?>",
                 "points": "<?= $user['points'] ?? 0 ?>",
@@ -262,7 +262,7 @@ $iron_s = $iron_s ?? 0;
             "nav": { "parent": 2 },
             "village": {
                 "id": <?= $village['id'] ?? 0 ?>,
-                "name": "<?= $village['name'] ?? 'Village' ?>",
+                "name": <?= json_encode($village['name'] ?? 'Village', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
                 "coord": "<?= $village['x'] ?? 0 ?>|<?= $village['y'] ?? 0 ?>",
                 "con": "K<?= $village['continent'] ?? 0 ?>",
                 "bonus": <?= $village['bonus'] ?? 0 ?>,
@@ -813,6 +813,14 @@ $iron_s = $iron_s ?? 0;
                                                     </td>
                                                 </tr>
                                                 <tr>
+                                                    <td class="menu-column-item">
+                                                        <a
+                                                            href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=settings&mode=sleep">
+                                                            <?= __('common.game_sleep_mode') ?>
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                                <tr>
                                                     <td class="bottom">
                                                         <div class="corner"></div>
                                                         <div class="decoration"></div>
@@ -954,7 +962,7 @@ $iron_s = $iron_s ?? 0;
                                                     <td id="menu_row2_village" class="box-item icon-box nowrap">
                                                         <a class="nowrap"
                                                             href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=overview"><span
-                                                                class="icon header village"></span><?= $village['name'] ?? 'Village' ?></a>
+                                                                class="icon header village"></span><?= htmlspecialchars((string) ($village['name'] ?? 'Village'), ENT_QUOTES, 'UTF-8') ?></a>
                                                     </td>
                                                     <td class="box-item"><b
                                                             class="nowrap">(<?= $village['x'] ?? 0 ?>|<?= $village['y'] ?? 0 ?>)
@@ -1173,12 +1181,81 @@ $iron_s = $iron_s ?? 0;
                                                                 </a>
                                                             </td>
                                                         <?php endif; ?>
+                                                        <?php if ($config['event_winter_active'] ?? false): ?>
+                                                            <td class="box-item icon-box firstcell">
+                                                                <a href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=event_winter"
+                                                                    title="<?= htmlspecialchars(__('screens.event_winter.title', 'Winter')) ?>">
+                                                                    <img src="graphic/events/winter/door.png"
+                                                                        alt="Winter" class="icon-20">
+                                                                </a>
+                                                            </td>
+                                                        <?php endif; ?>
                                                         <?php if ($config['event_horse_race_active'] ?? false): ?>
                                                             <td class="box-item icon-box firstcell">
                                                                 <a href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=event_horse_race"
                                                                     title="Corrida de Cavalos">
                                                                     <img src="graphic/events/horse_race/event_icon.webp"
                                                                         alt="Corrida de Cavalos"
+                                                                        class="icon-20">
+                                                                </a>
+                                                            </td>
+                                                        <?php endif; ?>
+                                                        <?php if ($config['event_cave_active'] ?? false): ?>
+                                                            <td class="box-item icon-box firstcell">
+                                                                <a href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=event_cave"
+                                                                    title="<?= htmlspecialchars(__('screens.event_cave.title', 'Explorador da Caverna')) ?>">
+                                                                    <img src="graphic/events/cave_explorer/event_menu.webp"
+                                                                        alt="<?= htmlspecialchars(__('screens.event_cave.title', 'Explorador da Caverna')) ?>"
+                                                                        class="icon-20">
+                                                                </a>
+                                                            </td>
+                                                        <?php endif; ?>
+                                                        <?php if ($config['event_barricade_active'] ?? false): ?>
+                                                            <td class="box-item icon-box firstcell">
+                                                                <a href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=event_barricade"
+                                                                    title="<?= htmlspecialchars(__('screens.event_barricade.title', 'Batalha da Barricada')) ?>">
+                                                                    <img src="graphic/events/batalha_de_barricada/event_icon.webp"
+                                                                        alt="<?= htmlspecialchars(__('screens.event_barricade.title', 'Batalha da Barricada')) ?>"
+                                                                        class="icon-20">
+                                                                </a>
+                                                            </td>
+                                                        <?php endif; ?>
+                                                        <?php if ($config['event_paladin_active'] ?? false): ?>
+                                                            <td class="box-item icon-box firstcell">
+                                                                <a href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=event_paladin"
+                                                                    title="<?= htmlspecialchars(__('screens.event_paladin.title', 'Batalha dos Paladinos')) ?>">
+                                                                    <img src="graphic/events/Batalha_dos_Paladinos/event_menu.webp"
+                                                                        alt="<?= htmlspecialchars(__('screens.event_paladin.title', 'Batalha dos Paladinos')) ?>"
+                                                                        class="icon-20">
+                                                                </a>
+                                                            </td>
+                                                        <?php endif; ?>
+                                                        <?php if ($config['event_monster_active'] ?? false): ?>
+                                                            <td class="box-item icon-box firstcell">
+                                                                <a href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=event_monster"
+                                                                    title="<?= htmlspecialchars(__('screens.event_monster.title', 'Monstro da Montanha Negra')) ?>">
+                                                                    <img src="graphic/events/Monstro_da_montanha_negra/logo_mini.webp"
+                                                                        alt="<?= htmlspecialchars(__('screens.event_monster.title', 'Monstro da Montanha Negra')) ?>"
+                                                                        class="icon-20">
+                                                                </a>
+                                                            </td>
+                                                        <?php endif; ?>
+                                                        <?php if ($config['event_catapult_active'] ?? false): ?>
+                                                            <td class="box-item icon-box firstcell">
+                                                                <a href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=event_catapult"
+                                                                    title="<?= htmlspecialchars(__('screens.event_catapult.title', 'Acampamento das Catapultas')) ?>">
+                                                                    <img src="graphic/events/Acampamento_de_catapultas/event_menu.webp"
+                                                                        alt="<?= htmlspecialchars(__('screens.event_catapult.title', 'Acampamento das Catapultas')) ?>"
+                                                                        class="icon-20">
+                                                                </a>
+                                                            </td>
+                                                        <?php endif; ?>
+                                                        <?php if ($config['event_wheel_active'] ?? false): ?>
+                                                            <td class="box-item icon-box firstcell">
+                                                                <a href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=event_wheel"
+                                                                    title="<?= htmlspecialchars(__('screens.event_wheel.title', 'Feira dos Nobres')) ?>">
+                                                                    <img src="graphic/events/feira_dos_nobres/logo_mini.webp"
+                                                                        alt="<?= htmlspecialchars(__('screens.event_wheel.title', 'Feira dos Nobres')) ?>"
                                                                         class="icon-20">
                                                                 </a>
                                                             </td>
@@ -1393,6 +1470,63 @@ $iron_s = $iron_s ?? 0;
 
         </div>
     </div>
+
+    <!-- Barra fina de progresso: dá sinal imediato quando se muda de página. -->
+    <style type="text/css">
+        #nw-nav-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0;
+            opacity: 0;
+            background: #c9a227;
+            box-shadow: 0 0 6px rgba(201, 162, 39, .8);
+            z-index: 100000;
+            pointer-events: none;
+            transition: width .5s ease-out, opacity .3s linear;
+        }
+    </style>
+    <div id="nw-nav-progress" aria-hidden="true"></div>
+    <script type="text/javascript">
+        (function () {
+            var bar = document.getElementById('nw-nav-progress');
+            if (!bar) return;
+
+            function startBar() {
+                bar.style.transition = 'width .1s ease-out, opacity .2s linear';
+                bar.style.opacity = '1';
+                bar.style.width = '25%';
+                setTimeout(function () {
+                    bar.style.transition = 'width .6s ease-out, opacity .3s linear';
+                    bar.style.width = '80%';
+                }, 120);
+            }
+
+            function resetBar() {
+                bar.style.transition = 'width .2s ease-out, opacity .3s linear';
+                bar.style.opacity = '0';
+                bar.style.width = '0';
+            }
+
+            // Navegação normal: link para outra página do jogo.
+            document.addEventListener('click', function (e) {
+                if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+                var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+                if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+                var href = a.getAttribute('href') || '';
+                if (href.charAt(0) === '#' || href.indexOf('javascript:') === 0) return;
+                if (href.indexOf('game.php') === -1 && href.indexOf('?') !== 0 && href.charAt(0) !== '/') return;
+                startBar();
+            }, true);
+
+            // Voltar do histórico (bfcache): a barra não pode ficar ligada.
+            window.addEventListener('pageshow', function (ev) {
+                if (ev.persisted) resetBar();
+            });
+            resetBar();
+        })();
+    </script>
 
     <script type="text/javascript">
         //<![CDATA[

@@ -126,7 +126,7 @@
                     onclick="this.select()">
                 <br><br>
                 <p><?= __('report.direct_link', 'Link direto:') ?></p>
-                <input type="text" value="<?= $_SERVER['HTTP_HOST'] ?>/public_report.php?hash=<?= $hash ?>" readonly
+                <input type="text" value="<?= htmlspecialchars($_SERVER['HTTP_HOST'] ?? '') ?>/public_report.php?hash=<?= htmlspecialchars((string) $hash) ?>" readonly
                     style="width: 100%;" onclick="this.select()">
             </td>
         </tr>

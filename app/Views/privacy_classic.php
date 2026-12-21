@@ -37,8 +37,8 @@
                             <div id="navigation_span">
                                 <?php
                                 $i = 0;
-                                $lcount = count($linki);
-                                foreach ($linki as $link => $value) {
+                                $lcount = count($links);
+                                foreach ($links as $link => $value) {
                                     $i++;
                                     echo '<a href="' . $link . '">' . $value . '</a>';
                                     if ($lcount !== $i) echo ' - ';

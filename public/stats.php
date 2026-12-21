@@ -14,7 +14,7 @@ require_once __DIR__ . '/../app/bootstrap_public.php';
 // Direct Require (Autoloader bypass for stability)
 require_once __DIR__ . '/../app/Controllers/Screens/StatisticsScreen.php';
 
-session_start();
+// A sessao ja foi iniciada por bootstrap_public.php, com cookie HttpOnly/SameSite.
 $world = get_active_world();
 $worldDb = get_world_db_name($world);
 

@@ -48,20 +48,10 @@ if (!function_exists('nw_public_error_clean')) {
 try {
     // Configuração de cookies de sessão para suportar subdomínios
     require_once(__DIR__ . '/configs/config.php');
-    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-    $isLocalhost = ($host === 'localhost' || str_starts_with($host, 'localhost:') || $host === '127.0.0.1' || str_starts_with($host, '127.0.0.1:') || $host === '[::1]' || str_starts_with($host, '[::1]:'));
 
-    if (!empty($conf['base_domain']) && !$isLocalhost) {
-        session_set_cookie_params([
-            'lifetime' => 0,
-            'path' => '/',
-            'domain' => '.' . $conf['base_domain'],
-            'secure' => $conf['is_https'] ?? false,
-            'httponly' => true,
-            'samesite' => 'Lax'
-        ]);
-    }
-    session_start();
+    // Atributos do cookie de sessão definidos num só sítio.
+    if (is_file(__DIR__ . '/session_boot.php')) { require_once(__DIR__ . '/session_boot.php'); }
+    if (function_exists('noblewars_start_session')) { noblewars_start_session(); } else { session_start(); }
 
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
@@ -293,24 +283,6 @@ function ensureLoginAttemptsTable($conn)
 }
 
 /**
- * Garante que a tabela de sessões do mundo existe.
- * Cria a tabela automaticamente se faltar (útil em bases novas ou Docker).
- */
-function ensureSessionsTable($conn)
-{
-    mysqli_query($conn, "CREATE TABLE IF NOT EXISTS sessions (
-        id INT NOT NULL AUTO_INCREMENT,
-        userid INT NOT NULL,
-        sid VARCHAR(32) NOT NULL,
-        hkey VARCHAR(4) NOT NULL DEFAULT '',
-        is_vacation INT NOT NULL DEFAULT 0,
-        PRIMARY KEY (id),
-        KEY idx_sid (sid),
-        KEY idx_userid (userid)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-}
-
-/**
  * Verifica se o IP está bloqueado devido a tentativas falhadas.
  * Retorna mensagem de erro ou string vazia se não estiver bloqueado.
  */
@@ -376,7 +348,16 @@ function GetClientIP()
 $error = '';
 $speedlogin = false;
 $can_log = true;
-$wybierz_swiat = false;
+$selectWorld = false;
+
+// Cloudflare Turnstile (ativo apenas com as chaves preenchidas no config.php)
+$turnstileSiteKey = trim((string) ($conf['turnstile_site_key'] ?? ''));
+$turnstileEnabled = !empty($conf['turnstile_enabled'])
+    && $conf['turnstile_enabled'] !== 'false'
+    && $turnstileSiteKey !== ''
+    && trim((string) ($conf['turnstile_secret_key'] ?? '')) !== '';
+$login_theme = $conf['index_theme'] ?? 'classic';
+$loginTurnstileRequired = $turnstileEnabled && in_array($login_theme, ['classic', 'modern'], true);
 
 // Processar logout
 if (isset($_GET['action']) && $_GET['action'] === 'logout') {
@@ -384,7 +365,10 @@ if (isset($_GET['action']) && $_GET['action'] === 'logout') {
         die("Token CSRF inválido.");
     }
     $ip = GetClientIP();
-    sql_prepare($conn, "DELETE FROM conecoes WHERE client_ip = ?", [$ip]);
+    $loggedUserId = (int) ($_SESSION['user_id'] ?? 0);
+    if ($loggedUserId > 0) {
+        sql_prepare($conn, "DELETE FROM conecoes WHERE client_ip = ? AND client_id = ?", [$ip, $loggedUserId]);
+    }
     session_destroy();
 
     // Limpar cookie de sessão do mundo ativo
@@ -510,10 +494,12 @@ if (isset($_GET['action']) && $_GET['action'] === 'select_world') {
     if (!isset($_GET['csrf_token']) || $_GET['csrf_token'] !== ($_SESSION['csrf_token'] ?? '')) {
         die("Token CSRF inválido.");
     }
-    $ip = GetClientIP();
-    $userid = (int)sql_prepare($conn, "SELECT client_id FROM conecoes WHERE client_ip = ? LIMIT 1", [$ip], 'array');
+    $userid = (int) ($_SESSION['user_id'] ?? 0);
+    $userAccount = $userid > 0
+        ? sql_prepare($conn, "SELECT id, banned, activated FROM conta WHERE id = ? LIMIT 1", [$userid], 'assoc')
+        : null;
 
-    if ($userid) {
+    if ($userid > 0 && is_array($userAccount) && (int)($userAccount['banned'] ?? 0) === 0 && (string)($userAccount['activated'] ?? '') === '1') {
         $world = $_GET['world'] ?? get_active_world();
         if (!preg_match('/^[a-zA-Z0-9_-]+$/', $world)) {
             die("Nome de mundo inválido.");
@@ -545,17 +531,30 @@ if (isset($_GET['action']) && $_GET['action'] === 'select_world') {
             mysqli_set_charset($worldConn, 'utf8');
 
             $sid = bin2hex(random_bytes(16));
+            $hkey = bin2hex(random_bytes(16));
+            $expiresAt = time() + 86400;
 
-            // Garantir que a tabela de sessões existe antes de inserir
-            ensureSessionsTable($worldConn);
+            $sessionInserted = false;
+            try {
+                $sessionInserted = sql_prepare($worldConn, "INSERT INTO sessions (sid, userid, hkey, expires_at) VALUES (?, ?, ?, ?)", [$sid, $userid, $hkey, $expiresAt]) !== false;
+                if (!$sessionInserted && stripos((string) mysqli_error($worldConn), 'expires_at') !== false) {
+                    $sessionInserted = sql_prepare($worldConn, "INSERT INTO sessions (sid, userid, hkey) VALUES (?, ?, ?)", [$sid, $userid, $hkey]) !== false;
+                }
+            } catch (\Throwable $e) {
+                if (stripos($e->getMessage(), 'Unknown column') !== false && strpos($e->getMessage(), 'expires_at') !== false) {
+                    $sessionInserted = sql_prepare($worldConn, "INSERT INTO sessions (sid, userid, hkey) VALUES (?, ?, ?)", [$sid, $userid, $hkey]) !== false;
+                } else {
+                    throw $e;
+                }
+            }
 
-            if (sql_prepare($worldConn, "INSERT INTO sessions (sid, userid, hkey) VALUES (?, ?, '')", [$sid, $userid]) === false) {
+            if (!$sessionInserted) {
                 $error = __('public.index.error_world_connection', ['world' => $world]) . ': ' . mysqli_error($worldConn);
                 mysqli_close($worldConn);
             } else {
                 mysqli_close($worldConn);
 
-                set_session_cookie($sid, 7200, $world);
+                set_session_cookie($sid, 86400, $world);
                 $_SESSION['world'] = $world;
 
                 header('Location: ' . get_world_url($world, 'game.php?screen=overview'));
@@ -573,6 +572,12 @@ if (isset($_GET['action']) && $_GET['action'] === 'select_world') {
 if (isset($_GET['action']) && $_GET['action'] === 'login' && isset($_POST['user'])) {
     if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== ($_SESSION['csrf_token'] ?? '')) {
         $error = "Token CSRF inválido.";
+    } elseif ($loginTurnstileRequired && !\App\Helpers\TurnstileHelper::verify(
+        (string) ($_POST['cf-turnstile-response'] ?? ''),
+        (string) $conf['turnstile_secret_key'],
+        GetClientIP()
+    )) {
+        $error = __('public.register.errors.captcha_failed');
     } else {
         // ── RATE LIMITING POR IP ─────────────────────
         $clientIp = GetClientIP();
@@ -586,8 +591,18 @@ if (isset($_GET['action']) && $_GET['action'] === 'login' && isset($_POST['user'
         $password = $_POST['password'] ?? '';
 
         $user = sql_prepare($conn, "SELECT * FROM conta WHERE nazwa = ? LIMIT 1", [$username], 'assoc');
+        $passwordOk = $user && \App\Helpers\SecurityHelper::verifyPassword($password, $user['haslo']);
+        $loginBlockedReason = '';
 
-        if ($user && \App\Helpers\SecurityHelper::verifyPassword($password, $user['haslo'])) {
+        if ($passwordOk) {
+            if ((int)($user['banned'] ?? 0) !== 0) {
+                $loginBlockedReason = __('public.index.error_account_banned') ?: 'A sua conta está banida.';
+            } elseif ((string)($user['activated'] ?? '') !== '1') {
+                $loginBlockedReason = __('public.index.error_account_not_activated') ?: 'A sua conta ainda não foi activada.';
+            }
+        }
+
+        if ($passwordOk && $loginBlockedReason === '') {
             // Login com sucesso — limpar tentativas falhadas por IP
             clearFailedLogins($conn, $clientIp);
 
@@ -601,7 +616,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'login' && isset($_POST['user'
             $_SESSION['user_id'] = $user['id'];
             session_regenerate_id(true);
             $userIdVal = (int)$user['id'];
-            sql_prepare($conn, "DELETE FROM conecoes WHERE client_ip = ?", [$clientIp]);
+            sql_prepare($conn, "DELETE FROM conecoes WHERE client_ip = ? AND client_id = ?", [$clientIp, $userIdVal]);
             sql_prepare($conn, "INSERT INTO conecoes (client_ip, client_id) VALUES (?, ?)", [$clientIp, $userIdVal]);
 
             $login_time = time();
@@ -631,12 +646,15 @@ if (isset($_GET['action']) && $_GET['action'] === 'login' && isset($_POST['user'
 
             $speedlogin = true;
             $can_log = false;
-            $wybierz_swiat = true;
+            $selectWorld = true;
             $user_info = $user;
             $user_info['serwery_gry'] = $worlds;
         } else {
-            // Login falhado — registar tentativa por IP
+            // Login falhado ou conta bloqueada — registar tentativa por IP
             recordFailedLogin($conn, $clientIp);
+            if ($loginBlockedReason !== '') {
+                $error = $loginBlockedReason;
+            } else {
             $rateData = sql_prepare($conn, "SELECT attempts FROM login_attempts WHERE ip = ?", [$clientIp], 'assoc');
             $attempts = $rateData ? (int)$rateData['attempts'] : 1;
 
@@ -651,24 +669,24 @@ if (isset($_GET['action']) && $_GET['action'] === 'login' && isset($_POST['user'
                     $error .= " (" . $left . " tentativa(s) restante(s) antes do bloqueio temporário)";
                 }
             }
+            }
         }
         } // fim do bloco de rate limiting
     }
 }
 
-// Verificar se já logado
-$ip_check = GetClientIP();
-$counts = sql_prepare($conn, "SELECT COUNT(id) FROM conecoes WHERE client_ip = ?", [$ip_check], 'array');
-if ($counts > 0 && !$speedlogin) {
-    $can_log = false;
-    $userid = (int)sql_prepare($conn, "SELECT client_id FROM conecoes WHERE client_ip = ? LIMIT 1", [$ip_check], 'array');
-    $user_info = sql_prepare($conn, "SELECT * FROM conta WHERE id = ?", [$userid], 'assoc');
-    if (is_array($user_info)) {
+// Verificar se já logado (apenas pela sessão PHP; o IP nunca autentica)
+if (!$speedlogin && !empty($_SESSION['user_id'])) {
+    $sessionUserId = (int) $_SESSION['user_id'];
+    $user_info = sql_prepare($conn, "SELECT * FROM conta WHERE id = ? LIMIT 1", [$sessionUserId], 'assoc');
+    if (is_array($user_info) && (int)($user_info['banned'] ?? 0) === 0 && (string)($user_info['activated'] ?? '') === '1') {
+        $can_log = false;
         $val = isset($user_info['serwery_gry']) ? $user_info['serwery_gry'] : '';
         $user_info['serwery_gry'] = array_filter(explode(';', (string) $val));
-        $wybierz_swiat = true;
+        $selectWorld = true;
     } else {
-        $can_log = true;
+        unset($_SESSION['user_id']);
+        $user_info = null;
     }
 }
 
@@ -679,23 +697,24 @@ $players = sql_prepare($conn, "SELECT COUNT(*) FROM conta", [], 'array');
 $news = array();
 $query = mysqli_query($conn, "SELECT * FROM news ORDER BY data DESC LIMIT 5");
 if ($query) {
-    while ($og = mysqli_fetch_assoc($query)) {
-        $timestamp = !empty($og['data']) && is_numeric($og['data']) ? (int) $og['data'] : time();
+    while ($newsItem = mysqli_fetch_assoc($query)) {
+        $timestamp = !empty($newsItem['data']) && is_numeric($newsItem['data']) ? (int) $newsItem['data'] : time();
 
         $news[] = array(
-            'text' => urldecode($og['text']),
-            'nazwa' => urldecode($og['nazwa']),
+            'text' => urldecode($newsItem['text']),
+            'nazwa' => urldecode($newsItem['nazwa']),
             'data' => date("d.m.Y", $timestamp)
         );
     }
 }
 
 // Navigation menu
-$linki = [
+$links = [
     'index.php' => __('public.index.title'),
     'rules.php' => __('public.rules.title'),
     'team.php' => __('public.team.title'),
     'hall_of_fame.php' => __('public.hall_of_fame.title'),
+    'world_info.php' => __('public.world_info.title'),
     'help.php' => __('public.help.title'),
 ];
 
@@ -723,7 +742,9 @@ if (isset($user_info) && !empty($user_info['serwery_gry'])) {
     }
 }
 
-if ($current_theme === 'modern') {
+if ($current_theme === 'newgen' && is_file(__DIR__ . '/../app/Views/index_newgen.php')) {
+    include __DIR__ . '/../app/Views/index_newgen.php';
+} elseif ($current_theme === 'modern') {
     include __DIR__ . '/../app/Views/index_modern.php';
 } else {
     include __DIR__ . '/../app/Views/index_classic.php';
