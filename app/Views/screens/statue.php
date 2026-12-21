@@ -1,4 +1,9 @@
 <?php
+// Fallback: o controlador pode vir de um core mais antigo sem estas chaves.
+$village = $village ?? ['id' => (int) ($_GET['village'] ?? 1)];
+$user = $user ?? [];
+$hkey = $hkey ?? ($session['hkey'] ?? '');
+?><?php
 // Calculate building image suffix based on level
 $current_level = $village[$screen] ?? 0;
 $max_stage = $cl_builds->get_maxstage($screen);

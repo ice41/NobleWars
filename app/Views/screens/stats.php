@@ -17,7 +17,7 @@
 
     <?php
     // Navigation links (same as index.php)
-    $linki = [
+    $links = [
         'index.php' => __("screens.hall_of_fame.home"),
         'rules.php' => __("screens.hall_of_fame.rules"),
         'info_world.php' => __("screens.stats.world_settings"),
@@ -55,9 +55,9 @@
                         <div class="navigation-wrapper">
                             <div id="navigation_span">
                                 <?php
-                                $lcount = count($linki);
+                                $lcount = count($links);
                                 $i = 0;
-                                foreach ($linki as $link => $value):
+                                foreach ($links as $link => $value):
                                     $i++;
                                     ?>
                                     <a href="<?= $link ?>"><?= $value ?></a>

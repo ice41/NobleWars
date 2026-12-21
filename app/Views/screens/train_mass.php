@@ -7,6 +7,13 @@
 $rt_screen = 'train';
 $rt_active = 'mass';
 $mr_units = $units;
+$mass_base = !empty($mass_embed)
+    ? 'game.php?village=' . (int) $village['id'] . '&screen=accountmanager&mode=troops'
+    : 'game.php?village=' . (int) $village['id'] . '&screen=train&mode=mass';
+$rt_mass_url = $mass_base;
+$rt_groups = $groups_list ?? [];
+$rt_group_active = (int) ($group_id ?? 0);
+$rt_per_page = (int) ($per_page ?? 20);
 ?>
 
 <h2><?= __('screens.recruitment.mass_recruit') ?></h2>
@@ -14,8 +21,22 @@ $mr_units = $units;
 <table class="vis" width="100%">
     <tbody>
         <tr>
-            <td align="right" style="padding: 2px 6px;"><?= __('screens.recruitment.groups') ?>:
-                <?= __('screens.recruitment.groups_all') ?></td>
+            <td align="center" style="padding: 2px 6px;">
+                <b><?= __('screens.recruitment.groups') ?>:</b>
+                <?php if ($rt_group_active === 0): ?>
+                    <b><?= __('screens.recruitment.groups_all') ?></b>
+                <?php else: ?>
+                    <a href="<?= htmlspecialchars($rt_mass_url . '&group=0&per_page=' . $rt_per_page, ENT_QUOTES) ?>"><?= __('screens.recruitment.groups_all') ?></a>
+                <?php endif; ?>
+                <?php foreach ($rt_groups as $rt_g): ?>
+                    &nbsp;
+                    <?php if ((int) $rt_g['id'] === $rt_group_active): ?>
+                        <b>[<?= htmlspecialchars($rt_g['name']) ?>]</b>
+                    <?php else: ?>
+                        <a href="<?= htmlspecialchars($rt_mass_url . '&group=' . (int) $rt_g['id'] . '&per_page=' . $rt_per_page, ENT_QUOTES) ?>"><?= htmlspecialchars($rt_g['name']) ?></a>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            </td>
         </tr>
     </tbody>
 </table>
@@ -51,7 +72,7 @@ $mr_units = $units;
         </tbody>
     </table>
 
-    <p><a href="game.php?village=<?= $village['id'] ?>&screen=train&mode=mass"><?= __('screens.train.back_to_recruitment') ?></a>
+    <p><a href="<?= htmlspecialchars($rt_mass_url . ($rt_group_active > 0 ? '&group=' . $rt_group_active : ''), ENT_QUOTES) ?>"><?= __('screens.train.back_to_recruitment') ?></a>
     </p>
     <?php unset($_SESSION['rec_succes']); ?>
 <?php else: ?>
@@ -61,8 +82,10 @@ $mr_units = $units;
     <?php endif; ?>
 
     <form id="mass_train_form"
-        action="game.php?village=<?= $village['id'] ?>&screen=train&mode=mass&action=train_mass&h=<?= $hkey ?>"
+        action="<?= $mass_base ?>&action=train_mass&h=<?= $hkey ?>"
         method="post" onsubmit="this.submit.disabled=true;">
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES) ?>">
+        <input type="hidden" name="group" value="<?= $rt_group_active ?>" />
 
         <table class="vis" width="100%" id="goal_table">
             <tbody>
@@ -164,11 +187,15 @@ $mr_units = $units;
                                 $max_by_pop = $unit['koszt_bh'] > 0 ? floor($wioska['free_population'] / $unit['koszt_bh']) : 999999;
                                 $max_units = max(0, min($max_by_wood, $max_by_stone, $max_by_iron, $max_by_pop));
                             }
+                            $existing_units = (int) ($wioska[$key] ?? 0);
+                            $queued_units = (int) ($wioska['queued_' . $key] ?? 0);
                             ?>
-                            <td align="center">
+                            <td align="center" title="<?= htmlspecialchars(__('screens.recruitment.home_units'), ENT_QUOTES) ?>: <?= htmlspecialchars(strip_tags(format_number($existing_units)), ENT_QUOTES) ?>">
                                 <?php if ($max_units > 0): ?>
                                     <input type="text" size="3" maxlength="5" data-unit="<?= $key ?>"
-                                        data-max="<?= $max_units ?>" data-existing="<?= (int) ($wioska[$key] ?? 0) ?>"
+                                        data-village="<?= (int) $wioska['id'] ?>"
+                                        data-max="<?= $max_units ?>" data-existing="<?= $existing_units ?>"
+                                        data-queued="<?= $queued_units ?>"
                                         id="<?= $key ?>_<?= $wioska['id'] ?>"
                                         name="units[<?= $wioska['id'] ?>][<?= $key ?>]" autocomplete="off"
                                         onchange="mrRefreshGoal()" />
@@ -177,8 +204,11 @@ $mr_units = $units;
                                 <?php else: ?>
                                     <input type="text" size="3" disabled="disabled"
                                         id="<?= $key ?>_<?= $wioska['id'] ?>"
-                                        name="units[<?= $wioska['id'] ?>][<?= $key ?>]" /><br /><br />
+                                        name="units[<?= $wioska['id'] ?>][<?= $key ?>]" />
                                 <?php endif; ?>
+                                <span class="grey" style="display: block; font-size: 10px; line-height: 12px;">
+                                    <?= __('screens.recruitment.in_village') ?>: <b><?= format_number($existing_units) ?></b>
+                                </span>
                             </td>
                         <?php endforeach; ?>
                     </tr>
@@ -197,8 +227,14 @@ $mr_units = $units;
 
     <form method="get" action="game.php" style="margin-top: 6px; text-align: right;">
         <input type="hidden" name="village" value="<?= $village['id'] ?>" />
-        <input type="hidden" name="screen" value="train" />
-        <input type="hidden" name="mode" value="mass" />
+        <?php if (!empty($mass_embed)): ?>
+            <input type="hidden" name="screen" value="accountmanager" />
+            <input type="hidden" name="mode" value="troops" />
+        <?php else: ?>
+            <input type="hidden" name="screen" value="train" />
+            <input type="hidden" name="mode" value="mass" />
+        <?php endif; ?>
+        <input type="hidden" name="group" value="<?= $rt_group_active ?>" />
         <?= __('screens.recruitment.villages_per_page') ?>:
         <input type="text" name="per_page" value="<?= (int) $per_page ?>" size="3" />
         <input type="submit" class="btn" value="<?= __('screens.recruitment.save') ?>" />
@@ -306,27 +342,62 @@ $mr_units = $units;
         }
 
         function mrInsertDifference() {
+            var budgets = {};
+
+            function budgetFor(vid) {
+                if (budgets[vid] === undefined) {
+                    var mgr = unit_managers[vid];
+                    var res = mgr && mgr.dat && mgr.dat.res ? mgr.dat.res : null;
+                    budgets[vid] = res ? {
+                        wood: parseInt(res.wood, 10) || 0,
+                        stone: parseInt(res.stone, 10) || 0,
+                        iron: parseInt(res.iron, 10) || 0,
+                        pop: parseInt(res.pop, 10) || 0
+                    } : null;
+                }
+                return budgets[vid];
+            }
+
             MR_UNITS.forEach(function (unit) {
                 var goal = mrGoal(unit);
-                var current = 0;
+                var info = unit_managers.units[unit] || null;
                 mrBoxes(unit).forEach(function (box) {
-                    current += box.disabled ? 0 : mrVal(box);
-                });
-                var remaining = goal - current;
-                if (remaining <= 0) {
-                    return;
-                }
-                mrBoxes(unit).forEach(function (box) {
-                    if (box.disabled || remaining <= 0) {
+                    if (box.disabled) {
                         return;
                     }
-                    var space = Math.max(0, mrMax(box) - mrVal(box));
-                    var add = Math.min(space, remaining);
-                    if (add > 0) {
-                        box.value = mrVal(box) + add;
-                        remaining -= add;
+                    var existing = parseInt(box.getAttribute('data-existing'), 10) || 0;
+                    var queued = parseInt(box.getAttribute('data-queued'), 10) || 0;
+                    var missing = goal - existing - queued;
+                    if (missing <= 0 || !info) {
+                        box.value = '';
+                        return;
+                    }
+                    var canMake = mrMax(box);
+                    var vid = box.getAttribute('data-village');
+                    var budget = budgetFor(vid);
+                    if (budget) {
+                        ['wood', 'stone', 'iron', 'pop'].forEach(function (res) {
+                            if (info[res] > 0) {
+                                canMake = Math.min(canMake, Math.floor(budget[res] / info[res]));
+                            }
+                        });
+                    }
+                    var amount = Math.max(0, Math.min(canMake, missing));
+                    box.value = amount > 0 ? amount : '';
+                    if (amount > 0 && budget) {
+                        budget.wood -= info.wood * amount;
+                        budget.stone -= info.stone * amount;
+                        budget.iron -= info.iron * amount;
+                        budget.pop -= info.pop * amount;
                     }
                 });
+            });
+
+            Object.keys(budgets).forEach(function (vid) {
+                var mgr = unit_managers[vid];
+                if (mgr && typeof mgr._onchange === 'function') {
+                    mgr._onchange();
+                }
             });
             mrRefreshGoal();
         }

@@ -17,10 +17,23 @@ init_locale();
 $message = '';
 $error = '';
 
+// Cloudflare Turnstile (ativo apenas com as chaves preenchidas no config.php)
+$turnstileSiteKey = trim((string) ($conf['turnstile_site_key'] ?? ''));
+$turnstileEnabled = !empty($conf['turnstile_enabled'])
+    && $conf['turnstile_enabled'] !== 'false'
+    && $turnstileSiteKey !== ''
+    && trim((string) ($conf['turnstile_secret_key'] ?? '')) !== '';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = strtolower(trim($_POST['email'] ?? ''));
 
-    if (empty($email)) {
+    if ($turnstileEnabled && !\App\Helpers\TurnstileHelper::verify(
+        (string) ($_POST['cf-turnstile-response'] ?? ''),
+        (string) $conf['turnstile_secret_key'],
+        (string) ($_SERVER['REMOTE_ADDR'] ?? '')
+    )) {
+        $error = __('public.register.errors.captcha_failed');
+    } elseif (empty($email)) {
         $error = __('public.password_recovery.error_empty_email');
     } else {
         // Check if email exists (prepared statement)
@@ -65,11 +78,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Navigation menu
-$linki = [
+$links = [
     'index.php' => __('public.index.title'),
     'rules.php' => __('public.rules.title'),
     'team.php' => __('public.team.title'),
     'hall_of_fame.php' => __('public.hall_of_fame.title'),
+    'world_info.php' => __('public.world_info.title'),
     'help.php' => __('public.help.title'),
 ];
 
@@ -79,7 +93,10 @@ $current_theme = $conf['index_theme'] ?? 'classic';
 mysqli_close($conn);
 
 // Carregar a vista correspondente
-if ($current_theme === 'modern') {
+if ($current_theme === 'newgen') {
+    include __DIR__ . '/../app/Views/components/newgen_context.php';
+    include __DIR__ . '/../app/Views/password_recovery_newgen.php';
+} elseif ($current_theme === 'modern') {
     include __DIR__ . '/../app/Views/password_recovery_modern.php';
 } else {
     include __DIR__ . '/../app/Views/password_recovery_classic.php';

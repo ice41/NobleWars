@@ -1,4 +1,9 @@
-<?php if (!isset($message_id) || !is_numeric($message_id) || $message_id <= 0): ?>
+<?php
+// Fallback: o controlador pode vir de um core mais antigo sem estas chaves.
+$village = $village ?? ['id' => (int) ($_GET['village'] ?? 1)];
+$user = $user ?? [];
+$hkey = $hkey ?? ($session['hkey'] ?? '');
+?><?php if (!isset($message_id) || !is_numeric($message_id) || $message_id <= 0): ?>
     <script type="text/javascript">
         function selectAll(form, checked) {
             for (var i = 0; i < form.elements.length; i++) {

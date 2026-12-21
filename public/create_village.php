@@ -151,7 +151,7 @@ if (!$session) {
 $userId = $session['userid'];
 $user = $authModel->getUserById($userId);
 
-if (!$user) {
+if (!$user || (int) ($user['banned'] ?? 0) !== 0 || (string) ($user['activated'] ?? '') !== '1') {
     header('Location: index.php');
     exit;
 }

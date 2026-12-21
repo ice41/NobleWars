@@ -139,17 +139,17 @@ $market_lvl = $village['market'] ?? 0;
                                         <tr><th colspan="3"  style="background-color: #c1a264; color: #fff;"><?= __('screens.market.resources') ?></th></tr>
                                         <tr>
                                             <td  style="background-color: #f4e4bc; border: 1px solid #7d510f; padding: 4px;"><img src="graphic/icons/wood.png"></td>
-                                            <td  style="background-color: #f4e4bc; border: 1px solid #7d510f; padding: 4px;"><input type="text" name="wood" size="5" id="wood_input" value="<?= $_POST['wood'] ?? '' ?>"></td>
+                                            <td  style="background-color: #f4e4bc; border: 1px solid #7d510f; padding: 4px;"><input type="text" name="wood" size="5" id="wood_input" value="<?= htmlspecialchars((string) ($_POST['wood'] ?? '')) ?>"></td>
                                             <td  style="background-color: #f4e4bc; border: 1px solid #7d510f; padding: 4px;"><a href="#" onclick="document.getElementById('wood_input').value=<?= floor($village['r_wood']) ?>; return false;">(<?= floor($village['r_wood']) ?>)</a></td>
                                         </tr>
                                         <tr>
                                             <td  style="background-color: #f4e4bc; border: 1px solid #7d510f; padding: 4px;"><img src="graphic/icons/stone.png"></td>
-                                            <td  style="background-color: #f4e4bc; border: 1px solid #7d510f; padding: 4px;"><input type="text" name="stone" size="5" id="stone_input" value="<?= $_POST['stone'] ?? '' ?>"></td>
+                                            <td  style="background-color: #f4e4bc; border: 1px solid #7d510f; padding: 4px;"><input type="text" name="stone" size="5" id="stone_input" value="<?= htmlspecialchars((string) ($_POST['stone'] ?? '')) ?>"></td>
                                             <td  style="background-color: #f4e4bc; border: 1px solid #7d510f; padding: 4px;"><a href="#" onclick="document.getElementById('stone_input').value=<?= floor($village['r_stone']) ?>; return false;">(<?= floor($village['r_stone']) ?>)</a></td>
                                         </tr>
                                         <tr>
                                             <td  style="background-color: #f4e4bc; border: 1px solid #7d510f; padding: 4px;"><img src="graphic/icons/iron.png"></td>
-                                            <td  style="background-color: #f4e4bc; border: 1px solid #7d510f; padding: 4px;"><input type="text" name="iron" size="5" id="iron_input" value="<?= $_POST['iron'] ?? '' ?>"></td>
+                                            <td  style="background-color: #f4e4bc; border: 1px solid #7d510f; padding: 4px;"><input type="text" name="iron" size="5" id="iron_input" value="<?= htmlspecialchars((string) ($_POST['iron'] ?? '')) ?>"></td>
                                             <td  style="background-color: #f4e4bc; border: 1px solid #7d510f; padding: 4px;"><a href="#" onclick="document.getElementById('iron_input').value=<?= floor($village['r_iron']) ?>; return false;">(<?= floor($village['r_iron']) ?>)</a></td>
                                         </tr>
                                     </table>
@@ -171,7 +171,7 @@ $market_lvl = $village['market'] ?? 0;
                                         </tr>
                                         <tr>
                                             <td  class="p-5" style="background-color: #f4e4bc; border: 1px solid #7d510f; box-sizing: border-box;">
-                                                <input type="text" id="market_destination_input" name="input" autocomplete="off" value="<?= $_POST['input'] ?? '' ?>" style="width: 100%; box-sizing: border-box; padding: 4px;">
+                                                <input type="text" id="market_destination_input" name="input" autocomplete="off" value="<?= htmlspecialchars((string) ($_POST['input'] ?? '')) ?>" style="width: 100%; box-sizing: border-box; padding: 4px;">
                                                 <!-- Selected Village Card -->
                                                 <div id="market_selected_village_card"  class="p-5" style="display:none; align-items:center; border:1px solid #7d510f; background:#fcf6e4; box-sizing:border-box; margin-top:2px;">
                                                     <img id="sel_village_img" src="graphic/map/v1.png"  style="width:38px; height:38px; margin-right:12px; object-fit:contain;" alt="">

@@ -13,6 +13,7 @@
  *   $csrf   string      token CSRF
  */
 $csrf = $_SESSION['admin_csrf_token'] ?? '';
+$adminNewgen = (($GLOBALS['conf']['index_theme'] ?? 'classic') === 'newgen');
 ?>
 <!DOCTYPE html>
 <html lang="pt">
@@ -22,6 +23,12 @@ $csrf = $_SESSION['admin_csrf_token'] ?? '';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Atualizações do Motor | NobleWars Admin</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <?php if ($adminNewgen): ?>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin_newgen.css">
+    <?php else: ?>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -117,9 +124,10 @@ $csrf = $_SESSION['admin_csrf_token'] ?? '';
         .btn-back { background: #8b6c42; }
         .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
     </style>
+    <?php endif; ?>
 </head>
 
-<body>
+<body class="nf-admin nf-admin-update">
     <div class="container">
         <div class="header">
             <h1><i class="fas fa-cloud-download-alt"></i> Atualizações do Motor</h1>
@@ -154,10 +162,8 @@ $csrf = $_SESSION['admin_csrf_token'] ?? '';
                 <div class="row" style="border-bottom:none;">
                     <span class="label">Estado</span>
                     <span>
-                        <?php if (!empty($check['has_update']) && !empty($check['assets'])): ?>
+                        <?php if (!empty($check['has_update'])): ?>
                             <span class="badge badge-warn">Atualização disponível</span>
-                        <?php elseif (!empty($check['has_update'])): ?>
-                            <span class="badge badge-err">Release sem assets válidos</span>
                         <?php elseif ($check['available'] === null): ?>
                             <span class="badge badge-err">Sem dados do GitHub</span>
                         <?php else: ?>
@@ -166,7 +172,12 @@ $csrf = $_SESSION['admin_csrf_token'] ?? '';
                     </span>
                 </div>
 
-                <?php if (!empty($check['has_update']) && !empty($check['assets'])): ?>
+                <?php if (!empty($check['has_update'])): ?>
+                    <div class="note" style="margin-top:12px;background:#fff3cd;border:1px solid #ffeeba;color:#856404;padding:10px 14px;border-radius:6px;">
+                        <i class="fas fa-file-archive"></i>
+                        Será aplicado o arquivo <strong><?= htmlspecialchars((string) $check['available']) ?>.tar.gz</strong>
+                        da tag no GitHub. Os ficheiros atuais são guardados em backup antes de substituir.
+                    </div>
                     <div class="actions">
                         <form method="post" action="admin.php?action=apply_client_update"
                               onsubmit="return confirm('Aplicar a atualização? Os ficheiros atuais são guardados em backup.');">
@@ -176,23 +187,17 @@ $csrf = $_SESSION['admin_csrf_token'] ?? '';
                             </button>
                         </form>
                     </div>
-                <?php elseif (!empty($check['has_update']) && empty($check['assets'])): ?>
-                    <div class="flash flash-err" style="margin-top:12px;">
-                        <?= htmlspecialchars((string) ($check['asset_problem'] ?? 'A release mais recente não tem os 3 assets (tar.gz + manifest + assinatura).')) ?>
-                    </div>
                 <?php elseif ($check['available'] === null && empty($error)): ?>
                     <div class="note">
-                        <?= htmlspecialchars((string) ($check['asset_problem'] ?? ('Nenhuma release com assets válidos foi encontrada no repositório ' . ($nwRepo ?? 'ice41/NobleWars') . '.'))) ?>
-                        Publica uma release com os 3 assets (tar.gz + manifest + assinatura).
+                        Nenhuma release/tag encontrada no repositório <?= htmlspecialchars((string) ($nwRepo ?? 'ice41/NobleWars')) ?>.
                     </div>
                 <?php endif; ?>
             <?php endif; ?>
 
             <div class="note">
                 <strong>Notas de segurança:</strong><br>
-                • A assinatura do manifesto é verificada com a chave pública embutida antes de aplicar
-                qualquer ficheiro — um GitHub comprometido não consegue injetar código.<br>
-                • Todo o ficheiro é confirmado por <em>sha256</em> contra o manifesto assinado.<br>
+                • A origem é o arquivo <code>.tar.gz</code> oficial da tag no GitHub (HTTPS).<br>
+                • O <em>sha256</em> de cada ficheiro é calculado no staging antes de aplicar.<br>
                 • Os ficheiros de configuração/dados do utilizador
                 (<code>.env</code>, <code>public/configs/config.php</code>, <code>app/Config/database.php</code>,
                 <code>app/Config/env.php</code>, <code>app/Config/license.php</code>,

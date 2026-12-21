@@ -1,7 +1,149 @@
 [
     {
-        "version": "Versão Alpha 1.8.6 \/ Alpha Version 1.8.6",
+        "version": "Versão Alpha 1.9 \/ Alpha Version 1.9",
         "open": true,
+        "sections": [
+            {
+                "title": "Updates PT:",
+                "items": [
+                    "• Eventos adicionados",
+                    "• Alguns eventos corrigidos",
+                    "• Adicionadas páginas de gestão de conta fora do mundo",
+                    "• Adicionadas novas funções para personalização de temas fora/ingame",
+                    "• Adicionadas novas funcionalidades",
+                    "• Revisão de código",
+                    "• Correções gerais"
+                ]
+            },
+            {
+                "title": "Updates EN:",
+                "items": [
+                    "• Added events",
+                    "• Fixed some events",
+                    "• Added account management pages outside the world",
+                    "• Added new features for theme customization outside/ingame",
+                    "• Added new functionalities",
+                    "• Code review",
+                    "• General fixes"
+                ]
+            }
+        ]
+    },
+{
+        "version": "Versão Alpha 1.8.9 \/ Alpha Version 1.8.9",
+        "open": false,
+        "sections": [
+            {
+                "title": "Updates PT:",
+                "items": [
+                    "• Adicionada página de pesquisa em massa no Ferreiro: Pesquisa em todas as aldeias",
+                    "• Lista de aldeias com o nível de cada unidade, a fila e a coluna Faltando com os níveis que faltam até 10",
+                    "• Coluna Faltando atualizada logo após a pesquisa, sem recarregar a página",
+                    "• O botão de pesquisa volta assim que a pesquisa termina, sem recarregar",
+                    "• Ícone de estado em cada célula: pesquisar um nível, na fila, pesquisado, aguardando recursos, faltam edifícios ou a fila está cheia",
+                    "• Legenda dos estados por baixo da tabela",
+                    "• Cabeçalho e coluna da aldeia fixos, com área de scroll própria e resumo sempre visível",
+                    "• Coluna Fila com o número de pesquisas da aldeia",
+                    "• Bloco Modelo de pesquisa para guardar níveis-alvo e aplicar a todas as aldeias",
+                    "• Botão para pesquisar um nível na própria célula da aldeia",
+                    "• Filtro para mostrar só as aldeias que podem pesquisar e escolha das aldeias por página",
+                    "• Nomes, coordenadas e textos nas 6 línguas",
+                    "• Menu do Ferreiro com o atalho para a pesquisa em massa",
+                    "• Ícones de estado no tamanho real, sem desfoque",
+                    "• Adicionada página do modo de sono, em Definições, com hora de início e de fim",
+                    "• Adicionada página do modo de férias, em Definições, para ativar e terminar as férias",
+                    "• Bloqueio do jogo durante o sono e as férias, com página própria"
+                ]
+            },
+            {
+                "title": "Updates EN:",
+                "items": [
+                    "• Added mass research page to the Smithy: Research in all villages",
+                    "• Village list with each unit level, the queue and the Missing column with the levels left up to 10",
+                    "• Missing column updated right after the research, without reloading the page",
+                    "• The research button returns as soon as the research ends, without a reload",
+                    "• State icon in each cell: research one level, in queue, researched, waiting for resources, missing buildings or queue full",
+                    "• State legend below the table",
+                    "• Fixed header and village column, with its own scroll area and an always visible summary",
+                    "• Queue column with the village research count",
+                    "• Research model block to save target levels and apply them to all villages",
+                    "• Button to research one level in the village cell",
+                    "• Filter to show only villages that can research, and villages per page",
+                    "• Names, coordinates and texts in all 6 languages",
+                    "• Smithy menu with a shortcut to mass research",
+                    "• State icons at their real size, without blur",
+                    "• Added sleep mode page, in Settings, with start and end time",
+                    "• Added vacation mode page, in Settings, to start and end vacation",
+                    "• Game lock during sleep and vacation, with its own page"
+                ]
+            }
+        ]
+    },
+    {
+        "version": "Versão Alpha 1.8.8 \/ Alpha Version 1.8.8",
+        "open": false,
+        "sections": [
+            {
+                "title": "Updates PT:",
+                "items": [
+                    "• Atualizada pagina Edifício Principal",
+                    "•  Ajustes nos Relatórios",
+                    "• Alterações no Recrutamento:",
+                    "Quartel, Estábulo, Oficina agora tem um menu superior para mudança rápida de edifício.",
+                    "Menu: Recrutar, Dispensar, Recrutar em massa, Dispensar em massa",
+                    "• Na academia agora foi melhorada a cunhagem em massa",
+                    "• Corrigido erro ao enviar todas as unidades",
+                    "• Corrigido erro de regresso de tropas",
+                    "• Adicionado idioma TR",
+                    "• Ajustes de pequenos erros",
+                    "• Ajustes no mapa (modal de taque)",
+                    "• Adicionado sistema de sono",
+                    "• Adicionadas paginas no Rancking:",
+                    "Estatísticas do mundo",
+                    "Conquistas",
+                    "Top diário e semanal",
+                    "Medalhas",
+                    "Histórico",
+                    "Apoios",
+                    "• Adicionada pagina com as informações do mundo antes de entrar",
+                    "Velocidade",
+                    "Unidades",
+                    "Edifícios"
+                ]
+            },
+            {
+                "title": "Updates EN:",
+                "items": [
+                    "• Updated Main Building page",
+                    "• Adjustments to Reports",
+                    "• Changes to Recruitment:",
+                    "Barracks, Stable, and Workshop now feature a top menu for quick switching between buildings.",
+                    "Menu: Recruit, Dismiss, Mass Recruit, Mass Dismiss",
+                    "• Improved mass coin minting in the Academy",
+                    "• Fixed an error occurring when sending all units",
+                    "• Fixed an error regarding troop returns",
+                    "• Added Turkish (TR) language support",
+                    "• Minor bug fixes",
+                    "• Adjustments to the map (attack modal)",
+                    "• Added sleep system",
+                    "• Added pages to the Rankings section:",
+                    "World Statistics",
+                    "Conquests",
+                    "Daily and Weekly Top",
+                    "Medals",
+                    "History",
+                    "Support",
+                    "• Added a page displaying world information (accessible before joining):",
+                    "Speed",
+                    "Units",
+                    "Buildings"
+                ]
+            }
+        ]
+    },
+    {
+        "version": "Versão Alpha 1.8.6 \/ Alpha Version 1.8.6",
+        "open": false,
         "sections": [
             {
                 "title": "Updates PT:",

@@ -3,6 +3,10 @@
  * Daily and weekly top (screen=ranking&mode=top).
  * Dados em RankingScreen::getTopData().
  */
+
+// O controlador pode vir de uma versao anterior do core e nao enviar $village.
+$village = $village ?? ['id' => (int) ($_GET['village'] ?? 1)];
+
 $top_url = 'game.php?village=' . $village['id'] . '&screen=ranking&mode=top';
 
 $render_list = function ($title, $list) use ($village) {

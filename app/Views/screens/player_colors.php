@@ -18,7 +18,7 @@
     </div>
 <?php endif; ?>
 
-<form action="game.php?village=<?= $village['id'] ?>&screen=edytuj_kolory_graczy&action=dodaj_gracza&h=<?= $hkey ?>" method="post">
+<form action="game.php?village=<?= $village['id'] ?>&screen=edytuj_kolory_graczy&action=add_player&h=<?= $hkey ?>" method="post">
     <input type="hidden" name="color_picker_r" id="color_picker_r" value="127">
     <input type="hidden" name="color_picker_g" id="color_picker_g" value="254">
     <input type="hidden" name="color_picker_b" id="color_picker_b" value="127">
@@ -30,7 +30,7 @@
         <tr>
             <td width="150"><?= __('screens.ally.player_name') ?: 'Nome do jogador:' ?></td>
             <td>
-                <input name="gracz" value="<?= htmlspecialchars($prepopulate_name) ?>" type="text" style="width: 200px; padding: 3px;" required>
+                <input name="player" value="<?= htmlspecialchars($prepopulate_name) ?>" type="text" style="width: 200px; padding: 3px;" required>
             </td>
         </tr>
         <tr>
@@ -73,15 +73,15 @@
         <?php foreach ($marked_players as $p): ?>
             <tr>
                 <td>
-                    <a href="game.php?village=<?= $village['id'] ?>&screen=info_player&id=<?= $p['do_gracz_id'] ?>">
-                        <?= htmlspecialchars($p['do_gracz_name']) ?>
+                    <a href="game.php?village=<?= $village['id'] ?>&screen=info_player&id=<?= $p['player_id'] ?>">
+                        <?= htmlspecialchars($p['player_name']) ?>
                     </a>
                 </td>
                 <td class="center">
-                    <div style="width: 50px; height: 18px; background-color: rgb(<?= $p['kolor'] ?>); border: 1px solid #000; margin: 0 auto;"></div>
+                    <div style="width: 50px; height: 18px; background-color: rgb(<?= $p['color'] ?>); border: 1px solid #000; margin: 0 auto;"></div>
                 </td>
                 <td class="center">
-                    <a href="game.php?village=<?= $village['id'] ?>&screen=edytuj_kolory_graczy&action=usun_gracza&id=<?= $p['id'] ?>" onclick="return confirm('Deseja remover a marcação deste jogador?');">
+                    <a href="game.php?village=<?= $village['id'] ?>&screen=edytuj_kolory_graczy&action=remove_player&id=<?= $p['id'] ?>" onclick="return confirm('Deseja remover a marcação deste jogador?');">
                         <img src="graphic/icons/delete.png" alt="Excluir" title="Remover marcação" style="vertical-align: middle;">
                     </a>
                 </td>

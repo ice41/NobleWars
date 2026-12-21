@@ -9,6 +9,34 @@
         border-radius: 8px;
         padding: 20px;
         margin: 20px 0;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+    }
+
+    /* Mensagem de sucesso / erro */
+    .bonus-alert {
+        display: block;
+        box-sizing: border-box;
+        max-width: 100%;
+        margin: 0 0 15px;
+        padding: 10px 14px;
+        border-radius: 5px;
+        line-height: 1.5;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .bonus-alert.success {
+        background: #d4edda;
+        border: 2px solid #28a745;
+        color: #155724;
+    }
+
+    .bonus-alert.error {
+        background: #f8d7da;
+        border: 2px solid #dc3545;
+        color: #721c24;
     }
 
     /* Header */
@@ -35,7 +63,9 @@
         grid-template-columns: repeat(3, 1fr);
         gap: 15px;
         margin: 20px 0;
+        width: 100%;
         max-width: 600px;
+        box-sizing: border-box;
         margin-left: auto;
         margin-right: auto;
     }
@@ -54,6 +84,7 @@
         padding: 15px;
         text-align: center;
         position: relative;
+        box-sizing: border-box;
         transition: transform 0.2s, box-shadow 0.2s;
     }
 
@@ -115,10 +146,12 @@
         color: #666;
         min-height: 30px;
         line-height: 1.3;
+        overflow-wrap: break-word;
     }
 
     /* Claim Button */
     .claim-button {
+        white-space: nowrap;
         background: #4caf50;
         color: white;
         border: none;
@@ -146,23 +179,31 @@
         background: #fff3d4;
         border-radius: 5px;
         margin-top: 20px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
     }
 
     .status-icon {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
         font-size: 12px;
         margin-top: 8px;
+        line-height: 1.4;
+        white-space: nowrap;
+        overflow: visible;
     }
 </style>
 
 <div class="bonus-container">
     <?php if (isset($_GET['success'])): ?>
-        <div  class="mb-15 text-center" style="background: #d4edda; border: 2px solid #28a745; color: #155724; padding: 12px; border-radius: 5px;">
+        <div class="bonus-alert success">
             <strong>✓</strong> <?= htmlspecialchars($_GET['success']) ?>
         </div>
     <?php endif; ?>
 
     <?php if (isset($_GET['error'])): ?>
-        <div  class="mb-15 text-center" style="background: #f8d7da; border: 2px solid #dc3545; color: #721c24; padding: 12px; border-radius: 5px;">
+        <div class="bonus-alert error">
             <strong>✗</strong> <?= htmlspecialchars($_GET['error']) ?>
         </div>
     <?php endif; ?>

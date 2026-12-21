@@ -76,6 +76,7 @@ return [
     'game_quickbar' => 'Pasek skrótów',
     'game_vacation' => 'Zastępstwo',
     'game_command_sharing' => 'Udostępnianie poleceń',
+    'game_sleep_mode' => 'Tryb snu',
     'game_close' => 'Zamknij',
     'game_inventory' => 'Inwentarz',
     'game_flags' => 'Flagi',

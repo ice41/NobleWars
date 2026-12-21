@@ -1,4 +1,9 @@
 <?php
+// Fallback: o controlador pode vir de um core mais antigo sem estas chaves.
+$village = $village ?? ['id' => (int) ($_GET['village'] ?? 1)];
+$user = $user ?? [];
+$hkey = $hkey ?? ($session['hkey'] ?? '');
+?><?php
 /**
  * Forum Main Overview — screen=ally&mode=forum (no section selected)
  */

@@ -306,7 +306,7 @@
                         ?>
                             <td class="horde-unit-slot <?= $is_locked ? 'locked result-green' : $result_color ?>" id="slot-<?= $i ?>">
                                 <div style="font-weight: bold; font-size: 13px; margin-bottom: 5px; color: <?= !empty($result_color) || $is_locked ? 'white' : 'inherit' ?>;">
-                                    <?= $is_locked ? __('screens.event_horde.slot_success') : ($display_unit === 'unknown' ? __('screens.event_horde.slot_select') : ucfirst($display_unit)) ?>
+                                    <?= $is_locked ? __('screens.event_horde.slot_success') : ($display_unit === 'unknown' ? __('screens.event_horde.slot_select') : htmlspecialchars($event_units_map[$display_unit]['name'] ?? $display_unit)) ?>
                                 </div>
                                 <div class="slot-image-area" onclick="<?= ($is_shop_only || $is_locked) ? 'return false;' : 'openHordeModal(' . $i . ')' ?>" style="<?= ($is_shop_only || $is_locked) ? 'cursor: default;' : '' ?>">
                                     <img src="/graphic/events/ataque_horda/<?= $display_img ?>" class="slot-unit-img" alt="" style="<?= $display_unit === 'unknown' ? 'opacity: 0.5;' : 'opacity: 1;' ?>">
@@ -413,7 +413,9 @@ function openHordeShop() {
     $('#horde-shop-overlay, #horde-shop-modal').show();
     $('#horde-shop-content').html(<?= json_encode(__('screens.event_horde.loading_shop')) ?>);
     $.get('/game.php?village=<?= $village['id'] ?? 0 ?>&screen=event_horde_shop&ajax=shop_html', function(html) {
-        $('#horde-shop-content').html(html);
+        var $holder = $('<div>').html(html);
+        var $shop = $holder.find('#event-shop-root');
+        $('#horde-shop-content').html($shop.length ? $shop.prop('outerHTML') : html);
     });
 }
 </script>

@@ -1,4 +1,9 @@
-<h3>Alterar o seu endereço de email</h3>
+<?php
+// Fallback: o controlador pode vir de um core mais antigo sem estas chaves.
+$village = $village ?? ['id' => (int) ($_GET['village'] ?? 1)];
+$user = $user ?? [];
+$hkey = $hkey ?? ($session['hkey'] ?? '');
+?><h3>Alterar o seu endereço de email</h3>
 
 <p>Pode alterar seu endereço de e-mail aqui, é necessário caso esqueça sua senha.</p>
 

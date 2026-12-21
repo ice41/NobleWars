@@ -20,7 +20,7 @@
                     <div class="navigation-holder">
                         <div class="navigation-wrapper">
                             <div id="navigation_span">
-                                <?php foreach ($linki as $link => $value) { echo '<a href="' . $link . '">' . $value . '</a> - '; } ?>
+                                <?php foreach ($links as $link => $value) { echo '<a href="' . $link . '">' . $value . '</a> - '; } ?>
                                 <span style="float: right; margin-right: 10px;">
                                     <?php include __DIR__ . '/components/language_selector_public.php'; ?>
                                 </span>

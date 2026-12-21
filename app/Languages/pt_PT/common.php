@@ -76,6 +76,7 @@ return [
     'game_quickbar' => 'Barra de acesso rápido',
     'game_vacation' => 'Substituição temporária',
     'game_command_sharing' => 'Partilha de comandos',
+    'game_sleep_mode' => 'Modo de sono',
     'game_close' => 'Fechar',
     'game_inventory' => 'Inventário',
     'game_flags' => 'Bandeiras',

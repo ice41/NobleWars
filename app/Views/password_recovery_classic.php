@@ -124,6 +124,13 @@
             <label for="email"><?= __('public.password_recovery.email_label') ?></label>
             <input type="email" id="email" name="email" required placeholder="<?= __('public.password_recovery.email_placeholder') ?>">
 
+            <?php if (!empty($turnstileEnabled)): ?>
+                <div style="margin-bottom:15px; display:flex; justify-content:center;">
+                    <div class="cf-turnstile" data-sitekey="<?= htmlspecialchars($turnstileSiteKey) ?>" data-theme="dark"></div>
+                </div>
+                <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+            <?php endif; ?>
+
             <button type="submit" class="btn"><?= __('public.password_recovery.submit_button') ?></button>
         </form>
 

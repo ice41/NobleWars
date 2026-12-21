@@ -19,348 +19,16 @@
     <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=Outfit:wght@300;400;700&display=swap"
         rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=Outfit:wght@300;400;700&display=swap" rel="stylesheet"></noscript>
-    <style>
-        :root {
-            --medieval-gold: #c2b280;
-            --medieval-brown: #3e2723;
-            --parchment: #f4e4bc;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Outfit', sans-serif;
-            background: #2b1d12;
-            color: #f4e4bc;
-            overflow-y: auto;
-            /* Alterado de hidden para permitir scroll no mobile */
-            background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.4)), url('graphic/index/bg_modern2.png');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            min-height: 100vh;
-            /* Alterado de height para min-height */
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* Navbar Elegante */
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 5%;
-            background: rgba(43, 29, 18, 0.6);
-            border-bottom: 2px solid var(--medieval-gold);
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
-            backdrop-filter: blur(8px);
-        }
-
-        .logo {
-            font-family: 'MedievalSharp', cursive;
-            font-size: 32px;
-            color: var(--medieval-gold);
-            text-decoration: none;
-            text-shadow: 2px 2px 0 #000;
-            letter-spacing: 2px;
-        }
-
-        .nav-links a {
-            margin-left: 25px;
-            color: white;
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: bold;
-            transition: 0.3s;
-            opacity: 0.8;
-        }
-
-        .nav-links a:hover {
-            opacity: 1;
-            color: var(--medieval-gold);
-            transform: translateY(-2px);
-        }
-
-        .main-container {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 40px;
-            padding: 40px 5% 20px 5%;
-            align-items: start;
-            max-width: 1400px;
-            margin: 0 auto;
-            flex: 1;
-            overflow: visible;
-            position: relative;
-            /* Necessário para o login-block usar position: absolute */
-        }
-
-        /* Texto Hero Moderno */
-        .hero-text h1 {
-            font-family: 'MedievalSharp', cursive;
-            font-size: 54px;
-            line-height: 1.0;
-            margin-bottom: 15px;
-            color: #fff;
-            text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
-        }
-
-        .hero-text p {
-            font-size: 16px;
-            line-height: 1.4;
-            opacity: 0.9;
-            margin-bottom: 25px;
-            max-width: 500px;
-        }
-
-        /* LOGIN CLÁSSICO DE PERGAMINHO (Estilos preservados da index clássica) */
-        .login-block {
-            background-color: var(--parchment);
-            background-image:
-                radial-gradient(circle at center, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 70%),
-                url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.1'/%3E%3C/svg%3E");
-            border: 2px solid var(--medieval-gold);
-            border-radius: 8px;
-            box-shadow: 0 0 30px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(160, 82, 45, 0.2);
-            padding: 25px !important;
-            width: 100%;
-            max-width: 340px;
-            color: var(--medieval-brown);
-            font-family: 'MedievalSharp', cursive;
-            justify-self: end;
-            transform: rotate(0.5deg);
-            z-index: 10;
-        }
-
-        .login-block::after {
-            content: "";
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            right: 10px;
-            bottom: 10px;
-            border: 1px solid rgba(93, 64, 55, 0.2);
-            border-radius: 4px;
-            pointer-events: none;
-        }
-
-        .login-block h2 {
-            font-size: 28px;
-            text-align: center;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #8c5f0d;
-            padding-bottom: 5px;
-            text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
-        }
-
-        .login-block label strong {
-            display: block;
-            font-size: 15px;
-            margin-bottom: 5px;
-            font-weight: normal;
-        }
-
-        .medieval-input {
-            width: 100%;
-            padding: 8px 12px;
-            margin-bottom: 12px;
-            background: #e6d5ac;
-            border: 2px solid #5d4037;
-            border-radius: 4px;
-            color: #2d1b10;
-            font-family: 'MedievalSharp', cursive;
-            font-size: 16px;
-            box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2);
-            outline: none;
-        }
-
-        /* Botão de Madeira Clássico */
-        .medieval-button {
-            display: block;
-            width: 100%;
-            height: 40px;
-            line-height: 40px;
-            background: linear-gradient(to bottom, #8b5a2b 0%, #6d4c41 50%, #5d4037 100%);
-            border: 2px solid #3e2723;
-            border-radius: 4px;
-            color: #f5f5dc !important;
-            font-family: 'MedievalSharp', cursive;
-            font-size: 20px;
-            text-align: center;
-            text-decoration: none !important;
-            text-shadow: 2px 2px 2px #000;
-            cursor: pointer;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
-            transition: 0.2s;
-        }
-
-        .medieval-button:hover {
-            background: linear-gradient(to bottom, #a16b35 0%, #7e584a 50%, #6d4c41 100%);
-            transform: translateY(-2px);
-        }
-
-        /* Seção de Notícias - faixa centrada abaixo da grelha principal */
-        .news-section {
-            background: rgba(43, 29, 18, 0.7);
-            padding: 25px 40px;
-            border-radius: 12px;
-            border: 1px solid var(--medieval-gold);
-            backdrop-filter: blur(8px);
-            max-height: 320px;
-            overflow-y: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            width: 90%;
-            max-width: 1000px;
-            margin: 0 auto 30px auto;
-        }
-
-        .news-title {
-            font-family: 'MedievalSharp', cursive;
-            font-size: 22px;
-            color: var(--medieval-gold);
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            border-bottom: 1px solid rgba(194, 178, 128, 0.3);
-            padding-bottom: 5px;
-        }
-
-        .news-slider {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .news-card {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 15px;
-            border-radius: 8px;
-            border: 1px solid rgba(194, 178, 128, 0.2);
-            text-align: center;
-        }
-
-        .news-card h3 {
-            font-family: 'MedievalSharp', cursive;
-            color: white;
-            font-size: 16px;
-            margin-bottom: 5px;
-        }
-
-        .news-card span {
-            font-size: 11px;
-            opacity: 0.6;
-            display: block;
-            margin-bottom: 8px;
-        }
-
-        .news-card p {
-            font-size: 13px;
-            line-height: 1.5;
-            color: #f4e4bc;
-        }
-
-        .theme-switcher {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 1000;
-            background: var(--medieval-brown);
-            color: var(--parchment);
-            padding: 12px 25px;
-            border-radius: 50px;
-            cursor: pointer;
-            font-family: 'MedievalSharp', cursive;
-            border: 2px solid var(--medieval-gold);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-            transition: 0.3s;
-        }
-
-        .theme-switcher:hover {
-            background: #5d4037;
-            transform: scale(1.05);
-        }
-
-        .world-scroll {
-            max-height: 250px;
-            overflow-y: auto;
-            padding-right: 10px;
-            margin-bottom: 20px;
-        }
-
-        .world-item {
-            margin-bottom: 12px;
-        }
-
-        @media (max-width: 1000px) {
-            .navbar {
-                flex-direction: column;
-                gap: 15px;
-                padding: 15px;
-            }
-
-            .nav-links {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 10px;
-            }
-
-            .nav-links a {
-                margin-left: 0;
-            }
-
-            .main-container {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .hero-text h1 {
-                font-size: 38px;
-            }
-
-            .hero-text p {
-                margin: 0 auto 30px auto;
-            }
-
-            .login-block {
-                margin: 0 auto;
-            }
-
-            .news-section {
-                width: 100%;
-                margin-top: 30px;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .hero-text h1 {
-                font-size: 32px;
-            }
-
-            .medieval-button {
-                font-size: 16px;
-            }
-
-            .login-block {
-                padding: 15px !important;
-            }
-        }
-    </style>
+<link rel="stylesheet" href="css/modern.css">
 </head>
 
-<body>
+<body class="modern-page modern-index">
 
     <nav class="navbar">
         <a href="index.php" class="logo"><img width="80" height="80" src="graphic/index/noblewars.png"
                 alt="Noblewars Logo" fetchpriority="high" loading="eager" decoding="async"></a>
         <div class="nav-links">
-            <?php foreach ($linki as $link => $value): ?>
+            <?php foreach ($links as $link => $value): ?>
                 <a href="<?= $link ?>"><?= $value ?></a>
             <?php endforeach; ?>
             <div style="margin-left: 20px; display: inline-block; vertical-align: middle;">
@@ -401,6 +69,12 @@
                     <strong><?= __('public.index.password') ?></strong>
                     <input type="password" name="password" class="medieval-input" required>
                 </label>
+
+                <?php if (!empty($turnstileEnabled)): ?>
+                    <div style="margin: 10px 0; display: flex; justify-content: center;">
+                        <div class="cf-turnstile" data-sitekey="<?= htmlspecialchars($turnstileSiteKey) ?>" data-theme="dark"></div>
+                    </div>
+                <?php endif; ?>
 
                 <button type="submit" class="medieval-button"><?= __('public.index.enter') ?></button>
 
@@ -479,16 +153,11 @@
             </div>
         </section>
     <?php endif; ?>
-    <footer
-        style="padding: 40px 5%; text-align: center; color: var(--medieval-gold); font-size: 14px; border-top: 1px solid rgba(194, 178, 128, 0.2);">
-        &copy; <?= date('Y') ?> by Ice41 - Nobles Wars
-        <div style="margin-top: 10px; font-size: 13px;">
-            <a href="privacy.php" style="color: var(--medieval-gold); text-decoration: none; font-weight: bold;">Política de Privacidade</a>
-        </div>
-    </footer>
+    <?php include __DIR__ . '/components/footer_modern.php'; ?>
 
     <!-- Tema controlado globalmente pelo administrador -->
 
+    <?php if (!empty($turnstileEnabled)): ?><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><?php endif; ?>
     <?php include __DIR__ . '/components/cookie_banner.php'; ?>
 </body>
 

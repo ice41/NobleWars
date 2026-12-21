@@ -10,6 +10,14 @@ if (!function_exists('format_number')) {
         return number_format($num, 0, ',', '.');
     }
 }
+
+// Sem id valido o controlador devolve so ['error' => ...].
+if (empty($info) || !is_array($info)) {
+    echo '<span class="error">' . htmlspecialchars($error ?? 'Tribo não encontrada') . '</span>';
+    return;
+}
+
+$members = $members ?? [];
 ?>
 
 <h2><?php echo htmlspecialchars($info['name']); ?></h2>

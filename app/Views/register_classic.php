@@ -56,7 +56,7 @@
                     <div class="navigation-holder">
                         <div class="navigation-wrapper">
                             <div id="navigation_span">
-                                <?php foreach ($linki as $link => $value) { echo '<a href="' . $link . '">' . $value . '</a> - '; } ?>
+                                <?php foreach ($links as $link => $value) { echo '<a href="' . $link . '">' . $value . '</a> - '; } ?>
                                 <span style="float: right; margin-right: 10px;">
                                     <?php include __DIR__ . '/components/language_selector_public.php'; ?>
                                 </span>
@@ -71,12 +71,12 @@
                 <div class="container-block-full">
                     <div class="container-top-full"></div>
                     <div class="container">
-                        <?php if ($mode === 'rejestracja'): ?>
+                        <?php if ($mode === 'register'): ?>
                             <div class="register-block">
                                 <h2><?= __('public.register.title') ?></h2>
                                 <p style="text-align: center;"><?= __('public.register.already_registered') ?> <a href="index.php"><?= __('public.register.here') ?></a>!</p>
                                 <?php if ($error): ?><h3 class="error"><?= $error ?></h3><?php endif; ?>
-                                <form action="register.php?mode=rejestracja&action=create" method="post">
+                                <form action="register.php?mode=register&action=create" method="post">
                                     <label><?= __('public.register.username') ?>:</label>
                                     <input name="name" type="text" value="<?= htmlspecialchars($_POST['name'] ?? '') ?>" required />
                                     <label><?= __('public.register.password') ?>:</label>
@@ -86,9 +86,15 @@
                                     <label><?= __('public.register.email') ?>:</label>
                                     <input name="email" type="email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required />
                                     <div style="margin: 15px 0;">
-                                        <input id="agb" value="1" name="agb" type="checkbox" required />
-                                        <label for="agb"><?= __('public.register.accept_rules') ?> <a href="rules.php"><?= __('public.register.rules') ?></a>.</label>
+                                        <input id="terms" value="1" name="terms" type="checkbox" required />
+                                        <label for="terms"><?= __('public.register.accept_rules') ?> <a href="rules.php"><?= __('public.register.rules') ?></a>.</label>
                                     </div>
+                                    <?php if (!empty($turnstileEnabled)): ?>
+                                        <div style="margin: 15px 0;">
+                                            <div class="cf-turnstile" data-sitekey="<?= htmlspecialchars($turnstileSiteKey) ?>" data-theme="dark"></div>
+                                        </div>
+                                        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+                                    <?php endif; ?>
                                     <button class="medieval-button" type="submit"><?= __('public.register.register_button') ?></button>
                                 </form>
                             </div>
@@ -100,7 +106,7 @@
                                 <p><?= __('public.register.success.message') ?></p>
                                 <p><strong><?= __('public.register.success.username_label') ?></strong> <?= htmlspecialchars($new_username) ?></p>
                                 <p><strong><?= __('public.register.success.activation_code_label') ?></strong> <code><?= $activation_code ?></code></p>
-                                <a class="medieval-button" href="ativar.php?user=<?= urlencode($new_username) ?>&kod=<?= urlencode($activation_code) ?>"><?= __('public.register.success.activate_button') ?></a>
+                                <a class="medieval-button" href="ativar.php?user=<?= urlencode($new_username) ?>&code=<?= urlencode($activation_code) ?>"><?= __('public.register.success.activate_button') ?></a>
                             </div>
                         <?php endif; ?>
                     </div>

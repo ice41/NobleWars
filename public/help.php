@@ -33,6 +33,32 @@ try {
 }
 
 $mode = $_GET['mode'] ?? 'main';
+
+// Origem do utilizador: dentro do jogo ou numa página pública.
+$refererPath = '';
+if (!empty($_SERVER['HTTP_REFERER'])) {
+    $refererPath = basename((string) parse_url($_SERVER['HTTP_REFERER'], PHP_URL_PATH));
+}
+$fromParam = $_GET['from'] ?? '';
+if ($fromParam === 'game' || $refererPath === 'game.php') {
+    $fromGame = true;
+} elseif ($fromParam === 'site' || ($refererPath !== '' && $refererPath !== 'help.php')) {
+    $fromGame = false;
+} else {
+    $fromGame = !empty($_SESSION['help_from_game']);
+}
+$_SESSION['help_from_game'] = $fromGame;
+
+$current_theme = $conf['index_theme'] ?? 'classic';
+if ($current_theme === 'newgen') {
+    include __DIR__ . '/../app/Views/components/newgen_context.php';
+    include __DIR__ . '/../app/Views/help_newgen.php';
+    exit;
+}
+if ($current_theme === 'modern') {
+    include __DIR__ . '/../app/Views/help_modern.php';
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="pt">
@@ -116,11 +142,8 @@ $mode = $_GET['mode'] ?? 'main';
                     <?php include __DIR__ . '/../app/Views/components/language_selector_public.php'; ?>
                 </div>
 
-                <?php 
-                $activeWorld = get_active_world();
-                $worldCookie = 'session_' . $activeWorld;
-                if (isset($_SESSION['user_id']) || isset($_COOKIE[$worldCookie])): 
-                ?>
+                <?php $activeWorld = get_active_world(); ?>
+                <?php if ($fromGame): ?>
                     <a href="<?= get_world_url($activeWorld, 'game.php') ?>" class="admin-nav-item"
                         style="background: linear-gradient(to bottom, #2b4a1c, #1e3e15); border-color: #3e5c2e;">
                         <i class="fas fa-arrow-left"></i> <?= __('public.help.sidebar.back_to_game') ?>
@@ -128,7 +151,7 @@ $mode = $_GET['mode'] ?? 'main';
                 <?php else: ?>
                     <a href="index.php" class="admin-nav-item"
                         style="background: linear-gradient(to bottom, #2b4a1c, #1e3e15); border-color: #3e5c2e;">
-                        <i class="fas fa-arrow-left"></i> <?= __('public.help.sidebar.back_to_game') ?>
+                        <i class="fas fa-arrow-left"></i> <?= __('public.team.back_to_home') ?>
                     </a>
                 <?php endif; ?>
             </div>

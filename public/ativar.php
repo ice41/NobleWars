@@ -23,25 +23,26 @@ $success = '';
 $activated = false;
 
 // Main Activation Logic
-$akcja = $_REQUEST['akcja'] ?? '';
-$input_user = $_REQUEST['user'] ?? '';
-$input_kod = $_REQUEST['kod'] ?? $_REQUEST['password'] ?? '';
+$action = $_REQUEST['action'] ?? $_REQUEST['akcja'] ?? '';
+$inputUser = $_REQUEST['user'] ?? '';
+$inputCode = $_REQUEST['code'] ?? $_REQUEST['kod'] ?? $_REQUEST['password'] ?? '';
+$_REQUEST['code'] = $inputCode;
 
-if (($akcja === 'aktywuj' || (!empty($input_user) && !empty($input_kod) && isset($_GET['user']))) && !empty($input_user) && !empty($input_kod)) {
+if (($action === 'activate' || $action === 'aktywuj' || (!empty($inputUser) && !empty($inputCode) && isset($_GET['user']))) && !empty($inputUser) && !empty($inputCode)) {
 
-    $user = $conn->real_escape_string($input_user);
-    $kod = $conn->real_escape_string($input_kod);
+    $user = $conn->real_escape_string($inputUser);
+    $code = $conn->real_escape_string($inputCode);
 
-    $sql_check = "SELECT id, activated, kod FROM conta WHERE nazwa = '$user' LIMIT 1";
-    $result = $conn->query($sql_check);
+    $checkQuery = "SELECT id, activated, kod FROM conta WHERE nazwa = '$user' LIMIT 1";
+    $result = $conn->query($checkQuery);
 
     if ($result && $result->num_rows > 0) {
         $row = $result->fetch_assoc();
 
-        if ($row['activated'] === 1) {
+        if ((int) ($row['activated'] ?? 0) === 1) {
             $error = __('public.activation.already_activated');
             $activated = true;
-        } elseif (trim($row['kod']) !== trim($input_kod)) {
+        } elseif (trim($row['kod']) !== trim($inputCode)) {
             $error = __('public.activation.invalid_code');
         } else {
             $update = $conn->query("UPDATE conta SET activated = '1' WHERE id = '" . $row['id'] . "'");

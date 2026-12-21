@@ -26,13 +26,13 @@
                             <img src="<?= $avatarPath ?>"
                                 style="width: 20px; height: 20px; vertical-align: middle; margin-right: 5px; border: 1px solid #3e2723;">
                             <a href="game.php?village=<?= $village['id'] ?>&screen=info_player&id=<?= $userinfo['id'] ?>">
-                                <?= $userinfo['username'] ?>
+                                <?= htmlspecialchars((string) $userinfo['username'], ENT_QUOTES, 'UTF-8') ?>
                             </a>
                         </td>
                         <td class="lit-item">
                             <?php if (($userinfo['ally'] ?? -1) !== '-1'): ?>
                                 <a href="game.php?village=<?= $village['id'] ?>&screen=info_ally&id=<?= $userinfo['ally'] ?>">
-                                    <?= $userinfo['allyshort'] ?? '' ?>
+                                    <?= htmlspecialchars((string) ($userinfo['allyshort'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                                 </a>
                             <?php endif; ?>
                         </td>

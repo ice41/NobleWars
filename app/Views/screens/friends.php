@@ -22,7 +22,7 @@
             <tr>
                 <td>
                     <a href="game.php?village=<?= $village['id'] ?>&screen=info_player&id=<?= $friend['id'] ?>">
-                        <?= $friend['username'] ?>
+                        <?= htmlspecialchars((string) $friend['username'], ENT_QUOTES, 'UTF-8') ?>
                     </a>
                 </td>
                 <td><?= format_number($friend['points']) ?></td>

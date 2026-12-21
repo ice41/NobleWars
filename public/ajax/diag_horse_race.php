@@ -3,8 +3,10 @@
  * Diagnostic page for horse race AJAX response
  * Access: /ajax/diag_horse_race.php?village=X&world=lan_1
  */
-// Block in production
-if ((getenv('APP_ENV') ?: 'production') !== 'development' && !isset($_SERVER['HTTP_X_DEBUG_TOKEN'])) {
+// Bloqueado sem token de diagnostico valido
+$expectedDebugToken = include __DIR__ . '/../../app/Config/diag_token.php';
+$providedDebugToken = $_SERVER['HTTP_X_DEBUG_TOKEN'] ?? $_POST['admin_token'] ?? $_GET['admin_token'] ?? $_GET['debug_token'] ?? '';
+if (!is_string($expectedDebugToken) || trim($expectedDebugToken) === '' || !is_string($providedDebugToken) || !hash_equals(trim($expectedDebugToken), $providedDebugToken)) {
     http_response_code(403);
     die('Forbidden');
 }

@@ -92,7 +92,7 @@ global $config;
 
 <table class="vis" width="100%">
     <tr>
-        <td width="100" align="center"><img src="graphic/icons/inventory.png" alt="Inventory" onerror="this.src='graphic/icons/questionmark.png'"></td>
+        <td width="100" align="center"><img src="graphic/icons/inventory.webp" alt="Inventory" onerror="this.src='graphic/icons/questionmark.png'"></td>
         <td>
             <h3><?= __('help.inventory.activation') ?></h3>
             <p><?= __('help.inventory.activation_desc') ?></p>

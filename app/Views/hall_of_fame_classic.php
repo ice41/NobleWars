@@ -35,11 +35,11 @@ $worlds_list = $worlds_list ?? [];
                                 <a href="rules.php"><?= __('screens.hall_of_fame.rules') ?></a> -
                                 <a href="team.php"><?= __('screens.hall_of_fame.team') ?></a> -
                                 <a href="hall_of_fame.php">Hall da Fama</a> -
+                                <a href="world_info.php"><?= __('public.world_info.title') ?></a> -
                                 <a href="help.php">Ajuda</a>
 
-                                <!-- Language Selector -->
-                                <span  class="float-right" style="margin-right: 10px;">
-                                    <?php include __DIR__ . '/components/language_selector.php'; ?>
+                                <span style="float: right; margin-right: 10px;">
+                                    <?php include __DIR__ . '/components/language_selector_public.php'; ?>
                                 </span>
                             </div>
                         </div>

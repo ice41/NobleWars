@@ -40,6 +40,8 @@ function check_req($unit, $village, $cl_units)
 $base_cost = ['wood' => 800, 'stone' => 600, 'iron' => 1000];
 ?>
 
+<?php $st_active = 'research'; include __DIR__ . '/../components/smith_tabs.php'; ?>
+
 <table>
     <tr>
         <td>
@@ -298,11 +300,8 @@ $base_cost = ['wood' => 800, 'stone' => 600, 'iron' => 1000];
                             lastTechLevels = data.tech_levels;
                             lastQueueCount = currentQueueCount;
 
-                            // Reload page in 2 seconds to refresh buttons, costs and requirements
-                            setTimeout(() => {
-                                console.log('Reloading page to refresh all UI elements...');
-                                location.reload();
-                            }, 2000);
+                            // Sem reload da pagina: a fila e os niveis ja foram actualizados aqui.
+                            // Um reload automatico provocava atualizacoes constantes da pagina.
 
                         } else {
                             // Queue unchanged, keep polling

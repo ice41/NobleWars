@@ -30,9 +30,21 @@ class JSMapSystem {
         this.TW = 53;
         this.TH = 38;
 
-        // Viewport dimensions (set after DOM creation)
+        // Réguas de coordenadas: eixo Y (esquerda) e eixo X (fundo).
+        this.COORD_W = 22;
+        this.COORD_H = 18;
+        // Moldura bege à volta do mapa, com as setas de navegação.
+        this.ARROW = 16;
+
+        // Zoom: escala aplicada aos tiles (1 = tamanho nativo).
+        this.ZOOM_LEVELS = [0.75, 1, 1.25, 1.5];
+        this.zoomIndex = 1;
+        this.zoom = this.ZOOM_LEVELS[this.zoomIndex];
+
+        // Viewport dimensions (set after DOM creation). A altura desconta a
+        // régua inferior, para o mapa continuar dentro dos 570px do container.
         this.vpW = 0;
-        this.vpH = 570;
+        this.vpH = 570 - 18 - 32;
 
         // Transform offset: container is shifted so worldX/Y maps to viewport centre
         // offsetX = vpW/2 - currentX * TW
@@ -70,6 +82,11 @@ class JSMapSystem {
         this.isLoading = false;
         this._queuedPos = null;
 
+        // JSON cache of tile data already received: "x|y|size" -> data.
+        // A drag back to a visited area is then instant, with no AJAX call.
+        this._tileJsonCache = new Map();
+        this._tileJsonCacheMax = 30;
+
         // Faith circle overlay toggle (persisted per-browser)
         this.showFaithCircles = localStorage.getItem('map_show_faith') !== '0';
         this._lastFaithCircles = [];
@@ -89,12 +106,23 @@ class JSMapSystem {
     /* ============================================================ */
 
     _init() {
+        // O container recebe as réguas; o viewport fica com margem à esquerda.
+        this.container.style.position = 'relative';
+        this.container.style.overflow = 'hidden';
+
+        // O tamanho vem do "Tamanho do mapa" (mapSize x mapSize tiles).
+        this.container.style.width = (this.mapSize * this.TW + this.ARROW * 2 + this.COORD_W) + 'px';
+        this.container.style.height = (this.mapSize * this.TH + this.ARROW * 2 + this.COORD_H) + 'px';
+        this.container.style.backgroundColor = '#f4e4bc';
+
         // Viewport
         this.viewport = document.createElement('div');
         this.viewport.className = 'js-map-viewport';
         this.viewport.style.cssText = `
             position: relative;
-            width: 100%;
+            margin-left: ${this.COORD_W + this.ARROW}px;
+            margin-top: ${this.ARROW}px;
+            width: calc(100% - ${this.COORD_W + this.ARROW * 2}px);
             height: ${this.vpH}px;
             overflow: hidden;
             cursor: grab;
@@ -109,46 +137,79 @@ class JSMapSystem {
             position: absolute;
             top: 0;
             left: 0;
+            transform-origin: 0 0;
             will-change: transform;
         `;
 
-        // Coordinate overlays
+        // Réguas de coordenadas (no container, fora da área dos tiles)
         this.coordX = document.createElement('div');
         this.coordX.className = 'js-map-coord-x';
         this.coordX.style.cssText = `
-            position: absolute; bottom: -20px; left: 0;
-            width: 100%; height: 20px;
+            position: absolute; bottom: ${this.ARROW}px; left: ${this.COORD_W + this.ARROW}px;
+            width: calc(100% - ${this.COORD_W + this.ARROW * 2}px); height: ${this.COORD_H}px;
             background: #f4e4bc; border-top: 1px solid #7d510f;
-            display: flex; font-size: 10px; font-weight: bold; color: #000;
+            font-size: 10px; font-weight: bold; color: #000;
+            pointer-events: none; z-index: 5; overflow: hidden;
         `;
 
         this.coordY = document.createElement('div');
         this.coordY.className = 'js-map-coord-y';
         this.coordY.style.cssText = `
-            position: absolute; top: 0; left: -20px;
-            width: 20px; height: 100%;
+            position: absolute; top: ${this.ARROW}px; left: ${this.ARROW}px;
+            width: ${this.COORD_W}px; height: ${this.vpH}px;
             background: #f4e4bc; border-right: 1px solid #7d510f;
-            display: flex; flex-direction: column;
             font-size: 10px; font-weight: bold; color: #000;
+            pointer-events: none; z-index: 5; overflow: hidden;
         `;
 
         this.viewport.appendChild(this.tileContainer);
-        this.viewport.appendChild(this.coordX);
-        this.viewport.appendChild(this.coordY);
         this.container.appendChild(this.viewport);
+        this.container.appendChild(this.coordX);
+        this.container.appendChild(this.coordY);
+
+        // Botões de zoom (+/−) no canto superior direito.
+        this._createZoomControls();
+
+        // Contorno escuro à volta da área do mapa.
+        this.mapFrame = document.createElement('div');
+        this.mapFrame.className = 'map-frame';
+        this.container.appendChild(this.mapFrame);
+
+        // Setas para mover o mapa, na moldura bege.
+        this._createMoveButtons();
+
+        // Canto para redimensionar o mapa com o rato.
+        this.resizeHandle = document.createElement('div');
+        this.resizeHandle.className = 'map-resize-corner';
+        this.resizeHandle.title = 'Redimensionar mapa';
+        this.container.appendChild(this.resizeHandle);
+        this._attachResize();
 
         // Single delegated click listener for all village tiles
         this.tileContainer.addEventListener('click', e => this._onTileContainerClick(e));
 
-        // Measure viewport width after insertion
+        // Measure the viewport after insertion. A altura vem do container,
+        // porque o tamanho do mapa pode ser outro (7x7 a 31x31).
         this.vpW = this.viewport.clientWidth || 800;
+        this.vpH = Math.max(100, (this.container.clientHeight || 620) - this.COORD_H - this.ARROW * 2);
+        this.viewport.style.height = `${this.vpH}px`;
+        this.coordY.style.height = `${this.vpH}px`;
+        this._layoutMoveButtons();
 
         // Compute initial transform to centre (currentX, currentY) in viewport
-        this.offsetX = this.vpW / 2 - this.currentX * this.TW;
-        this.offsetY = this.vpH / 2 - this.currentY * this.TH;
+        this.offsetX = this.vpW / 2 - this.currentX * this._tileW();
+        this.offsetY = this.vpH / 2 - this.currentY * this._tileH();
         this._applyTransform();
 
         this._attachEvents();
+
+        // Sai do ecrã inteiro com Escape e acompanha o redimensionar da janela.
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && this._isFullscreen) this._toggleFullscreen();
+        });
+        window.addEventListener('resize', () => {
+            if (this._isFullscreen) this._resizeViewport();
+        });
 
         // If PHP pre-loaded tile data is available, render it instantly (zero latency).
         if (this.preloadedData && this.preloadedData.tiles && this.preloadedData.tiles.length > 0) {
@@ -180,8 +241,9 @@ class JSMapSystem {
             // Only update if page is active/visible, to save bandwidth
             if (document.hidden) return;
             
-            // Re-fetch current area to update existing tiles with any new/completed movements
-            this._fetchTiles(this.currentX, this.currentY);
+            // Re-fetch current area to update existing tiles with any new/completed movements.
+            // force = true: ignora a cache de JSON, para os ataques a chegar aparecerem.
+            this._fetchTiles(this.currentX, this.currentY, true);
         }, 5000); // Poll every 5 seconds
     }
 
@@ -224,6 +286,69 @@ class JSMapSystem {
         document.addEventListener('touchend', () => this._endDrag());
     }
 
+    // Arrasta o canto inferior direito: muda o tamanho do mapa em tiles.
+    _attachResize() {
+        let startX = 0, startY = 0, startW = 0, startH = 0;
+        this.MIN_MAP_SIZE = 7;
+        this.MAX_MAP_SIZE = 31;
+
+        const frameW = this.COORD_W + this.ARROW * 2;
+        const frameH = this.COORD_H + this.ARROW * 2;
+
+        const onMove = e => {
+            const maxW = this.MAX_MAP_SIZE * this.TW + frameW;
+            const maxH = this.MAX_MAP_SIZE * this.TH + frameH;
+            const w = Math.max(this.MIN_MAP_SIZE * this.TW + frameW, Math.min(maxW, startW + (e.clientX - startX)));
+            const h = Math.max(this.MIN_MAP_SIZE * this.TH + frameH, Math.min(maxH, startH + (e.clientY - startY)));
+
+            this.container.style.width = w + 'px';
+            this.container.style.height = h + 'px';
+            this._resizeViewport(false);
+        };
+
+        const onUp = () => {
+            document.removeEventListener('mousemove', onMove);
+            document.removeEventListener('mouseup', onUp);
+
+            // Tamanho inteiro em tiles, arredondado às medidas do seletor.
+            const raw = (((this.container.clientWidth - frameW) / this.TW) +
+                ((this.container.clientHeight - frameH) / this.TH)) / 2;
+            const choices = [7, 9, 11, 13, 15, 19, 23, 31];
+            const size = choices.reduce((best, v) =>
+                Math.abs(v - raw) < Math.abs(best - raw) ? v : best, choices[0]);
+
+            this.mapSize = size;
+            this.container.style.width = (size * this.TW + frameW) + 'px';
+            this.container.style.height = (size * this.TH + frameH) + 'px';
+            this._resizeViewport(true);
+
+            this._saveMapSize(size);
+        };
+
+        this.resizeHandle.addEventListener('mousedown', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            const r = this.container.getBoundingClientRect();
+            startX = e.clientX;
+            startY = e.clientY;
+            startW = r.width;
+            startH = r.height;
+            document.addEventListener('mousemove', onMove);
+            document.addEventListener('mouseup', onUp);
+        });
+    }
+
+    // Guarda o tamanho no seletor "Tamanho do mapa" e na conta.
+    _saveMapSize(size) {
+        const select = document.getElementById('map_size');
+        const form = document.getElementById('map-size-form');
+        if (!select) return;
+
+        select.value = String(size);
+
+        if (form) form.submit();
+    }
+
     _startDrag(cx, cy, e) {
         this.isDragging = true;
         this.dragX = cx;
@@ -264,8 +389,8 @@ class JSMapSystem {
         }
 
         // Derive current world centre from transform
-        const worldCX = Math.round((this.vpW / 2 - this.offsetX) / this.TW);
-        const worldCY = Math.round((this.vpH / 2 - this.offsetY) / this.TH);
+        const worldCX = Math.round((this.vpW / 2 - this.offsetX) / this._tileW());
+        const worldCY = Math.round((this.vpH / 2 - this.offsetY) / this._tileH());
         const newX = Math.max(0, Math.min(999, worldCX));
         const newY = Math.max(0, Math.min(999, worldCY));
 
@@ -287,11 +412,12 @@ class JSMapSystem {
             this._renderCoordinates();
             
             // Check if we are getting close to the boundary of currently loaded tiles
-            const halfVp = Math.floor(this.mapSize / 2);
-            const visibleMinX = newX - halfVp;
-            const visibleMaxX = newX + halfVp;
-            const visibleMinY = newY - halfVp;
-            const visibleMaxY = newY + halfVp;
+            const halfVpX = Math.ceil((this.vpW / this._tileW()) / 2);
+            const halfVpY = Math.ceil((this.vpH / this._tileH()) / 2);
+            const visibleMinX = newX - halfVpX;
+            const visibleMaxX = newX + halfVpX;
+            const visibleMinY = newY - halfVpY;
+            const visibleMaxY = newY + halfVpY;
 
             const triggerLimit = 6; // Fetch new area when within 6 tiles of any loaded boundary (buffer is larger now)
             if (
@@ -326,13 +452,310 @@ class JSMapSystem {
             setTimeout(() => { this._suppressClick = false; }, 100);
         }
 
-        // Trigger fetch on drag release to complete the loaded map area for the final center
-        this._fetchTiles(this.currentX, this.currentY);
+        // Trigger fetch on drag release to complete the loaded map area for the final center.
+        // force = true: dados frescos no fim do arrasto.
+        this._fetchTiles(this.currentX, this.currentY, true);
     }
 
     _applyTransform() {
         this.tileContainer.style.transform =
-            `translate(${this.offsetX}px,${this.offsetY}px)`;
+            `translate(${this.offsetX}px,${this.offsetY}px) scale(${this.zoom})`;
+        // Os números acompanham o arrasto, alinhados com as colunas/linhas.
+        this._renderCoordinates();
+        this._updateContinentLabel();
+    }
+
+    // "Continente K45" segue o centro do mapa.
+    _updateContinentLabel() {
+        const el = document.getElementById('continent_id');
+        if (!el) return;
+        el.textContent = 'K' + Math.floor(this.currentY / 100) + Math.floor(this.currentX / 100);
+    }
+
+    /* ============================================================ */
+    /*  Zoom                                                         */
+    /* ============================================================ */
+
+    // Tamanho de um tile no ecrã, já com o zoom aplicado.
+    _tileW() {
+        return this.TW * this.zoom;
+    }
+
+    _tileH() {
+        return this.TH * this.zoom;
+    }
+
+    _createZoomControls() {
+        const wrap = document.createElement('div');
+        wrap.id = 'map_zoom_controls';
+
+        const mk = (id, text, title, handler) => {
+            const a = document.createElement('a');
+            a.href = '#';
+            a.id = id;
+            a.className = 'map_zoom_btn';
+            a.title = title;
+            a.setAttribute('aria-label', title);
+            a.textContent = text;
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                e.stopPropagation();
+                handler();
+            });
+            return a;
+        };
+
+        this.zoomInBtn = mk('map_zoom_in', '+', 'Aproximar', () => this._stepZoom(1));
+        this.zoomOutBtn = mk('map_zoom_out', '−', 'Afastar (visão geral)', () => this._stepZoom(-1));
+        wrap.appendChild(this.zoomInBtn);
+        wrap.appendChild(this.zoomOutBtn);
+
+        // Botão de ecrã inteiro (mesmo graphic do resto do jogo).
+        this.fullscreenBtn = document.createElement('a');
+        this.fullscreenBtn.href = '#';
+        this.fullscreenBtn.id = 'map_fullscreen';
+        this.fullscreenBtn.className = 'map_zoom_btn map_fullscreen_btn';
+        this.fullscreenBtn.title = 'Ecrã inteiro';
+        this.fullscreenBtn.setAttribute('aria-label', 'Ecrã inteiro');
+        this.fullscreenBtn.innerHTML =
+            '<img src="graphic/overview/fullscreen.png" alt="" draggable="false" />';
+        this.fullscreenBtn.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            this._toggleFullscreen();
+        });
+        wrap.appendChild(this.fullscreenBtn);
+
+        this.container.appendChild(wrap);
+        this._updateZoomButtons();
+    }
+
+    _toggleFullscreen() {
+        if (!this._isFullscreen) {
+            // Guarda o estilo inline e a posição no DOM para repor ao sair.
+            this._savedStyle = {
+                position: this.container.style.position,
+                top: this.container.style.top,
+                left: this.container.style.left,
+                width: this.container.style.width,
+                height: this.container.style.height,
+                zIndex: this.container.style.zIndex,
+                backgroundColor: this.container.style.backgroundColor,
+                overflow: this.container.style.overflow,
+                margin: this.container.style.margin
+            };
+            this._savedParent = this.container.parentNode;
+            this._savedNext = this.container.nextSibling;
+
+            // Vai para o body: nenhum elemento da página limita a posição fixa.
+            document.body.appendChild(this.container);
+
+            this.container.style.position = 'fixed';
+            this.container.style.top = '0';
+            this.container.style.left = '0';
+            this.container.style.width = '100vw';
+            this.container.style.height = '100vh';
+            this.container.style.zIndex = '99999';
+            this.container.style.backgroundColor = '#000';
+            this.container.style.overflow = 'hidden';
+            this.container.style.margin = '0';
+            this._isFullscreen = true;
+            this._savedBodyOverflow = document.body.style.overflow;
+            document.body.style.overflow = 'hidden';
+        } else {
+            Object.assign(this.container.style, this._savedStyle || {});
+            document.body.style.overflow = this._savedBodyOverflow || '';
+            this._isFullscreen = false;
+
+            // Volta para o sítio original.
+            if (this._savedParent) {
+                if (this._savedNext && this._savedNext.parentNode === this._savedParent) {
+                    this._savedParent.insertBefore(this.container, this._savedNext);
+                } else {
+                    this._savedParent.appendChild(this.container);
+                }
+            }
+        }
+
+        this.fullscreenBtn.classList.toggle('map_zoom_active', this._isFullscreen);
+        if (this.resizeHandle) {
+            this.resizeHandle.style.display = this._isFullscreen ? 'none' : 'block';
+        }
+        this._resizeViewport();
+    }
+
+    // Recalcula o viewport (usado no ecrã inteiro e ao redimensionar).
+    _resizeViewport(fetchTiles = true) {
+        const cw = this.container.clientWidth || 840;
+        const ch = this.container.clientHeight || 620;
+
+        this.vpW = Math.max(100, cw - this.COORD_W - this.ARROW * 2);
+        this.vpH = Math.max(100, ch - this.COORD_H - this.ARROW * 2);
+        this.viewport.style.height = `${this.vpH}px`;
+        if (this.coordY) this.coordY.style.height = `${this.vpH}px`;
+        this._layoutMoveButtons();
+
+        // Mantém a aldeia do centro no centro.
+        this.offsetX = this.vpW / 2 - this.currentX * this._tileW();
+        this.offsetY = this.vpH / 2 - this.currentY * this._tileH();
+
+        this._applyTransform();
+        if (fetchTiles) this._fetchTiles(this.currentX, this.currentY);
+    }
+
+    // Setas N/S/L/O na moldura bege, para mover o mapa.
+    _createMoveButtons() {
+        this.moveButtons = {};
+        const folder = typeof window.mapFolder !== 'undefined' && window.mapFolder ? window.mapFolder : 'map';
+
+        ['n', 's', 'w', 'e'].forEach(dir => {
+            const a = document.createElement('a');
+            a.href = '#';
+            a.className = 'map-move-btn dir_' + dir;
+            a.title = this._moveTitle(dir);
+            a.setAttribute('aria-label', this._moveTitle(dir));
+
+            const img = document.createElement('img');
+            img.src = `graphic/${folder}/map_${dir}.png`;
+            img.alt = '';
+            img.setAttribute('draggable', 'false');
+            a.appendChild(img);
+
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                e.stopPropagation();
+                this._panByArrow(dir);
+            });
+
+            this.container.appendChild(a);
+            this.moveButtons[dir] = a;
+        });
+    }
+
+    _moveTitle(dir) {
+        return { n: 'Norte', s: 'Sul', e: 'Este', w: 'Oeste' }[dir] || dir;
+    }
+
+    _layoutMoveButtons() {
+        if (!this.moveButtons) return;
+
+        const w = this.container.clientWidth;
+        const h = this.container.clientHeight;
+        const box = 16;
+        const left = this.COORD_W + this.ARROW;
+
+        const place = (dir, x, y) => {
+            const b = this.moveButtons[dir];
+            b.style.left = Math.round(x) + 'px';
+            b.style.top = Math.round(y) + 'px';
+        };
+
+        if (this.mapFrame) {
+            this.mapFrame.style.left = left + 'px';
+            this.mapFrame.style.top = this.ARROW + 'px';
+            this.mapFrame.style.width = this.vpW + 'px';
+            this.mapFrame.style.height = this.vpH + 'px';
+        }
+
+        place('n', left + this.vpW / 2 - box / 2, 0);
+        place('s', left + this.vpW / 2 - box / 2, h - box);
+        place('w', 0, this.ARROW + this.vpH / 2 - box / 2);
+        place('e', w - box, this.ARROW + this.vpH / 2 - box / 2);
+
+        // Canto de redimensionar dentro do mapa, como no original.
+        if (this.resizeHandle) {
+            this.resizeHandle.style.left = Math.max(0, w - this.ARROW - 15) + 'px';
+            this.resizeHandle.style.top = Math.max(0, this.ARROW + this.vpH - 15) + 'px';
+            this.resizeHandle.style.right = 'auto';
+            this.resizeHandle.style.bottom = 'auto';
+        }
+    }
+
+    _panByArrow(dir) {
+        const stepX = Math.max(1, Math.round(this.vpW / this._tileW() / 2));
+        const stepY = Math.max(1, Math.round(this.vpH / this._tileH() / 2));
+
+        let dx = 0, dy = 0;
+        if (dir === 'n') dy = -stepY;
+        if (dir === 's') dy = stepY;
+        if (dir === 'w') dx = -stepX;
+        if (dir === 'e') dx = stepX;
+
+        const nx = Math.max(0, Math.min(999, this.currentX + dx));
+        const ny = Math.max(0, Math.min(999, this.currentY + dy));
+        this.navigateTo(nx, ny);
+    }
+
+    // Categoria de cor a partir do estilo do servidor ("background-color: rgb(...);").
+    _catFromColor(style) {
+        if (!style) return null;
+        const c = String(style)
+            .replace(/^\s*background-color\s*:\s*/i, '')
+            .replace(/;\s*$/, '')
+            .replace(/\s+/g, '')
+            .toLowerCase();
+
+        const table = {
+            'rgb(240,200,0)': 'own',
+            'rgb(0,0,244)': 'tribe',
+            'rgb(0,160,244)': 'ally',
+            'rgb(128,0,128)': 'nap',
+            'rgb(244,0,0)': 'enemy',
+            'rgb(150,150,150)': 'barbarian',
+            'rgb(130,60,10)': 'other'
+        };
+
+        return table[c] || null;
+    }
+
+    // Aplica as cores escolhidas pelo jogador aos pontos já desenhados.
+    applyMapColors(palette) {
+        window.mapColorPalette = palette || {};
+
+        document.querySelectorAll('.js-village-color').forEach(dot => {
+            const cat = dot.dataset.cat;
+            const color = cat && window.mapColorPalette[cat];
+            if (color) dot.style.backgroundColor = color;
+        });
+
+        const pal = window.mapColorPalette;
+
+        // Bola verde das aldeias de bónus
+        document.querySelectorAll('.js-village-bonus').forEach(ball => {
+            if (pal.bonus) ball.style.backgroundColor = pal.bonus;
+        });
+
+        // Bola laranja das aldeias atacadas nas últimas 24h
+        document.querySelectorAll('.js-village-attacked').forEach(ball => {
+            if (pal.attacked) ball.style.backgroundColor = pal.attacked;
+        });
+
+        // Rebordo do ícone de ataque que está a chegar
+        document.querySelectorAll('.js-village-command[data-cmd-type="attack"]').forEach(icon => {
+            if (pal.incoming) icon.style.borderColor = pal.incoming;
+        });
+    }
+
+    _updateZoomButtons() {
+        if (!this.zoomInBtn || !this.zoomOutBtn) return;
+        this.zoomInBtn.classList.toggle('map_zoom_disabled', this.zoomIndex >= this.ZOOM_LEVELS.length - 1);
+        this.zoomOutBtn.classList.toggle('map_zoom_disabled', this.zoomIndex <= 0);
+    }
+
+    _stepZoom(dir) {
+        const next = this.zoomIndex + dir;
+        if (next < 0 || next >= this.ZOOM_LEVELS.length) return;
+
+        this.zoomIndex = next;
+        this.zoom = this.ZOOM_LEVELS[next];
+
+        // Mantém a mesma aldeia no centro do viewport.
+        this.offsetX = this.vpW / 2 - this.currentX * this._tileW();
+        this.offsetY = this.vpH / 2 - this.currentY * this._tileH();
+
+        this._applyTransform();
+        this._updateZoomButtons();
+        this._fetchTiles(this.currentX, this.currentY);
     }
 
     navigateTo(x, y) {
@@ -341,8 +764,8 @@ class JSMapSystem {
         window.currentMapX = x;
         window.currentMapY = y;
 
-        this.offsetX = this.vpW / 2 - x * this.TW;
-        this.offsetY = this.vpH / 2 - y * this.TH;
+        this.offsetX = this.vpW / 2 - x * this._tileW();
+        this.offsetY = this.vpH / 2 - y * this._tileH();
 
         if (!this._rafId) {
             this._rafId = requestAnimationFrame(() => {
@@ -370,33 +793,36 @@ class JSMapSystem {
     /*  Tile fetching                                                */
     /* ============================================================ */
 
-    _fetchTiles(cx, cy) {
-        // Abort any active fetch request immediately to prevent bottleneck on single-thread servers
-        if (this._abortController) {
-            this._abortController.abort();
+    _fetchTiles(cx, cy, force) {
+        // Já há um pedido em curso: guarda a posição mais recente e sai.
+        // Antes, cada movimento cancelava o pedido anterior; num servidor lento
+        // o pedido nunca terminava e o mapa ficava verde a arrastar.
+        if (this.isLoading) {
+            this._queuedPos = { x: cx, y: cy, force: !!force };
+            return;
         }
 
-        // Create new AbortController for this fetch
-        this._abortController = new AbortController();
-        const signal = this._abortController.signal;
-
-        this.isLoading = true;
-        
-        // Record coordinates of this fetch
         this.lastFetchX = cx;
         this.lastFetchY = cy;
-        const fetchSize = Math.max(21, this.mapSize + 6);  // Fetch at least a 21x21 area to fill viewport and provide a buffer
-        const url = `game.php?village=${this.villageId}&screen=map&ajax=js_tiles` +
-            `&x=${cx}&y=${cy}&size=${fetchSize}`;
 
-        // Immediately render placeholder grass tiles for the target area (zero latency offline pre-rendering)
-        // This ensures the screen remains 100% green with grass tiles instead of showing beige/blank spots while waiting for AJAX
+        // Área minima de 21x21. O buffer extra faz com que o arrasto encontre
+        // tiles já carregados antes de chegar ao limite.
+        const needW = Math.ceil(this.vpW / this._tileW()) + 4;
+        const needH = Math.ceil(this.vpH / this._tileH()) + 4;
+        const fetchSize = Math.max(21, this.mapSize + 8, needW + 2, needH + 2);
+
         const half = Math.floor(fetchSize / 2);
         const minX = Math.max(0, cx - half);
         const maxX = Math.min(999, cx + half);
         const minY = Math.max(0, cy - half);
         const maxY = Math.min(999, cy + half);
 
+        this.minLoadedX = minX;
+        this.maxLoadedX = maxX;
+        this.minLoadedY = minY;
+        this.maxLoadedY = maxY;
+
+        // Placeholders de relva para a área de destino (sem espera pelo AJAX).
         const tempTiles = [];
         for (let y = minY; y <= maxY; y++) {
             for (let x = minX; x <= maxX; x++) {
@@ -410,30 +836,45 @@ class JSMapSystem {
             this._renderTiles({ success: true, tiles: tempTiles });
         }
 
-        fetch(url, { signal })
+        const cacheKey = `${cx}|${cy}|${fetchSize}`;
+        if (!force) {
+            const cached = this._tileJsonCache.get(cacheKey);
+            if (cached) {
+                // Zona já recebida: desenha logo, sem pedido ao servidor.
+                this._renderTiles(cached);
+                return;
+            }
+        }
+
+        this.isLoading = true;
+        const url = `game.php?village=${this.villageId}&screen=map&ajax=js_tiles` +
+            `&x=${cx}&y=${cy}&size=${fetchSize}`;
+
+        fetch(url)
             .then(r => r.json())
             .then(data => {
-                if (data.success) {
-                    this._renderTiles(data);
-                    
-                    // Update boundaries of currently loaded tiles based on the fetch center and size
-                    const half = Math.floor(fetchSize / 2);
-                    this.minLoadedX = Math.max(0, cx - half);
-                    this.maxLoadedX = Math.min(999, cx + half);
-                    this.minLoadedY = Math.max(0, cy - half);
-                    this.maxLoadedY = Math.min(999, cy + half);
+                if (!data.success) return;
+
+                this._tileJsonCache.set(cacheKey, data);
+                if (this._tileJsonCache.size > this._tileJsonCacheMax) {
+                    this._tileJsonCache.delete(this._tileJsonCache.keys().next().value);
                 }
+
+                this._renderTiles(data);
             })
             .catch(err => {
-                // Ignore AbortError and Failed to fetch exceptions from aborted requests as they are intentional
                 if (err.name !== 'AbortError' && err.name !== 'TypeError' && err.message !== 'Failed to fetch') {
                     console.error('Fetch error:', err);
                 }
             })
             .finally(() => {
-                if (this._abortController && this._abortController.signal === signal) {
-                    this._abortController = null;
-                    this.isLoading = false;
+                this.isLoading = false;
+
+                // Corre o pedido mais recente que ficou à espera.
+                const q = this._queuedPos;
+                this._queuedPos = null;
+                if (q && (q.x !== cx || q.y !== cy || q.force)) {
+                    this._fetchTiles(q.x, q.y, q.force);
                 }
             });
     }
@@ -747,7 +1188,7 @@ class JSMapSystem {
 
     _decorateTile(tile, tileData, folder) {
         // Clear previous decorations if any
-        tile.querySelectorAll('.js-village-graphic, .js-village-color, .js-village-command, .js-village-home').forEach(el => el.remove());
+        tile.querySelectorAll('.js-village-graphic, .js-village-color, .js-village-command, .js-village-home, .js-village-attacked, .js-village-bonus').forEach(el => el.remove());
 
         const v = tileData.village;
         
@@ -799,12 +1240,16 @@ class JSMapSystem {
         tile.appendChild(img);
 
         if (v.color) {
+            const cat = this._catFromColor(v.color);
+            const color = (cat && window.mapColorPalette && window.mapColorPalette[cat]) || null;
+
             const dot = document.createElement('div');
             dot.className = 'js-village-color';
+            if (cat) dot.dataset.cat = cat;
             dot.style.cssText =
                 `position:absolute;bottom:30px;left:0;width:6px;height:6px;` +
-                `border-radius:50%;${v.color};border:1px solid rgba(0,0,0,.3);` +
-                `z-index:15;pointer-events:none;`;
+                `border-radius:50%;` + (color ? `background-color:${color};` : v.color) +
+                `border:1px solid rgba(0,0,0,.3);z-index:15;pointer-events:none;`;
             tile.appendChild(dot);
         }
 
@@ -819,13 +1264,41 @@ class JSMapSystem {
                 if (!icon) return;
                 const ci = document.createElement('img');
                 ci.className = 'js-village-command';
+                ci.dataset.cmdType = cmd.type;
                 ci.src = icon;
                 ci.style.cssText =
                     `position:absolute;top:${2 + idx * 14}px;left:2px;` +
-                    `width:12px;height:12px;z-index:16;pointer-events:none;`;
+                    `width:12px;height:12px;z-index:16;pointer-events:none;` +
+                    (cmd.type === 'attack' && window.mapColorPalette && window.mapColorPalette.incoming
+                        ? `border:1px solid ${window.mapColorPalette.incoming};border-radius:2px;`
+                        : '');
                 tile.appendChild(ci);
                 idx++;
             });
+        }
+
+        // Bola: aldeia de bónus (canto superior esquerdo)
+        if (v.bonus && v.bonus > 0) {
+            const pal = window.mapColorPalette || {};
+            const bball = document.createElement('div');
+            bball.className = 'js-village-bonus';
+            bball.style.cssText =
+                'position:absolute;top:0;left:0;width:9px;height:9px;border-radius:50%;' +
+                `background-color:${pal.bonus || '#73FF8F'};border:1px solid rgba(0,0,0,.45);` +
+                'z-index:16;pointer-events:none;';
+            tile.appendChild(bball);
+        }
+
+        // Bola laranja: aldeia atacada por mim nas últimas 24h (canto inferior direito)
+        if (v.id && window.mapAttackedTargets && window.mapAttackedTargets[String(v.id)]) {
+            const pal = window.mapColorPalette || {};
+            const ball = document.createElement('div');
+            ball.className = 'js-village-attacked';
+            ball.style.cssText =
+                'position:absolute;bottom:0;right:0;width:9px;height:9px;border-radius:50%;' +
+                `background-color:${pal.attacked || '#FF6600'};border:1px solid rgba(0,0,0,.45);` +
+                'z-index:16;pointer-events:none;';
+            tile.appendChild(ball);
         }
 
         // Show home.png around the selected village
@@ -840,7 +1313,7 @@ class JSMapSystem {
     }
 
     _undecorateTile(tile) {
-        tile.querySelectorAll('.js-village-graphic, .js-village-color, .js-village-command, .js-village-home, .js-ghost-graphic').forEach(el => el.remove());
+        tile.querySelectorAll('.js-village-graphic, .js-village-color, .js-village-command, .js-village-home, .js-village-attacked, .js-village-bonus, .js-ghost-graphic').forEach(el => el.remove());
         delete tile.dataset.villageId;
         delete tile.dataset.vname;
         delete tile.dataset.vowner;
@@ -1057,21 +1530,45 @@ class JSMapSystem {
         return (typeof value === 'string' && value !== '') ? value : fallback;
     }
 
+    // Opções do popup da aldeia ("Mostrar opções"), guardadas no browser.
+    _tipOptions() {
+        const o = window.mapTooltipOptions || {};
+        const out = {};
+        [
+            'moral', 'resources', 'population', 'dealers', 'reservations',
+            'units', 'local_units', 'unit_time', 'buildings', 'notes',
+            'incomings', 'agreement', 'groups'
+        ].forEach(k => { out[k] = o[k] !== false; });
+        return out;
+    }
+
     _renderTooltipBasic(el, v, wx, wy) {
         const continent = v.continent || '';
         const pts = v.points ? v.points.toLocaleString() : '0';
         const player = v.player_name || '—';
         const tribe = v.ally_tag ? `[${v.ally_tag}]` : '—';
+        const hide = ' style="display: none;"';
+
         el.innerHTML = `
 <div class="tip-header">${v.name} (${wx}|${wy}) ${continent}</div>
 <table>
-  <tr><td class="tip-lbl">${this._t('tooltip_points', 'Pontos:')}</td><td>${pts}</td></tr>
-  <tr><td class="tip-lbl">${this._t('tooltip_owner', 'Proprietário:')}</td><td>${player}</td></tr>
-  <tr><td class="tip-lbl">${this._t('tooltip_tribe', 'Tribo:')}</td><td>${tribe}</td></tr>
+  <tr id="tip-points-row"><td class="tip-lbl">${this._t('tooltip_points', 'Pontos:')}</td><td>${pts}</td></tr>
+  <tr id="tip-owner-row"><td class="tip-lbl">${this._t('tooltip_owner', 'Proprietário:')}</td><td>${player}</td></tr>
+  <tr id="tip-tribe-row"><td class="tip-lbl">${this._t('tooltip_tribe', 'Tribo:')}</td><td>${tribe}</td></tr>
   <tr id="tip-moral-row"><td class="tip-lbl">${this._t('tooltip_moral', 'Moral:')}</td><td id="tip-moral">...</td></tr>
-  <tr id="tip-bonus-row" style="display: none;"><td class="tip-lbl">${this._t('tooltip_bonus', 'Bónus:')}</td><td id="tip-bonus"></td></tr>
+  <tr id="tip-bonus-row"${hide}><td class="tip-lbl">${this._t('tooltip_bonus', 'Bónus:')}</td><td id="tip-bonus"></td></tr>
+  <tr id="tip-resources-row"${hide}><td class="tip-lbl">${this._t('tooltip_resources', 'Recursos:')}</td><td id="tip-resources"></td></tr>
+  <tr id="tip-population-row"${hide}><td class="tip-lbl">${this._t('tooltip_population', 'População:')}</td><td id="tip-population"></td></tr>
+  <tr id="tip-dealers-row"${hide}><td class="tip-lbl">${this._t('tooltip_dealers', 'Comerciantes fora:')}</td><td id="tip-dealers"></td></tr>
+  <tr id="tip-reservations-row"${hide}><td class="tip-lbl">${this._t('tooltip_unassigned', 'Reservas:')}</td><td id="tip-reservations"></td></tr>
+  <tr id="tip-local-units-row"${hide}><td class="tip-lbl">${this._t('tooltip_local_units', 'Unidades na aldeia:')}</td><td id="tip-local-units"></td></tr>
+  <tr id="tip-buildings-row"${hide}><td class="tip-lbl">${this._t('tooltip_buildings', 'Edifícios:')}</td><td id="tip-buildings"></td></tr>
+  <tr id="tip-notes-row"${hide}><td class="tip-lbl">${this._t('tooltip_note', 'Nota:')}</td><td id="tip-note"></td></tr>
+  <tr id="tip-incomings-row"${hide}><td class="tip-lbl">${this._t('tooltip_incomings', 'Ataques a chegar:')}</td><td id="tip-incomings"></td></tr>
+  <tr id="tip-agreement-row"${hide}><td class="tip-lbl">${this._t('tooltip_agreement', 'Acordo:')}</td><td id="tip-agreement"></td></tr>
+  <tr id="tip-groups-row"${hide}><td class="tip-lbl">${this._t('tooltip_groups', 'Grupos:')}</td><td id="tip-groups"></td></tr>
 </table>
-<div class="tip-units" id="tip-units"></div>`;
+<div class="tip-units" id="tip-units"${hide}></div>`;
     }
 
     _renderTooltipFull(el, d) {
@@ -1092,9 +1589,27 @@ class JSMapSystem {
             tribeEl.textContent = '—';
         }
 
+        const o = this._tipOptions();
+        const hide = ' style="display: none;"';
+        const fmt = n => (n || 0).toLocaleString('pt-PT');
+
+        const setRow = (rowId, valId, html) => {
+            const row = el.querySelector('#' + rowId);
+            const val = el.querySelector('#' + valId);
+            if (!row || !val) return;
+            if (html) {
+                val.innerHTML = html;
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        };
+
         // Moral
+        const moralRow = el.querySelector('#tip-moral-row');
         const moralEl = el.querySelector('#tip-moral');
         if (moralEl) moralEl.textContent = (d.moral ?? 100) + '%';
+        if (moralRow) moralRow.style.display = o.moral ? '' : 'none';
 
         // Bonus
         const bonusRow = el.querySelector('#tip-bonus-row');
@@ -1108,16 +1623,68 @@ class JSMapSystem {
             }
         }
 
-        // Unit times
+        // Recursos (próprias aldeias)
+        setRow('tip-resources-row', 'tip-resources',
+            (o.resources && d.resources)
+                ? `<img src="graphic/icons/wood.png" style="width:14px;height:14px;vertical-align:middle" onerror="this.style.display='none'"> ${fmt(d.resources.wood)}
+                   <img src="graphic/icons/stone.png" style="width:14px;height:14px;vertical-align:middle" onerror="this.style.display='none'"> ${fmt(d.resources.stone)}
+                   <img src="graphic/icons/iron.png" style="width:14px;height:14px;vertical-align:middle" onerror="this.style.display='none'"> ${fmt(d.resources.iron)}`
+                : '');
+
+        // População (próprias aldeias)
+        setRow('tip-population-row', 'tip-population',
+            (o.population && d.population) ? fmt(d.population.used) : '');
+
+        // Comerciantes fora (próprias aldeias)
+        setRow('tip-dealers-row', 'tip-dealers',
+            (o.dealers && d.dealers !== null && d.dealers !== undefined) ? fmt(d.dealers) : '');
+
+        // Reservas: ainda sem dados
+        setRow('tip-reservations-row', 'tip-reservations',
+            (o.reservations && d.reservations) ? d.reservations : '');
+
+        // Unidades locais (próprias aldeias)
+        setRow('tip-local-units-row', 'tip-local-units',
+            (o.local_units && d.local_units && d.local_units.length)
+                ? d.local_units.map(u =>
+                    `<span style="display:inline-flex;align-items:center;margin-right:6px">
+                        <img src="graphic/unit/unit_${u.key}.png" style="width:14px;height:14px;vertical-align:middle;margin-right:2px" onerror="this.style.display='none'">
+                        ${fmt(u.count)}</span>`).join('')
+                : '');
+
+        // Níveis dos edifícios (próprias aldeias)
+        setRow('tip-buildings-row', 'tip-buildings',
+            (o.buildings && d.buildings && d.buildings.length)
+                ? d.buildings.map(b => `${b.label} ${b.level}`).join(' · ')
+                : '');
+
+        // Nota (próprias aldeias)
+        setRow('tip-notes-row', 'tip-note',
+            (o.notes && d.note) ? d.note.replace(/[<>]/g, '') : '');
+
+        // Ataques a chegar (próprias aldeias)
+        setRow('tip-incomings-row', 'tip-incomings',
+            (o.incomings && d.is_own) ? fmt(d.incomings) : '');
+
+        // Acordo (só quando a aldeia tem dono)
+        setRow('tip-agreement-row', 'tip-agreement',
+            (o.agreement && d.agreement && d.player_name) ? d.agreement + ' h' : '');
+
+        // Grupos (próprias aldeias)
+        setRow('tip-groups-row', 'tip-groups',
+            (o.groups && d.group_name) ? d.group_name : '');
+
+        // Unidades (tempo de viagem)
         const unitsEl = el.querySelector('#tip-units');
-        if (unitsEl && d.unit_times && d.unit_times.length) {
+        if (unitsEl && o.units && d.unit_times && d.unit_times.length) {
             unitsEl.innerHTML = d.unit_times.map(u =>
                 `<div class="tip-unit">
                     <img src="graphic/unit/unit_${u.key}.png" alt="${u.key}"
                          onerror="this.style.display='none'">
-                    <span>${u.time}</span>
+                    ${o.unit_time ? `<span>${u.time}</span>` : ''}
                 </div>`
             ).join('');
+            unitsEl.style.display = '';
         } else if (unitsEl) {
             unitsEl.style.display = 'none';
         }
@@ -1444,17 +2011,30 @@ class JSMapSystem {
     _renderCoordinates() {
         this.coordX.innerHTML = '';
         this.coordY.innerHTML = '';
-        const half = Math.floor(this.mapSize / 2);
-        for (let i = 0; i < this.mapSize; i++) {
-            const lx = document.createElement('div');
-            lx.style.cssText = `width:${this.TW}px;text-align:center;line-height:20px;`;
-            lx.textContent = this.currentX - half + i;
-            this.coordX.appendChild(lx);
 
+        const tw = this._tileW();
+        const th = this._tileH();
+
+        // Régua X (fundo). A régua está alinhada com o viewport.
+        const left = this.offsetX;
+        const startX = Math.max(0, Math.floor(-left / tw));
+        const endX = Math.min(999, Math.ceil((this.vpW - left) / tw));
+        for (let x = startX; x <= endX; x++) {
+            const lx = document.createElement('div');
+            lx.style.cssText = `position:absolute; left:${x * tw + left}px;` +
+                ` width:${tw}px; text-align:center; line-height:${this.COORD_H}px;`;
+            lx.textContent = x;
+            this.coordX.appendChild(lx);
+        }
+
+        // Régua Y (esquerda).
+        const startY = Math.max(0, Math.floor(-this.offsetY / th));
+        const endY = Math.min(999, Math.ceil((this.vpH - this.offsetY) / th));
+        for (let y = startY; y <= endY; y++) {
             const ly = document.createElement('div');
-            ly.style.cssText =
-                `height:${this.TH}px;text-align:center;line-height:${this.TH}px;`;
-            ly.textContent = this.currentY - half + i;
+            ly.style.cssText = `position:absolute; top:${y * th + this.offsetY}px;` +
+                ` width:${this.COORD_W}px; height:${th}px; text-align:center; line-height:${th}px;`;
+            ly.textContent = y;
             this.coordY.appendChild(ly);
         }
     }
@@ -1996,8 +2576,12 @@ class WorldMinimap {
 
         // Configuration
         this.fullWorldSize = 1000; // Full world is 1000x1000
-        this.worldSize = options.worldSize || 100; //Show 20x20 area (zoomed in 50x - ultra zoom)
-        this.minimapSize = options.minimapSize || 200; // 200x200 pixels
+        // Área visível do minimapa (opção "Minimapa"), guardada no browser.
+        const savedWorldSize = parseInt(localStorage.getItem('map_minimap_world_size') || '0', 10);
+        this.worldSize = savedWorldSize > 0 ? savedWorldSize : (options.worldSize || 80);
+        this.worldSize = Math.max(20, Math.min(200, this.worldSize));
+        this.PX_PER_TILE = 3.7; // Escala fixa: tamanho maior mostra mais mapa, não zoom
+        this.minimapSize = options.minimapSize || 200; // pixels, recalculado no init
         this.currentX = options.currentX || 500;
         this.currentY = options.currentY || 500;
         this.viewportSize = options.viewportSize || 1; // 11x11 visible area
@@ -2017,20 +2601,101 @@ class WorldMinimap {
             viewportBorder: '#ffffff' // White
         };
 
+        // Cores personalizadas pelo jogador (guardadas no browser).
+        const customColors = window.mapColorPalette || {};
+        const colorKeys = {
+            own: 'ownVillage', tribe: 'tribeVillage', ally: 'allyVillage',
+            nap: 'pnaVillage', enemy: 'enemyVillage', barbarian: 'barbarianVillage', other: 'otherVillage'
+        };
+        Object.keys(colorKeys).forEach(key => {
+            if (customColors[key]) this.colors[colorKeys[key]] = customColors[key];
+        });
+
         this.init();
     }
 
+    // Novas cores vindas do painel "Cores do mapa".
+    setColors(palette) {
+        const colorKeys = {
+            own: 'ownVillage', tribe: 'tribeVillage', ally: 'allyVillage',
+            nap: 'pnaVillage', enemy: 'enemyVillage', barbarian: 'barbarianVillage', other: 'otherVillage'
+        };
+        Object.keys(colorKeys).forEach(key => {
+            if (palette[key]) this.colors[colorKeys[key]] = palette[key];
+        });
+
+        if (this.canvas) this.render();
+    }
+
     init() {
+        // O minimapa já não está preso à largura da coluna: pode crescer até
+        // 800 px de canvas (200x200 tiles a 3,7 px/tile).
+        this.maxCanvas = 800;
+
+        this._applyMinimapSize();
+
         // Create canvas
         this.canvas = document.createElement('canvas');
+        this.canvas.className = 'worldminimap-canvas';
         this.canvas.width = this.minimapSize;
         this.canvas.height = this.minimapSize;
         this.canvas.style.cursor = 'crosshair';
-        this.canvas.style.border = '2px solid #8C5F0D';
         this.canvas.style.backgroundColor = this.colors.background;
 
         this.ctx = this.canvas.getContext('2d');
-        this.container.appendChild(this.canvas);
+
+        // Moldura com setas de navegação, como no jogo original.
+        const frame = document.createElement('div');
+        frame.className = 'worldminimap-frame';
+        // O canvas fica num contentor próprio para o canto de redimensionar
+        // ficar dentro do mapa, sem tapar as setas da moldura.
+        const canvasWrap = document.createElement('div');
+        canvasWrap.className = 'worldminimap-canvas-wrap';
+        canvasWrap.style.gridRow = '2';
+        canvasWrap.style.gridColumn = '2';
+        canvasWrap.appendChild(this.canvas);
+        frame.appendChild(canvasWrap);
+
+        // Setas do próprio mapa (map_n.png, map_ne.png, ...).
+        const dirs = [
+            ['nw', 1, 1], ['n', 1, 2], ['ne', 1, 3],
+            ['w', 2, 1], ['e', 2, 3],
+            ['sw', 3, 1], ['s', 3, 2], ['se', 3, 3]
+        ];
+        const arrowFolder = typeof window.mapFolder !== 'undefined' && window.mapFolder ? window.mapFolder : 'map';
+
+        this.dirArrows = {};
+        dirs.forEach(([dir, row, col]) => {
+            const a = document.createElement('a');
+            a.href = '#';
+            a.className = 'dir_arrow dir_' + dir;
+            a.title = this._dirTitle(dir);
+            a.setAttribute('aria-label', this._dirTitle(dir));
+            a.style.gridRow = String(row);
+            a.style.gridColumn = String(col);
+
+            const img = document.createElement('img');
+            img.src = `graphic/${arrowFolder}/map_${dir}.png`;
+            img.alt = '';
+            img.setAttribute('draggable', 'false');
+            a.appendChild(img);
+
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                e.stopPropagation();
+                this._panDirection(dir);
+            });
+
+            frame.appendChild(a);
+            this.dirArrows[dir] = a;
+        });
+
+        // Canto para redimensionar o minimapa com o rato.
+        const resizeHandle = document.createElement('div');
+        resizeHandle.className = 'worldminimap-resize';
+        resizeHandle.title = 'Redimensionar minimapa';
+        canvasWrap.appendChild(resizeHandle);
+        this._attachMinimapResize(resizeHandle);
 
         // Remove click handler because user wants drag only
         // this.canvas.addEventListener('click', (e) => this.handleClick(e));
@@ -2064,8 +2729,8 @@ class WorldMinimap {
                     const scale = this.minimapSize / this.worldSize;
                     // Invertemos o deslocamento porque ao arrastar o minimapa pra direita, queremos 
                     // que a CÂMERA se mova pra esquerda (o terreno desliza para a direita).
-                    const mainPxDeltaX = deltaX * (window.jsMapSystem.TW / scale);
-                    const mainPxDeltaY = deltaY * (window.jsMapSystem.TH / scale);
+                    const mainPxDeltaX = deltaX * (window.jsMapSystem._tileW() / scale);
+                    const mainPxDeltaY = deltaY * (window.jsMapSystem._tileH() / scale);
 
                     window.jsMapSystem.offsetX += mainPxDeltaX;
                     window.jsMapSystem.offsetY += mainPxDeltaY;
@@ -2078,8 +2743,8 @@ class WorldMinimap {
                     }
 
                     // Encontrar o novo centro do mundo após o movimento suave
-                    const newX = Math.round((window.jsMapSystem.vpW / 2 - window.jsMapSystem.offsetX) / window.jsMapSystem.TW);
-                    const newY = Math.round((window.jsMapSystem.vpH / 2 - window.jsMapSystem.offsetY) / window.jsMapSystem.TH);
+                    const newX = Math.round((window.jsMapSystem.vpW / 2 - window.jsMapSystem.offsetX) / window.jsMapSystem._tileW());
+                    const newY = Math.round((window.jsMapSystem.vpH / 2 - window.jsMapSystem.offsetY) / window.jsMapSystem._tileH());
                     
                     const safeX = Math.max(0, Math.min(this.fullWorldSize - 1, newX));
                     const safeY = Math.max(0, Math.min(this.fullWorldSize - 1, newY));
@@ -2152,19 +2817,112 @@ class WorldMinimap {
             }
         });
 
-        // Add title
+        // Mantém o seletor "Minimapa" igual ao valor guardado.
+        const sizeSelect = document.getElementById('minimap_size');
+        if (sizeSelect) sizeSelect.value = String(this.worldSize);
+
+        // Link por baixo do mapa, como no original.
         const title = document.createElement('div');
         title.textContent = '» Mostrar mapa-mundo';
-        title.style.textAlign = 'center';
+        title.style.textAlign = 'left';
         title.style.fontSize = '11px';
         title.style.fontWeight = 'bold';
-        title.style.marginTop = '5px';
+        title.style.marginTop = '6px';
         title.style.cursor = 'pointer';
         title.onclick = () => this.toggleExpanded();
-        this.container.insertBefore(title, this.canvas);
+
+        this.container.appendChild(frame);
+        this.container.appendChild(title);
 
         // Load villages data
         this.loadVillages();
+    }
+
+    // Arrasta o canto inferior direito do minimapa para mudar o tamanho.
+    _attachMinimapResize(handle) {
+        let startX = 0, startY = 0, startSize = 0;
+
+        const onMove = e => {
+            const delta = Math.max(e.clientX - startX, e.clientY - startY);
+            const px = Math.max(40, Math.min(this.maxCanvas || 380, startSize + delta));
+            const maxTiles = Math.floor((this.maxCanvas || 380) / this.PX_PER_TILE / 10) * 10;
+            const tiles = Math.max(20, Math.min(maxTiles, Math.round(px / this.PX_PER_TILE / 10) * 10));
+
+            if (tiles !== this.worldSize) this.setWorldSize(tiles);
+        };
+
+        const onUp = () => {
+            document.removeEventListener('mousemove', onMove);
+            document.removeEventListener('mouseup', onUp);
+        };
+
+        handle.addEventListener('mousedown', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            startX = e.clientX;
+            startY = e.clientY;
+            startSize = this.minimapSize;
+            document.addEventListener('mousemove', onMove);
+            document.addEventListener('mouseup', onUp);
+        });
+    }
+
+    // Tamanho do minimapa = área do mundo mostrada, com a mesma escala.
+    _applyMinimapSize() {
+        const wanted = this.worldSize * this.PX_PER_TILE;
+        this.minimapSize = Math.max(40, Math.min(this.maxCanvas || 380, wanted));
+    }
+
+    setWorldSize(value) {
+        const size = parseInt(value, 10);
+        if (!size || size < 10) return;
+
+        this.worldSize = Math.max(20, Math.min(200, size));
+        try {
+            localStorage.setItem('map_minimap_world_size', String(this.worldSize));
+        } catch (e) { /* sem localStorage */ }
+
+        this._applyMinimapSize();
+        this.canvas.width = this.minimapSize;
+        this.canvas.height = this.minimapSize;
+
+        const sizeSelect = document.getElementById('minimap_size');
+        if (sizeSelect) sizeSelect.value = String(this.worldSize);
+
+        this.render();
+    }
+
+    _dirTitle(dir) {
+        const names = {
+            n: 'Norte', s: 'Sul', e: 'Este', w: 'Oeste',
+            nw: 'Noroeste', ne: 'Nordeste', sw: 'Sudoeste', se: 'Sudeste'
+        };
+        return names[dir] || dir;
+    }
+
+    // Move o mapa principal na direção da seta carregada.
+    _panDirection(dir) {
+        const step = Math.max(5, Math.round(this.worldSize / 4));
+        let dx = 0, dy = 0;
+
+        if (dir.includes('n')) dy -= step;
+        if (dir.includes('s')) dy += step;
+        if (dir.includes('w')) dx -= step;
+        if (dir.includes('e')) dx += step;
+
+        const nx = Math.max(0, Math.min(this.fullWorldSize - 1, this.currentX + dx));
+        const ny = Math.max(0, Math.min(this.fullWorldSize - 1, this.currentY + dy));
+
+        this.currentX = nx;
+        this.currentY = ny;
+
+        if (window.jsMapSystem) {
+            window.jsMapSystem.navigateTo(nx, ny);
+            this.render();
+        } else {
+            this.render();
+            if (this.onNavigate) this.onNavigate(nx, ny, true);
+        }
     }
 
     async loadVillages() {
@@ -2225,29 +2983,29 @@ class WorldMinimap {
             this.drawWatchtowerRegion(ctx, minX, minY, maxX, maxY, scale);
         }
 
-        // Draw villages in the visible region
-        if (this.villages && this.villages.length > 0) {
-            let drawnCount = 0;
-            this.villages.forEach(village => {
-                // Only draw villages in the visible region
-                if (village.x >= minX && village.x <= maxX &&
-                    village.y >= minY && village.y <= maxY) {
-
-                    const x = Math.floor((village.x - minX) * scale);
-                    const y = Math.floor((village.y - minY) * scale);
-
-                    ctx.fillStyle = this.getVillageColor(village);
-                    ctx.fillRect(x, y, 3, 3); // Increased to 3px for better visibility
-                    drawnCount++;
-                }
-            });
-            console.log('Minimap: Drew', drawnCount, 'villages in region');
-        } else {
-            console.log('Minimap: No villages to draw');
-        }
+        // Grelha em dois níveis, como no minimapa original:
+        // campos a cada 5 tiles e sectores a cada 25 tiles.
+        [[5, 'rgba(25, 45, 15, 0.3)', 25], [25, 'rgba(25, 45, 15, 0.5)', 100]].forEach(([step, color, skipStep]) => {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (let gx = Math.ceil(minX / step) * step; gx <= maxX; gx += step) {
+                if (gx % skipStep === 0) continue;
+                const pxGridX = Math.floor((gx - minX) * scale) + 0.5;
+                ctx.moveTo(pxGridX, 0);
+                ctx.lineTo(pxGridX, this.minimapSize);
+            }
+            for (let gy = Math.ceil(minY / step) * step; gy <= maxY; gy += step) {
+                if (gy % skipStep === 0) continue;
+                const pxGridY = Math.floor((gy - minY) * scale) + 0.5;
+                ctx.moveTo(0, pxGridY);
+                ctx.lineTo(this.minimapSize, pxGridY);
+            }
+            ctx.stroke();
+        });
 
         // Draw continent borders on the small minimap
-        ctx.strokeStyle = 'rgba(0,0,0,0.5)';
+        ctx.strokeStyle = 'rgba(0,0,0,0.65)';
         ctx.lineWidth = 1;
         
         // Find all multiples of 100 within [minX, maxX]
@@ -2272,6 +3030,25 @@ class WorldMinimap {
                 ctx.lineTo(this.minimapSize, pxY);
                 ctx.stroke();
             }
+        }
+
+        // Aldeias por cima da grelha, como no minimapa original.
+        if (this.villages && this.villages.length > 0) {
+            let drawnCount = 0;
+            this.villages.forEach(village => {
+                if (village.x >= minX && village.x <= maxX &&
+                    village.y >= minY && village.y <= maxY) {
+
+                    const x = Math.floor((village.x - minX) * scale);
+                    const y = Math.floor((village.y - minY) * scale);
+
+                    ctx.fillStyle = this.getVillageColor(village);
+                    const dot = Math.max(2, Math.min(3, Math.round(scale * 0.6)));
+                    ctx.fillRect(x, y, dot, dot);
+                    drawnCount++;
+                }
+            });
+            console.log('Minimap: Drew', drawnCount, 'villages in region');
         }
 
         // Draw viewport rectangle
@@ -2375,12 +3152,12 @@ class WorldMinimap {
 
         // Se o mapa estiver no modo js moderno, pegamos a amostragem real exata do box (ex 15x15) e a fluidez (pixels do pan interpolados)
         if (window.jsMapSystem) {
-            vW = window.jsMapSystem.vpW / window.jsMapSystem.TW;
-            vH = window.jsMapSystem.vpH / window.jsMapSystem.TH;
+            vW = window.jsMapSystem.vpW / window.jsMapSystem._tileW();
+            vH = window.jsMapSystem.vpH / window.jsMapSystem._tileH();
 
             // Diferença fluida - a coordenada mundo fracionada real do mapa animado menos a coordenada inteira calculada
-            const realWorldCX = (window.jsMapSystem.vpW / 2 - window.jsMapSystem.offsetX) / window.jsMapSystem.TW;
-            const realWorldCY = (window.jsMapSystem.vpH / 2 - window.jsMapSystem.offsetY) / window.jsMapSystem.TH;
+            const realWorldCX = (window.jsMapSystem.vpW / 2 - window.jsMapSystem.offsetX) / window.jsMapSystem._tileW();
+            const realWorldCY = (window.jsMapSystem.vpH / 2 - window.jsMapSystem.offsetY) / window.jsMapSystem._tileH();
             smoothOffsetX = realWorldCX - this.currentX;
             smoothOffsetY = realWorldCY - this.currentY;
         }
@@ -2470,8 +3247,7 @@ class WorldMinimap {
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 450px;
-            height: 500px;
+            max-width: calc(100vw - 20px);
             background: #f4e4bc;
             border: 2px solid #8C5F0D;
             box-shadow: 0 4px 20px rgba(0,0,0,0.5);
@@ -2497,37 +3273,74 @@ class WorldMinimap {
             <button id="close-expanded-map" style="background: #7d510f; color: #fff; border: 1px solid #5a3a0a; padding: 2px 8px; cursor: pointer; font-weight: bold;">fechar</button>
         `;
 
+        // Barra de filtros, como no mapa-mundo original.
+        const filterBar = document.createElement('div');
+        filterBar.style.cssText = `
+            background: #f4e4bc;
+            border-bottom: 1px solid #8C5F0D;
+            padding: 5px 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 11px;
+        `;
+
+        const i18n = window.MAP_TOOLTIP_I18N || {};
+        this.expandedFilters = {
+            barbarians: true, tribe: true, allies: true, nap: true, enemies: true
+        };
+
+        [
+            ['barbarians', 'f_barbarians', 'Bárbaros'],
+            ['tribe', 'f_tribe', 'A sua tribo'],
+            ['allies', 'f_allies', 'Aliados'],
+            ['nap', 'f_nap', 'NAP'],
+            ['enemies', 'f_enemies', 'Inimigos']
+        ].forEach(([key, i18nKey, fallback]) => {
+            const label = document.createElement('label');
+            label.style.cssText = 'display: flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap;';
+
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.checked = true;
+            cb.addEventListener('change', () => {
+                this.expandedFilters[key] = cb.checked;
+                this.drawExpandedMap(document.querySelector('#expanded-minimap-modal canvas'));
+            });
+
+            label.appendChild(cb);
+            // As chaves da legenda têm dois pontos no fim; no filtro não precisa.
+            const text = (i18n[i18nKey] || fallback).replace(/:\s*$/, '');
+            label.appendChild(document.createTextNode(text));
+            filterBar.appendChild(label);
+        });
+
         // Create canvas container
         const canvasContainer = document.createElement('div');
         canvasContainer.style.cssText = `
-            padding: 10px;
-            background: #f4e4bc;
-            height: calc(100% - 90px);
+            padding: 0;
+            background: #7a9b4a;
             overflow: hidden;
         `;
 
-        // Create canvas for world map
+        // Create canvas for world map (enche a janela, como no original)
         const canvas = document.createElement('canvas');
-        canvas.width = 400;
-        canvas.height = 400;
+        canvas.width = 620;
+        canvas.height = 620;
         canvas.style.cssText = `
             display: block;
             margin: 0 auto;
             background: #7a9b4a;
-            border: 1px solid #8C5F0D;
         `;
 
         canvasContainer.appendChild(canvas);
 
-        // Create stats footer
+        // Create stats footer (duas linhas, como no original)
         const footer = document.createElement('div');
         footer.style.cssText = `
             background: #f4e4bc;
-            padding: 8px 12px;
             border-top: 1px solid #8C5F0D;
             font-size: 11px;
-            display: flex;
-            justify-content: space-around;
         `;
 
         // Calculate statistics
@@ -2542,14 +3355,31 @@ class WorldMinimap {
         const ownPercent = totalVillages > 0 ? ((ownVillages / totalVillages) * 100).toFixed(2) : 0;
 
         footer.innerHTML = `
-            <span><b>Aldeias</b> ${totalVillages}</span>
-            <span><b>Bárbaras</b> ${barbarianVillages} (${barbarianPercent}%)</span>
-            <span><b>A sua tribo</b> ${tribeVillages} (${tribePercent}%)</span>
-            <span><b>As suas próprias</b> ${ownVillages} (${ownPercent}%)</span>
+            <table style="width: 100%; border-collapse: collapse; text-align: center;">
+                <tr style="background: #e2cfa0; font-weight: bold; color: #3a1f00;">
+                    <td style="padding: 3px 4px; border-right: 1px solid #8C5F0D;">Aldeias</td>
+                    <td style="padding: 3px 4px; border-right: 1px solid #8C5F0D;">Bárbaras</td>
+                    <td style="padding: 3px 4px; border-right: 1px solid #8C5F0D;">%</td>
+                    <td style="padding: 3px 4px; border-right: 1px solid #8C5F0D;">A sua tribo</td>
+                    <td style="padding: 3px 4px; border-right: 1px solid #8C5F0D;">%</td>
+                    <td style="padding: 3px 4px; border-right: 1px solid #8C5F0D;">As suas</td>
+                    <td style="padding: 3px 4px;">%</td>
+                </tr>
+                <tr style="background: #f4e4bc; color: #3a1f00;">
+                    <td style="padding: 3px 4px; border-right: 1px solid #d9c08a;">${totalVillages}</td>
+                    <td style="padding: 3px 4px; border-right: 1px solid #d9c08a;">${barbarianVillages}</td>
+                    <td style="padding: 3px 4px; border-right: 1px solid #d9c08a;">${barbarianPercent}%</td>
+                    <td style="padding: 3px 4px; border-right: 1px solid #d9c08a;">${tribeVillages}</td>
+                    <td style="padding: 3px 4px; border-right: 1px solid #d9c08a;">${tribePercent}%</td>
+                    <td style="padding: 3px 4px; border-right: 1px solid #d9c08a;">${ownVillages}</td>
+                    <td style="padding: 3px 4px;">${ownPercent}%</td>
+                </tr>
+            </table>
         `;
 
         // Assemble modal
         modal.appendChild(header);
+        modal.appendChild(filterBar);
         modal.appendChild(canvasContainer);
         modal.appendChild(footer);
         document.body.appendChild(modal);
@@ -2596,47 +3426,129 @@ class WorldMinimap {
         }
     }
 
+    // Categoria da aldeia, para os filtros do mapa-mundo.
+    _categoryOf(village) {
+        if (String(village.userid) === String(this.userId)) return 'own';
+        if (village.userid == -1 || village.userid === '-1') return 'barbarians';
+
+        if (this.userAlly && this.userAlly != -1 && village.ally == this.userAlly) return 'tribe';
+
+        if (village.ally && village.ally != -1 && this.contracts && this.contracts[village.ally]) {
+            const type = this.contracts[village.ally];
+            if (type === 'enemy') return 'enemies';
+            if (type === 'nap') return 'nap';
+            if (type === 'partner') return 'allies';
+        }
+
+        return 'other';
+    }
+
     drawExpandedMap(canvas) {
         const ctx = canvas.getContext('2d');
-        const size = 400;
-        const continentSize = size / 4; // 4x4 grid of continents (K00-K33)
 
-        // Clear canvas
+        const filters = this.expandedFilters || { barbarians: true, tribe: true, allies: true, nap: true, enemies: true };
+
+        // Só as aldeias com o filtro ligado.
+        const visible = (this.villages || []).filter(v => filters[this._categoryOf(v)] !== false);
+
+        // Ocupado = continentes com aldeias de jogadores (não só bárbaras).
+        const players = visible.filter(v => String(v.userid) !== '-1' && v.userid != -1);
+        const focus = players.length > 0 ? players : visible;
+
+        // Área ocupada, em quadrado e centrada (como no original).
+        let bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity;
+        focus.forEach(v => {
+            bx0 = Math.min(bx0, v.x); bx1 = Math.max(bx1, v.x);
+            by0 = Math.min(by0, v.y); by1 = Math.max(by1, v.y);
+        });
+
+        let startX = 0, startY = 0, side = this.fullWorldSize;
+        if (visible.length > 0) {
+            const sideX = Math.floor(bx1 / 100) * 100 + 100 - Math.max(0, Math.floor(bx0 / 100) * 100);
+            const sideY = Math.floor(by1 / 100) * 100 + 100 - Math.max(0, Math.floor(by0 / 100) * 100);
+            side = Math.max(sideX, sideY);
+
+            // Começa no primeiro continente ocupado.
+            startX = Math.floor(Math.max(0, bx0) / 100) * 100;
+            startY = Math.floor(Math.max(0, by0) / 100) * 100;
+            startX = Math.max(0, Math.min(this.fullWorldSize - side, startX));
+            startY = Math.max(0, Math.min(this.fullWorldSize - side, startY));
+        }
+
+        // Janela quadrada.
+        const maxW = Math.min(1000, Math.max(320, window.innerWidth - 80));
+        const maxH = Math.max(200, window.innerHeight - 220);
+        const size = Math.max(120, Math.min(maxW, maxH));
+
+        if (canvas.width !== size || canvas.height !== size) {
+            canvas.width = size;
+            canvas.height = size;
+        }
+
+        const scale = canvas.width / side;
+        const px = x => (x - startX) * scale;
+        const py = y => (y - startY) * scale;
+
+        // Fundo
         ctx.fillStyle = '#7a9b4a';
-        ctx.fillRect(0, 0, size, size);
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // Draw all villages
-        const scale = size / this.fullWorldSize;
+        // Continentes ocupados (com aldeias de jogadores).
+        const occupied = new Set();
+        focus.forEach(v => occupied.add(Math.floor(v.x / 100) + ':' + Math.floor(v.y / 100)));
 
-        // Draw continent grid lines (10x10)
-        const continentPx = 100 * scale;
-        ctx.strokeStyle = 'rgba(0,0,0,0.5)';
+        const cell = 100 * scale;
+
+        // Grelha de 25 tiles dentro de cada continente ocupado.
+        ctx.strokeStyle = 'rgba(25, 45, 15, 0.45)';
         ctx.lineWidth = 1;
-        for (let i = 0; i <= 10; i++) {
-            // Vertical lines
-            ctx.beginPath();
-            ctx.moveTo(i * continentPx, 0);
-            ctx.lineTo(i * continentPx, size);
-            ctx.stroke();
+        ctx.beginPath();
+        occupied.forEach(key => {
+            const [cx, cy] = key.split(':').map(Number);
+            const x0 = Math.floor(px(cx * 100)) + 0.5;
+            const y0 = Math.floor(py(cy * 100)) + 0.5;
+            for (let g = 25; g < 100; g += 25) {
+                const gx = Math.floor(x0 + g * scale) + 0.5;
+                const gy = Math.floor(y0 + g * scale) + 0.5;
+                ctx.moveTo(gx, y0);
+                ctx.lineTo(gx, y0 + cell);
+                ctx.moveTo(x0, gy);
+                ctx.lineTo(x0 + cell, gy);
+            }
+        });
+        ctx.stroke();
 
-            // Horizontal lines
-            ctx.beginPath();
-            ctx.moveTo(0, i * continentPx);
-            ctx.lineTo(size, i * continentPx);
-            ctx.stroke();
+        // Contorno de cada continente ocupado.
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.65)';
+        ctx.beginPath();
+        occupied.forEach(key => {
+            const [cx, cy] = key.split(':').map(Number);
+            ctx.rect(Math.floor(px(cx * 100)) + 0.5, Math.floor(py(cy * 100)) + 0.5,
+                Math.round(cell), Math.round(cell));
+        });
+        ctx.stroke();
+
+        // Aldeias dentro da área mostrada (inclui bárbaras).
+        visible.forEach(village => {
+            if (village.x < startX || village.x > startX + side ||
+                village.y < startY || village.y > startY + side) return;
+
+            ctx.fillStyle = this.getVillageColor(village);
+            ctx.fillRect(Math.floor(px(village.x)), Math.floor(py(village.y)), 2, 2);
+        });
+
+        // Caixa branca da vista atual do mapa.
+        if (window.jsMapSystem) {
+            const vw = window.jsMapSystem.vpW / window.jsMapSystem._tileW();
+            const vh = window.jsMapSystem.vpH / window.jsMapSystem._tileH();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(px(this.currentX - vw / 2), py(this.currentY - vh / 2),
+                vw * scale, vh * scale);
         }
 
-        if (this.villages && this.villages.length > 0) {
-            this.villages.forEach(village => {
-                const x = Math.floor(village.x * scale);
-                const y = Math.floor(village.y * scale);
-
-                ctx.fillStyle = this.getVillageColor(village);
-                ctx.fillRect(x, y, 2, 2); // Increased to 2px for better visibility
-            });
-        }
-
-        console.log('Expanded map: Drew', this.villages.length, 'villages');
+        console.log('Expanded map: Drew', visible.length, 'of', (this.villages || []).length,
+            'villages, area', startX, startY, 'side', side);
     }
 }
 

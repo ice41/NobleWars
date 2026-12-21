@@ -1,4 +1,9 @@
 <?php
+// Fallback: o controlador pode vir de um core mais antigo sem estas chaves.
+$village = $village ?? ['id' => (int) ($_GET['village'] ?? 1)];
+$user = $user ?? [];
+$hkey = $hkey ?? ($session['hkey'] ?? '');
+?><?php
 // Helper for formatting numbers
 if (!function_exists('format_number')) {
     function format_number($number)
@@ -433,6 +438,35 @@ body #overviewtable.sorting #rightcolumn,
                 </div>
             <?php endif; ?>
 
+            <?php if ($config['event_winter_active'] ?? false): ?>
+                <br />
+                <!-- Winter Event Widget -->
+                <div id="show_winter_event" class="vis moveable widget">
+                    <h4 class="head">
+                        <img class="float-right pointer"
+                            onclick="return VillageOverview.toggleWidget( 'show_winter_event', this );" src="graphic/icons/minus.png">
+                        <?= __('screens.overview.winter_event', 'Evento Winter') ?>
+                    </h4>
+                    <div class="widget_content" style="display: block;">
+                        <table class="vis" width="100%">
+                            <tbody>
+                                <tr>
+                                    <td class="event-logo-cell">
+                                        <img src="graphic/events/winter/door.png" class="w-70px" alt="">
+                                    </td>
+                                    <td class="p-10">
+                                        <div class="bold-mb-5"><?= __('screens.overview.winter_event_desc', 'Abre os presentes de Inverno e ganha prémios!') ?></div>
+                                    </td>
+                                    <td class="w-120-text-center-p-10">
+                                        <a href="game.php?village=<?= $village['id'] ?>&screen=event_winter" class="btn-overview-event btn-event-winter"><?= __('screens.overview.open_event', 'Abrir Evento') ?></a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            <?php endif; ?>
+
             <?php if ($config['event_horse_race_active'] ?? false): ?>
                 <br />
                 <!-- Horse Race Event Widget -->
@@ -455,6 +489,186 @@ body #overviewtable.sorting #rightcolumn,
                                     </td>
                                     <td class="w-120-text-center-p-10">
                                         <a href="game.php?village=<?= $village['id'] ?>&screen=event_horse_race" class="btn-overview-event btn-event-horse-race"><?= __('screens.overview.open_event') ?></a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            <?php endif; ?>
+
+            <?php if ($config['event_barricade_active'] ?? false): ?>
+                <br />
+                <!-- Barricade Battle Event Widget -->
+                <div id="show_barricade_event" class="vis moveable widget">
+                    <h4 class="head">
+                        <img class="float-right pointer"
+                            onclick="return VillageOverview.toggleWidget( 'show_barricade_event', this );" src="graphic/icons/minus.png">
+                        <?= __('screens.overview.barricade_event') ?>
+                    </h4>
+                    <div class="widget_content" style="display: block;">
+                        <table class="vis" width="100%">
+                            <tbody>
+                                <tr>
+                                    <td class="event-logo-cell">
+                                        <img src="graphic/events/batalha_de_barricada/event_logo@2x.webp" class="w-70px" alt="">
+                                    </td>
+                                    <td class="p-10">
+                                        <div class="bold-mb-5"><?= __('screens.overview.barricade_event_desc') ?></div>
+                                        <div class="bold-brown-text"><?= __('screens.overview.event_ends_in') ?> <?= htmlspecialchars($config['event_barricade_end'] ?? '') ?></div>
+                                    </td>
+                                    <td class="w-120-text-center-p-10">
+                                        <a href="game.php?village=<?= $village['id'] ?>&screen=event_barricade" class="btn-overview-event btn-event-barricade"><?= __('screens.overview.open_event') ?></a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            <?php endif; ?>
+
+            <?php if ($config['event_cave_active'] ?? false): ?>
+                <br />
+                <!-- Cave Explorer Event Widget -->
+                <div id="show_cave_event" class="vis moveable widget">
+                    <h4 class="head">
+                        <img class="float-right pointer"
+                            onclick="return VillageOverview.toggleWidget( 'show_cave_event', this );" src="graphic/icons/minus.png">
+                        <?= __('screens.overview.cave_event') ?>
+                    </h4>
+                    <div class="widget_content" style="display: block;">
+                        <table class="vis" width="100%">
+                            <tbody>
+                                <tr>
+                                    <td class="event-logo-cell">
+                                        <img src="graphic/events/cave_explorer/event_logo.webp" class="w-70px" alt="">
+                                    </td>
+                                    <td class="p-10">
+                                        <div class="bold-mb-5"><?= __('screens.overview.cave_event_desc') ?></div>
+                                        <div class="bold-brown-text"><?= __('screens.overview.event_ends_in') ?> <?= htmlspecialchars($config['event_cave_end'] ?? '') ?></div>
+                                    </td>
+                                    <td class="w-120-text-center-p-10">
+                                        <a href="game.php?village=<?= $village['id'] ?>&screen=event_cave" class="btn-overview-event btn-event-cave"><?= __('screens.overview.open_event') ?></a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            <?php endif; ?>
+
+            <?php if ($config['event_paladin_active'] ?? false): ?>
+                <br />
+                <!-- Paladin Battle Event Widget -->
+                <div id="show_paladin_event" class="vis moveable widget">
+                    <h4 class="head">
+                        <img class="float-right pointer"
+                            onclick="return VillageOverview.toggleWidget( 'show_paladin_event', this );" src="graphic/icons/minus.png">
+                        <?= __('screens.overview.paladin_event') ?>
+                    </h4>
+                    <div class="widget_content" style="display: block;">
+                        <table class="vis" width="100%">
+                            <tbody>
+                                <tr>
+                                    <td class="event-logo-cell">
+                                        <img src="graphic/events/Batalha_dos_Paladinos/event_logo.webp" class="w-70px" alt="">
+                                    </td>
+                                    <td class="p-10">
+                                        <div class="bold-mb-5"><?= __('screens.overview.paladin_event_desc') ?></div>
+                                        <div class="bold-brown-text"><?= __('screens.overview.event_ends_in') ?> <?= htmlspecialchars($config['event_paladin_end'] ?? '') ?></div>
+                                    </td>
+                                    <td class="w-120-text-center-p-10">
+                                        <a href="game.php?village=<?= $village['id'] ?>&screen=event_paladin" class="btn-overview-event btn-event-paladin"><?= __('screens.overview.open_event') ?></a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            <?php endif; ?>
+
+            <?php if ($config['event_monster_active'] ?? false): ?>
+                <br />
+                <!-- Black Mountain Monster Event Widget -->
+                <div id="show_monster_event" class="vis moveable widget">
+                    <h4 class="head">
+                        <img class="float-right pointer"
+                            onclick="return VillageOverview.toggleWidget( 'show_monster_event', this );" src="graphic/icons/minus.png">
+                        <?= __('screens.overview.monster_event') ?>
+                    </h4>
+                    <div class="widget_content" style="display: block;">
+                        <table class="vis" width="100%">
+                            <tbody>
+                                <tr>
+                                    <td class="event-logo-cell">
+                                        <img src="graphic/events/Monstro_da_montanha_negra/logo.webp" class="w-70px" alt="">
+                                    </td>
+                                    <td class="p-10">
+                                        <div class="bold-mb-5"><?= __('screens.overview.monster_event_desc') ?></div>
+                                        <div class="bold-brown-text"><?= __('screens.overview.event_ends_in') ?> <?= htmlspecialchars($config['event_monster_end'] ?? '') ?></div>
+                                    </td>
+                                    <td class="w-120-text-center-p-10">
+                                        <a href="game.php?village=<?= $village['id'] ?>&screen=event_monster" class="btn-overview-event btn-event-monster"><?= __('screens.overview.open_event') ?></a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            <?php endif; ?>
+
+            <?php if ($config['event_catapult_active'] ?? false): ?>
+                <br />
+                <!-- Catapult Camp Event Widget -->
+                <div id="show_catapult_event" class="vis moveable widget">
+                    <h4 class="head">
+                        <img class="float-right pointer"
+                            onclick="return VillageOverview.toggleWidget( 'show_catapult_event', this );" src="graphic/icons/minus.png">
+                        <?= __('screens.overview.catapult_event') ?>
+                    </h4>
+                    <div class="widget_content" style="display: block;">
+                        <table class="vis" width="100%">
+                            <tbody>
+                                <tr>
+                                    <td class="event-logo-cell">
+                                        <img src="graphic/events/Acampamento_de_catapultas/event_logo.webp" class="w-70px" alt="">
+                                    </td>
+                                    <td class="p-10">
+                                        <div class="bold-mb-5"><?= __('screens.overview.catapult_event_desc') ?></div>
+                                        <div class="bold-brown-text"><?= __('screens.overview.event_ends_in') ?> <?= htmlspecialchars($config['event_catapult_end'] ?? '') ?></div>
+                                    </td>
+                                    <td class="w-120-text-center-p-10">
+                                        <a href="game.php?village=<?= $village['id'] ?>&screen=event_catapult" class="btn-overview-event btn-event-catapult"><?= __('screens.overview.open_event') ?></a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            <?php endif; ?>
+
+            <?php if ($config['event_wheel_active'] ?? false): ?>
+                <br />
+                <!-- Feira dos Nobres Event Widget -->
+                <div id="show_wheel_event" class="vis moveable widget">
+                    <h4 class="head">
+                        <img class="float-right pointer"
+                            onclick="return VillageOverview.toggleWidget( 'show_wheel_event', this );" src="graphic/icons/minus.png">
+                        <?= __('screens.overview.wheel_event') ?>
+                    </h4>
+                    <div class="widget_content" style="display: block;">
+                        <table class="vis" width="100%">
+                            <tbody>
+                                <tr>
+                                    <td class="event-logo-cell">
+                                        <img src="graphic/events/feira_dos_nobres/logo_mini.webp" class="w-70px" alt="">
+                                    </td>
+                                    <td class="p-10">
+                                        <div class="bold-mb-5"><?= __('screens.overview.wheel_event_desc') ?></div>
+                                        <div class="bold-brown-text"><?= __('screens.overview.event_ends_in') ?> <?= htmlspecialchars($config['event_wheel_end'] ?? '') ?></div>
+                                    </td>
+                                    <td class="w-120-text-center-p-10">
+                                        <a href="game.php?village=<?= $village['id'] ?>&screen=event_wheel" class="btn-overview-event btn-event-wheel"><?= __('screens.overview.open_event') ?></a>
                                     </td>
                                 </tr>
                             </tbody>

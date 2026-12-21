@@ -1805,7 +1805,6 @@ if ($expires !== false && $expires > $now) {
                                 <select id="paymentMethod" onchange="changePaymentMethod(this.value)"
                                     style="background: transparent; border: none; color: #F4E4BC; font-weight: bold; cursor: pointer; outline: none; font-size: 13px; width: 100%;">
                                     <option value="paypal" style="background: #2C1810; color: #F4E4BC;">PayPal</option>
-                                    <option value="mbway" style="background: #2C1810; color: #F4E4BC;">MB WAY</option>
                                 </select>
                             </div>
                             <button class="payment-dropdown-premium"

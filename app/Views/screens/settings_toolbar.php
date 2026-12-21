@@ -1,4 +1,9 @@
 <?php
+// Fallback: o controlador pode vir de um core mais antigo sem estas chaves.
+$village = $village ?? ['id' => (int) ($_GET['village'] ?? 1)];
+$user = $user ?? [];
+$hkey = $hkey ?? ($session['hkey'] ?? '');
+?><?php
 // Ensure variables are arrays to prevent errors
 $selected_buildings = $selected_buildings ?? [];
 $available_buildings = $available_buildings ?? [];

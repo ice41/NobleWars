@@ -124,9 +124,12 @@ try {
         if (!$queueItem)
             continue;
 
-        $unit = 'unit_' . $queueItem['unit'];
-        $targetLevel = $queueItem['level'];
-        $currentLevel = $village[$unit . '_tec_level'] ?? 0;
+        // "marcher" e o nome interno do arqueiro a cavalo (coluna unit_cav_archer_tec_level).
+        // Sem este mapa o nivel lido era sempre 0 e a pesquisa recomecava sem fim.
+        $unitMap = ['marcher' => 'cav_archer'];
+        $unitKey = $unitMap[$queueItem['unit']] ?? $queueItem['unit'];
+        $targetLevel = (int) $queueItem['level'];
+        $currentLevel = (int) ($village['unit_' . $unitKey . '_tec_level'] ?? 0);
         $maxLevel = 10;
 
         // Check if max or target reached
@@ -172,15 +175,12 @@ try {
         $endTime = time() + $duration;
 
         // Map unit name
-        $dbUnit = $queueItem['unit'];
-        if ($dbUnit === 'marcher') {
-            $dbUnit = 'cav_archer';
-        }
+        $dbUnit = $unitKey;
 
-        // Insert research
+        // Insert research (trwanie e obrigatorio na tabela)
         $db->query(
-            "INSERT INTO research (research, villageid, end_time) VALUES (?, ?, ?)",
-            ['unit_' . $dbUnit, $village['id'], $endTime]
+            "INSERT INTO research (research, villageid, end_time, trwanie) VALUES (?, ?, ?, ?)",
+            ['unit_' . $dbUnit, $village['id'], $endTime, $duration]
         );
 
         $researchId = $db->lastInsertId();

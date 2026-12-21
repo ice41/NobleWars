@@ -101,8 +101,8 @@
                             <div id="navigation_span">
                                 <?php
                                 $i = 0;
-                                $lcount = count($linki);
-                                foreach ($linki as $link => $value) {
+                                $lcount = count($links);
+                                foreach ($links as $link => $value) {
                                     $i++;
                                     echo '<a href="' . $link . '">' . $value . '</a>';
                                     if ($lcount !== $i) echo ' - ';
@@ -155,6 +155,11 @@
                                         <input id="password" name="password" class="medieval-input" type="password" style="width:100%; box-sizing:border-box;" />
                                     </label>
                                 </div>
+                                <?php if (!empty($turnstileEnabled)): ?>
+                                    <div style="margin: 10px 0; display: flex; justify-content: center;">
+                                        <div class="cf-turnstile" data-sitekey="<?= htmlspecialchars($turnstileSiteKey) ?>" data-theme="dark"></div>
+                                    </div>
+                                <?php endif; ?>
                                 <a href="#" onclick="document.getElementById('login_form').submit(); return false;" class="medieval-button"><?= __('public.index.enter') ?></a>
                                 <div style="text-align: center; margin-top: 15px;">
                                     <a href="password_recovery.php" style="color: #7d510f; text-decoration: none; font-size: 14px;">
@@ -168,7 +173,7 @@
                         <?php else: ?>
                             <div id="world_selection">
                                 <p class="pseudo-heading"><?= __('public.index.select_world') ?></p>
-                                <div class="clearfix" style="margin-top:15px; width:100%; max-height:160px; overflow-y:auto; padding-right:5px;">
+                                <div class="clearfix" style="margin-top:15px; width:100%; padding-right:5px;">
                                     <?php if (!empty($user_worlds)): ?>
                                         <?php foreach ($user_worlds as $world): ?>
                                             <div style="margin-bottom:10px;">
@@ -244,6 +249,7 @@
             }
         });
     </script>
+    <?php if (!empty($turnstileEnabled)): ?><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><?php endif; ?>
     <?php include __DIR__ . '/components/cookie_banner.php'; ?>
 </body>
 </html>
