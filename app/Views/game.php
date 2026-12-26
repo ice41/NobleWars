@@ -240,6 +240,25 @@ $iron_s = $iron_s ?? 0;
                 } catch (e) { /* header ja definido */ }
                 return origSend.apply(this, arguments);
             };
+
+            // Formularios HTML method=POST (ex.: mudar tema, idioma, opcoes)
+            // tambem precisam do token CSRF: injecta-se no momento do submit.
+            document.addEventListener('submit', function (ev) {
+                try {
+                    var form = ev.target;
+                    if (!form || String(form.method || '').toLowerCase() !== 'post') { return; }
+                    var action = form.getAttribute('action') || '';
+                    if (action && !sameOrigin(action)) { return; }
+                    var existing = form.querySelector('input[name="csrf_token"]');
+                    if (!existing) {
+                        existing = document.createElement('input');
+                        existing.type = 'hidden';
+                        existing.name = 'csrf_token';
+                        form.appendChild(existing);
+                    }
+                    if (!existing.value) { existing.value = csrf_token; }
+                } catch (e) { /* nunca bloquear o envio */ }
+            }, true);
         })();
 
 
@@ -446,6 +465,42 @@ $iron_s = $iron_s ?? 0;
                                                 <?= __('screens.menu.map') ?>
                                             </a>
                                         </td>
+                                        <?php
+                                        // Fallback: compute unread report counts in the view when the core
+                                        // controller does not provide them (older core on the server).
+                                        if (!isset($report_unread) || !isset($report_unread_total)) {
+                                            $reportUnread = ['all' => 0, 'attack' => 0, 'defense' => 0, 'support' => 0, 'trade' => 0, 'other' => 0];
+                                            $reportUnreadTotal = 0;
+                                            try {
+                                                $reportDbName = $config['db_name'] ?? null;
+                                                if ($reportDbName) {
+                                                    $reportDb = \App\Core\Database::getInstance($reportDbName, $config['db_host'] ?? null, $config['db_user'] ?? null, $config['db_pw'] ?? null);
+                                                    $reportRows = $reportDb->fetchAll(
+                                                        "SELECT in_group, COUNT(*) as cnt FROM reports WHERE receiver_userid = ? AND is_new = 1 GROUP BY in_group",
+                                                        [$user['id'] ?? 0]
+                                                    );
+                                                    foreach ($reportRows as $reportRow) {
+                                                        $cnt = (int) ($reportRow['cnt'] ?? 0);
+                                                        $group = $reportRow['in_group'] ?? '';
+                                                        if ($group === '') {
+                                                            $group = 'other';
+                                                        }
+                                                        $reportUnreadTotal += $cnt;
+                                                        if (isset($reportUnread[$group])) {
+                                                            $reportUnread[$group] += $cnt;
+                                                        } else {
+                                                            $reportUnread[$group] = $cnt;
+                                                        }
+                                                    }
+                                                    $reportUnread['all'] = $reportUnreadTotal;
+                                                }
+                                            } catch (\Exception $e) {
+                                                error_log("Error counting unread reports (view): " . $e->getMessage());
+                                            }
+                                            $report_unread = $reportUnread;
+                                            $report_unread_total = $reportUnreadTotal;
+                                        }
+                                        ?>
                                         <td class="menu-item <?= $screen === 'report' ? 'selected-modern' : '' ?>">
                                             <a href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=report">
                                                 <?php if (($user['new_report'] ?? 0) === 1): ?>
@@ -455,6 +510,8 @@ $iron_s = $iron_s ?? 0;
                                                     <img src="graphic/icons/no_report.png" class="icon-16">
                                                 <?php endif; ?>
                                                 <?= __('screens.menu.reports') ?>
+                                                <?php $reportUnreadTop = (int) ($report_unread_total ?? 0); ?>
+                                                <?php if ($reportUnreadTop > 0): ?><span class="report-unread"> (<?= $reportUnreadTop ?>)</span><?php endif; ?>
                                             </a>
                                             <table class="menu_column" cellspacing="0">
                                                 <tr>
@@ -462,6 +519,7 @@ $iron_s = $iron_s ?? 0;
                                                         <a
                                                             href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=report">
                                                             <?= __('screens.menu.reports') ?>
+                                                            <?php if ($reportUnreadTop > 0): ?><span class="report-unread"> (<?= $reportUnreadTop ?>)</span><?php endif; ?>
                                                         </a>
                                                     </td>
                                                 </tr>
@@ -470,6 +528,7 @@ $iron_s = $iron_s ?? 0;
                                                         <a
                                                             href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=report&amp;mode=all">
                                                             <?= __('screens.menu.all_reports') ?>
+                                                            <?php if ($reportUnreadTop > 0): ?><span class="report-unread"> (<?= $reportUnreadTop ?>)</span><?php endif; ?>
                                                         </a>
                                                     </td>
                                                 </tr>
@@ -478,6 +537,8 @@ $iron_s = $iron_s ?? 0;
                                                         <a
                                                             href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=report&amp;mode=attack">
                                                             <?= __('screens.menu.attacks') ?>
+                                                            <?php $reportUnreadGroup = (int) ($report_unread['attack'] ?? 0); ?>
+                                                            <?php if ($reportUnreadGroup > 0): ?><span class="report-unread"> (<?= $reportUnreadGroup ?>)</span><?php endif; ?>
                                                         </a>
                                                     </td>
                                                 </tr>
@@ -486,6 +547,8 @@ $iron_s = $iron_s ?? 0;
                                                         <a
                                                             href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=report&amp;mode=defense">
                                                             <?= __('screens.menu.defense') ?>
+                                                            <?php $reportUnreadGroup = (int) ($report_unread['defense'] ?? 0); ?>
+                                                            <?php if ($reportUnreadGroup > 0): ?><span class="report-unread"> (<?= $reportUnreadGroup ?>)</span><?php endif; ?>
                                                         </a>
                                                     </td>
                                                 </tr>
@@ -494,6 +557,8 @@ $iron_s = $iron_s ?? 0;
                                                         <a
                                                             href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=report&amp;mode=support">
                                                             <?= __('screens.menu.support') ?>
+                                                            <?php $reportUnreadGroup = (int) ($report_unread['support'] ?? 0); ?>
+                                                            <?php if ($reportUnreadGroup > 0): ?><span class="report-unread"> (<?= $reportUnreadGroup ?>)</span><?php endif; ?>
                                                         </a>
                                                     </td>
                                                 </tr>
@@ -502,6 +567,8 @@ $iron_s = $iron_s ?? 0;
                                                         <a
                                                             href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=report&amp;mode=trade">
                                                             <?= __('screens.menu.trade') ?>
+                                                            <?php $reportUnreadGroup = (int) ($report_unread['trade'] ?? 0); ?>
+                                                            <?php if ($reportUnreadGroup > 0): ?><span class="report-unread"> (<?= $reportUnreadGroup ?>)</span><?php endif; ?>
                                                         </a>
                                                     </td>
                                                 </tr>
@@ -510,6 +577,8 @@ $iron_s = $iron_s ?? 0;
                                                         <a
                                                             href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=report&amp;mode=other">
                                                             <?= __('screens.menu.other') ?>
+                                                            <?php $reportUnreadGroup = (int) ($report_unread['other'] ?? 0); ?>
+                                                            <?php if ($reportUnreadGroup > 0): ?><span class="report-unread"> (<?= $reportUnreadGroup ?>)</span><?php endif; ?>
                                                         </a>
                                                     </td>
                                                 </tr>
@@ -523,6 +592,26 @@ $iron_s = $iron_s ?? 0;
                                         </td>
                                         <td class="menu-item <?= $screen === 'mail' ? 'selected-modern' : '' ?>">
                                             <a href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=mail">
+                                                <?php
+                                                // Fallback: count unread inbox messages in the view when the core
+                                                // controller does not provide the value.
+                                                if (!isset($mail_unread)) {
+                                                    $mail_unread = 0;
+                                                    try {
+                                                        $mailDbName = $config['db_name'] ?? null;
+                                                        if ($mailDbName) {
+                                                            $mailDb = \App\Core\Database::getInstance($mailDbName, $config['db_host'] ?? null, $config['db_user'] ?? null, $config['db_pw'] ?? null);
+                                                            $mailRow = $mailDb->fetch(
+                                                                "SELECT COUNT(*) as cnt FROM mail_in WHERE to_id = ? AND is_archived = 0 AND is_read = 0",
+                                                                [$user['id'] ?? 0]
+                                                            );
+                                                            $mail_unread = (int) ($mailRow['cnt'] ?? 0);
+                                                        }
+                                                    } catch (\Exception $e) {
+                                                        error_log("Error counting unread mail (view): " . $e->getMessage());
+                                                    }
+                                                }
+                                                ?>
                                                 <?php if (($user['new_mail'] ?? 0) === 1): ?>
                                                     <img src="graphic/icons/mail.png" class="icon header new_mail v-align-middle"
                                                         title="<?= __('common.menu.new_message') ?>">
@@ -530,6 +619,8 @@ $iron_s = $iron_s ?? 0;
                                                     <img src="graphic/icons/no_mail.png" class="v-align-middle">
                                                 <?php endif; ?>
                                                 <?= __('common.menu.messages') ?>
+                                                <?php $mailUnreadTop = (int) ($mail_unread ?? 0); ?>
+                                                <?php if ($mailUnreadTop > 0): ?><span class="report-unread"> (<?= $mailUnreadTop ?>)</span><?php endif; ?>
                                             </a>
                                             <table class="menu_column" cellspacing="0">
                                                 <tr>
@@ -537,6 +628,7 @@ $iron_s = $iron_s ?? 0;
                                                         <a
                                                             href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=mail">
                                                             <?= __('common.menu.messages') ?>
+                                                            <?php if ($mailUnreadTop > 0): ?><span class="report-unread"> (<?= $mailUnreadTop ?>)</span><?php endif; ?>
                                                         </a>
                                                     </td>
                                                 </tr>
@@ -545,6 +637,7 @@ $iron_s = $iron_s ?? 0;
                                                         <a
                                                             href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=mail&amp;mode=in_ally">
                                                             <?= __('common.menu.collective_messages') ?>
+                                                            <?php if ($mailUnreadTop > 0): ?><span class="report-unread"> (<?= $mailUnreadTop ?>)</span><?php endif; ?>
                                                         </a>
                                                     </td>
                                                 </tr>
@@ -566,11 +659,15 @@ $iron_s = $iron_s ?? 0;
                                         </td>
 
                                         <?php if (($config['premium_enabled'] ?? true)): ?>
+                                            <?php
+                                                $amExpires = $user['account_manager_expires'] ?? null;
+                                                $hasAccountManager = !empty($amExpires) && (is_numeric($amExpires) ? (int)$amExpires : strtotime($amExpires)) > time();
+                                            ?>
                                             <td>
                                                 <a id="manager_icon_farm" class="manager_icon tooltip-delayed farm-assistant-btn"
                                                     href="game.php?village=<?= $village['id'] ?? 0 ?>&screen=am_farm"
                                                     data-title="<?= __('common.menu.farm_assistant') ?>">&nbsp;</a>
-                                                <a class="manager_icon tooltip-delayed account-manager-btn"
+                                                <a class="manager_icon tooltip-delayed account-manager-btn<?= $hasAccountManager ? '' : ' manager-inactive' ?>"
                                                     href="game.php?village=<?= $village['id'] ?? 0 ?>&screen=accountmanager&mode=overview"
                                                     data-title="<?= __('common.menu.account_manager') ?>">&nbsp;</a>
                                             </td>
@@ -589,6 +686,40 @@ $iron_s = $iron_s ?? 0;
                                                 </div>
                                             </div>
                                         </td>
+                                        <?php
+                                        // Fallback: count unread tribe forum posts in the view when the core
+                                        // controller does not provide the value (older core on the server).
+                                        if (!isset($forum_unread)) {
+                                            $forum_unread = 0;
+                                            $forumAllyId = (int) ($user['ally'] ?? 0);
+                                            if ($forumAllyId > 0) {
+                                                try {
+                                                    $forumDbName = $config['db_name'] ?? null;
+                                                    if ($forumDbName) {
+                                                        $forumDb = \App\Core\Database::getInstance($forumDbName, $config['db_host'] ?? null, $config['db_user'] ?? null, $config['db_pw'] ?? null);
+                                                        $forumRow = $forumDb->fetch(
+                                                            "SELECT COUNT(*) as cnt
+                                                             FROM ally_forum_posts p
+                                                             JOIN ally_forum_threads t ON t.id = p.thread_id
+                                                             JOIN ally_forum_sections s ON s.id = t.section_id
+                                                             WHERE t.ally_id = ?
+                                                               AND s.ally_id = ?
+                                                               AND s.visible = 1
+                                                               AND p.user_id <> ?
+                                                               AND p.created_at > COALESCE(
+                                                                   (SELECT r.last_read_time FROM ally_forum_read r WHERE r.user_id = ? AND r.thread_id = t.id), 0
+                                                               )",
+                                                            [$forumAllyId, $forumAllyId, $user['id'] ?? 0, $user['id'] ?? 0]
+                                                        );
+                                                        $forum_unread = (int) ($forumRow['cnt'] ?? 0);
+                                                    }
+                                                } catch (\Exception $e) {
+                                                    error_log("Error counting unread forum posts (view): " . $e->getMessage());
+                                                }
+                                            }
+                                        }
+                                        $forumUnreadTop = (int) ($forum_unread ?? 0);
+                                        ?>
                                         <td class="menu-item rpad"> </td>
                                         <td class="menu-item <?= $screen === 'ally' ? 'selected-modern' : '' ?>">
                                             <a href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=ally">
@@ -598,6 +729,7 @@ $iron_s = $iron_s ?? 0;
                                                         title="<?= __('common.menu.new_post') ?>"></span>
                                                 <?php endif; ?>
                                                 <?= __('common.menu.tribe') ?>
+                                                <?php if ($forumUnreadTop > 0): ?><span class="report-unread"> (<?= $forumUnreadTop ?>)</span><?php endif; ?>
                                             </a>
                                             <table class="menu_column" cellspacing="0">
                                                 <tr>
@@ -637,6 +769,7 @@ $iron_s = $iron_s ?? 0;
                                                         <a
                                                             href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=ally&mode=forum">
                                                             <?= __('common.menu.forum') ?>
+                                                            <?php if ($forumUnreadTop > 0): ?><span class="report-unread"> (<?= $forumUnreadTop ?>)</span><?php endif; ?>
                                                         </a>
                                                     </td>
                                                 </tr>
@@ -662,11 +795,80 @@ $iron_s = $iron_s ?? 0;
                                             </a>
                                         </td>-->
 
+                                        <?php
+                                        // Fallback: count new inventory items in the view when the core
+                                        // controller does not provide the value (older core on the server).
+                                        if (!isset($inventory_unread)) {
+                                            $inventory_unread = 0;
+                                            try {
+                                                $invDbName = $config['db_name'] ?? null;
+                                                if ($invDbName) {
+                                                    $invDb = \App\Core\Database::getInstance($invDbName, $config['db_host'] ?? null, $config['db_user'] ?? null, $config['db_pw'] ?? null);
+                                                    try {
+                                                        if (($screen ?? '') === 'profile' && ($_GET['mode'] ?? '') === 'inventory') {
+                                                            // Opening the inventory marks all new items as seen.
+                                                            $invDb->query(
+                                                                "UPDATE player_inventory SET is_new = 0 WHERE user_id = ? AND is_new = 1",
+                                                                [$user['id'] ?? 0]
+                                                            );
+                                                            $inventory_unread = 0;
+                                                        } else {
+                                                            $invRow = $invDb->fetch(
+                                                                "SELECT COUNT(*) as cnt FROM player_inventory WHERE user_id = ? AND is_new = 1 AND (expires_date IS NULL OR expires_date > NOW())",
+                                                                [$user['id'] ?? 0]
+                                                            );
+                                                            $inventory_unread = (int) ($invRow['cnt'] ?? 0);
+                                                        }
+                                                    } catch (\Exception $e) {
+                                                        $invCol = $invDb->fetch("SHOW COLUMNS FROM player_inventory LIKE 'is_new'");
+                                                        if (!$invCol) {
+                                                            $invDb->query("ALTER TABLE player_inventory ADD COLUMN is_new TINYINT(1) NOT NULL DEFAULT 0");
+                                                        }
+                                                    }
+                                                }
+                                            } catch (\Exception $e) {
+                                                error_log("Error counting new inventory items (view): " . $e->getMessage());
+                                            }
+                                        }
+                                        $inventoryUnreadTop = (int) ($inventory_unread ?? 0);
+
+                                        // Fallback: daily bonus available to claim when the core
+                                        // controller does not provide the value (older core on the server).
+                                        if (!isset($bonus_unread)) {
+                                            $bonus_unread = 0;
+                                            try {
+                                                if ($config['daily_bonus_enabled'] ?? true) {
+                                                    $bonusDbName = $config['db_name'] ?? null;
+                                                    if ($bonusDbName) {
+                                                        $bonusDb = \App\Core\Database::getInstance($bonusDbName, $config['db_host'] ?? null, $config['db_user'] ?? null, $config['db_pw'] ?? null);
+                                                        $bonusToday = $bonusDb->fetch(
+                                                            "SELECT id FROM daily_bonus_claims WHERE user_id = ? AND DATE(claimed_at) = CURDATE()",
+                                                            [$user['id'] ?? 0]
+                                                        );
+                                                        if (!$bonusToday) {
+                                                            $bonusCountRow = $bonusDb->fetch(
+                                                                "SELECT COUNT(*) as cnt FROM daily_bonus_claims WHERE user_id = ? AND month = MONTH(CURDATE()) AND year = YEAR(CURDATE())",
+                                                                [$user['id'] ?? 0]
+                                                            );
+                                                            if ((int) ($bonusCountRow['cnt'] ?? 0) < 9) {
+                                                                $bonus_unread = 1;
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            } catch (\Exception $e) {
+                                                error_log("Error checking daily bonus availability (view): " . $e->getMessage());
+                                            }
+                                        }
+                                        $bonusUnreadTop = (int) ($bonus_unread ?? 0);
+                                        ?>
                                         <td class="menu-item <?= $screen === 'profile' ? 'selected-modern' : '' ?>">
                                             <a href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=profile">
                                                 <img src="graphic/icons/account.webp" alt="Premium"
                                                     class="v-align-middle" width="16" height="16" decoding="async" />
                                                 <?= __('common.menu.profile') ?>
+                                                <?php $profileUnreadTop = $inventoryUnreadTop + $bonusUnreadTop; ?>
+                                                <?php if ($profileUnreadTop > 0): ?><span class="report-unread"> (<?= $profileUnreadTop ?>)</span><?php endif; ?>
                                             </a>
                                             <table class="menu_column" cellspacing="0">
                                                 <tr>
@@ -693,6 +895,7 @@ $iron_s = $iron_s ?? 0;
                                                             <a
                                                                 href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=profile&mode=inventory">
                                                                 <?= __('common.menu.inventory') ?>
+                                                                <?php if ($inventoryUnreadTop > 0): ?><span class="report-unread"> (<?= $inventoryUnreadTop ?>)</span><?php endif; ?>
                                                             </a>
                                                         </td>
                                                     </tr>
@@ -719,6 +922,7 @@ $iron_s = $iron_s ?? 0;
                                                             <a
                                                                 href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=profile&mode=bonus">
                                                                 <?= __('common.menu.daily_bonus') ?>
+                                                                <?php if ($bonusUnreadTop > 0): ?><span class="report-unread"> (<?= $bonusUnreadTop ?>)</span><?php endif; ?>
                                                             </a>
                                                         </td>
                                                     </tr>

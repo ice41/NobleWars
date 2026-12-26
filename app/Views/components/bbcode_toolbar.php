@@ -1,4 +1,4 @@
-<?php $prefix = $prefix ?? ''; ?>
+<?php $prefix = $prefix ?? ''; $textareaId = $textareaId ?? ''; ?>
 <div id="<?= $prefix ?>bb_bar" class="bb-bar-container" style="text-align:left; overflow:visible; margin-bottom: 10px;">
     <!-- Standard BB-Codes -->
     <a id="<?= $prefix ?>bb_button_bold" title="<?= __('screens.common.bold') ?? 'Negrito' ?>" href="#"

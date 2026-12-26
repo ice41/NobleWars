@@ -835,6 +835,14 @@ if (!isset($target) || !is_array($target)) {
                 menu.addEventListener('mouseenter', cancelHideMenu);
                 menu.addEventListener('mouseleave', hideMapMenu);
             }
+
+            // Move the send-troops modal out of the transformed/backdrop-filtered
+            // content cell, so its fixed overlay is positioned against the viewport.
+            var attackOverlay = document.getElementById('attack_modal_overlay');
+            if (attackOverlay && !wrapper.contains(attackOverlay)) {
+                attackOverlay.style.pointerEvents = 'auto';
+                wrapper.appendChild(attackOverlay);
+            }
         }
 
         // Close context menu when clicking outside of it

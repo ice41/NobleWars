@@ -8,10 +8,7 @@ if (!$conn)
 mysqli_set_charset($conn, 'utf8');
 mysqli_query($conn, "SET SESSION sql_mode = ''");
 
-// Load translation helpers
-require_once(__DIR__ . '/../app/Helpers/language_helper.php');
-
-// Initialize language system
+// language_helper.php ja foi carregado por bootstrap_public.php
 init_locale();
 
 $message = '';

@@ -3,7 +3,7 @@ require (__DIR__ . '/../../app/Config/database.php');
 require (__DIR__ . '/../../app/Config/mail.php');
 
 //Engine version:
-$conf['version'] = '1.9'; 
+$conf['version'] = '1.9.1'; 
 // Fonte de verdade da versão: ficheiro carimbado automaticamente a cada
 // build/release. Se existir, sobrepõe-se ao valor por omissão acima.
 $_nw_version_file = __DIR__ . '/../../app/Config/version.php';
@@ -16,7 +16,7 @@ if (is_file($_nw_version_file)) {
 
 
 $conf['index_theme'] = 'newgen'; // 'classic' ou 'modern'
-$conf['ingame_theme'] = 'newgen'; // 'classic', 'modern', 'obsidian', 'viking', 'nexon'
+$conf['ingame_theme'] = 'modern'; // 'classic', 'modern', 'obsidian', 'viking', 'nexon'
 
 // --- Cloudflare Turnstile (proteção anti-bot no registo) ---
 // Crie as chaves em https://dash.cloudflare.com/?to=/:account/turnstile
@@ -30,7 +30,7 @@ $conf['maintenance_start'] = 0; // Timestamp de início da manutenção
 // --- Configuração de Subdomínios ---
 // Domínio base usado em produção (ex: noblewars.ice41.pt).
 // Em testes locais (localhost), a deteção por subdomínio é ignorada automaticamente.
-$conf['base_domain'] = ''; // deixar vazio caso queira desativar o dns dinamico
+$conf['base_domain'] = 'noblewars.ice41.pt'; // deixar vazio caso queira desativar o dns dinamico
 
 // Detetar automaticamente se a ligação é HTTPS (para cookies Secure e URLs corretos).
 $conf['is_https'] = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')

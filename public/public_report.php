@@ -16,7 +16,7 @@ if (empty($hash) || !preg_match('/^[a-f0-9]{32}$/i', $hash)) {
 // Load configuration
 require_once(__DIR__ . '/modelo/lib/config.php');
 require_once(__DIR__ . '/../app/Config/database.php');
-require_once(__DIR__ . '/../app/Core/Database.php');
+// App\Core\Database vem do core (autoloader do CoreFetcher).
 
 // Populate global $conf from $config (legacy bridge)
 global $conf;

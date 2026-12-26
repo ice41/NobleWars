@@ -760,3 +760,11 @@
     font-size: 16px;
     color: #666;
 }
+/* Live chat typing indicator */
+.chat-typing {
+    padding: 4px 12px 6px;
+    font-size: 12px;
+    font-style: italic;
+    color: #777;
+    display: none;
+}

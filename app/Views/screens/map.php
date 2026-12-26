@@ -230,37 +230,49 @@
                         <tbody>
                             <tr class="nowrap">
                                 <td class="small" valign="top"><?= __('screens.map.legend_default') ?></td>
-                                <td
-                                    style="padding: 0px; width: 15px; min-width: 15px; height: 15px; background-color: rgb(255, 255, 255);">&nbsp;
+                                <td class="legend-swatch"
+                                    style="padding: 0px; width: 15px; min-width: 15px; height: 15px; text-align: center; vertical-align: middle;">
+                                    <span
+                                        style="display: inline-block; width: 15px; height: 15px; box-sizing: border-box; vertical-align: middle; background-color: rgb(255, 255, 255); border: 1px solid rgba(0, 0, 0, 0.35);"></span>
                                 </td>
                                 <td class="small" style="white-space: normal;"><?= __('screens.map.legend_selected') ?>
                                 </td>
-                                <td
-                                    style="padding: 0px; width: 15px; min-width: 15px; height: 15px; background-color: rgb(240, 200, 0);">&nbsp;
+                                <td class="legend-swatch"
+                                    style="padding: 0px; width: 15px; min-width: 15px; height: 15px; text-align: center; vertical-align: middle;">
+                                    <span
+                                        style="display: inline-block; width: 15px; height: 15px; box-sizing: border-box; vertical-align: middle; background-color: rgb(240, 200, 0); border: 1px solid rgba(0, 0, 0, 0.35);"></span>
                                 </td>
                                 <td class="small" style="white-space: normal;">
                                     <?= __('screens.map.legend_own_villages') ?>
                                 </td>
-                                <td
-                                    style="padding: 0px; width: 15px; min-width: 15px; height: 15px; background-color: rgb(0, 0, 244);">&nbsp;
+                                <td class="legend-swatch"
+                                    style="padding: 0px; width: 15px; min-width: 15px; height: 15px; text-align: center; vertical-align: middle;">
+                                    <span
+                                        style="display: inline-block; width: 15px; height: 15px; box-sizing: border-box; vertical-align: middle; background-color: rgb(0, 0, 244); border: 1px solid rgba(0, 0, 0, 0.35);"></span>
                                 </td>
                                 <td class="small" style="white-space: normal;"><?= __('screens.map.legend_tribe') ?>
                                 </td>
-                                <td
-                                    style="padding: 0px; width: 15px; min-width: 15px; height: 15px; background-color: rgb(150, 150, 150);">&nbsp;
+                                <td class="legend-swatch"
+                                    style="padding: 0px; width: 15px; min-width: 15px; height: 15px; text-align: center; vertical-align: middle;">
+                                    <span
+                                        style="display: inline-block; width: 15px; height: 15px; box-sizing: border-box; vertical-align: middle; background-color: rgb(150, 150, 150); border: 1px solid rgba(0, 0, 0, 0.35);"></span>
                                 </td>
                                 <td class="small" style="white-space: normal;"><?= __('screens.map.legend_barbarian') ?>
                                 </td>
-                                <td
-                                    style="padding: 0px; width: 15px; min-width: 15px; height: 15px; background-color: rgb(130, 60, 10);">&nbsp;
+                                <td class="legend-swatch"
+                                    style="padding: 0px; width: 15px; min-width: 15px; height: 15px; text-align: center; vertical-align: middle;">
+                                    <span
+                                        style="display: inline-block; width: 15px; height: 15px; box-sizing: border-box; vertical-align: middle; background-color: rgb(130, 60, 10); border: 1px solid rgba(0, 0, 0, 0.35);"></span>
                                 </td>
                                 <td class="small" style="white-space: normal;"><?= __('screens.map.legend_other') ?>
                                 </td>
                             </tr>
                             <tr class="nowrap">
                                 <td class="small"></td>
-                                <td
-                                    style="padding: 0px; width: 15px; min-width: 15px; height: 15px; background-color: rgb(0, 0, 0);">&nbsp;
+                                <td class="legend-swatch"
+                                    style="padding: 0px; width: 15px; min-width: 15px; height: 15px; text-align: center; vertical-align: middle;">
+                                    <span
+                                        style="display: inline-block; width: 15px; height: 15px; box-sizing: border-box; vertical-align: middle; background-color: rgb(0, 0, 0); border: 1px solid rgba(0, 0, 0, 0.35);"></span>
                                 </td>
                                 <td class="small" style="white-space: normal;"><?= __('screens.map.legend_sleep') ?></td>
                                 <td
@@ -283,17 +295,23 @@
                             </tr>
                             <tr class="nowrap">
                                 <td class="small" valign="top"><?= __('screens.map.legend_tribe') ?></td>
-                                <td
-                                    style="padding: 0px; width: 15px; min-width: 15px; height: 15px; background-color: rgb(0, 160, 244);">&nbsp;
+                                <td class="legend-swatch"
+                                    style="padding: 0px; width: 15px; min-width: 15px; height: 15px; text-align: center; vertical-align: middle;">
+                                    <span
+                                        style="display: inline-block; width: 15px; height: 15px; box-sizing: border-box; vertical-align: middle; background-color: rgb(0, 160, 244); border: 1px solid rgba(0, 0, 0, 0.35);"></span>
                                 </td>
                                 <td class="small" style="white-space: normal;"><?= __('screens.map.legend_allied') ?>
                                 </td>
-                                <td
-                                    style="padding: 0px; width: 15px; min-width: 15px; height: 15px; background-color: rgb(128, 0, 128);">&nbsp;
+                                <td class="legend-swatch"
+                                    style="padding: 0px; width: 15px; min-width: 15px; height: 15px; text-align: center; vertical-align: middle;">
+                                    <span
+                                        style="display: inline-block; width: 15px; height: 15px; box-sizing: border-box; vertical-align: middle; background-color: rgb(128, 0, 128); border: 1px solid rgba(0, 0, 0, 0.35);"></span>
                                 </td>
                                 <td class="small" style="white-space: normal;"><?= __('screens.map.legend_nap') ?></td>
-                                <td
-                                    style="padding: 0px; width: 15px; min-width: 15px; height: 15px; background-color: rgb(244, 0, 0);">&nbsp;
+                                <td class="legend-swatch"
+                                    style="padding: 0px; width: 15px; min-width: 15px; height: 15px; text-align: center; vertical-align: middle;">
+                                    <span
+                                        style="display: inline-block; width: 15px; height: 15px; box-sizing: border-box; vertical-align: middle; background-color: rgb(244, 0, 0); border: 1px solid rgba(0, 0, 0, 0.35);"></span>
                                 </td>
                                                                     <td class="small" style="white-space: normal;"><?= __('screens.map.legend_enemies') ?>
                                 </td>

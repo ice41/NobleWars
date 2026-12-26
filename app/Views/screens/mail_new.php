@@ -3,6 +3,8 @@
 $village = $village ?? ['id' => (int) ($_GET['village'] ?? 1)];
 $user = $user ?? [];
 $hkey = $hkey ?? ($session['hkey'] ?? '');
+$preview = $preview ?? false;
+$preview_message = $preview_message ?? '';
 ?><?php if ($preview): ?>
     <div class="mail-preview-box">
         <h3><?= __('screens.mail.preview_title') ?></h3>
@@ -43,6 +45,38 @@ $hkey = $hkey ?? ($session['hkey'] ?? '');
                         </div>
                     </td>
                 </tr>
+
+                <tr>
+                    <td>
+                        <?= __('screens.mail.subject') ?>
+                    </td>
+                    <td>
+                        <input name="subject" tabindex="2" size="50"
+                            value="<?= htmlspecialchars($inputs['subject'] ?? '') ?>" type="text">
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <!-- BBCode Toolbar -->
+                        <?php 
+                        $textareaId = 'message';
+                        include __DIR__ . '/../components/bbcode_toolbar.php'; 
+                        ?>
+
+                        <!-- Message Textarea -->
+                        <textarea id="message" name="text" tabindex="3" rows="20" cols="60"
+                             class="w-100 mt-10"><?= htmlspecialchars($inputs['text'] ?? '') ?></textarea>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2"  class="text-center" style="padding: 15px;">
+                        <input type="submit" name="send" value="<?= __('screens.mail.send_button') ?>" class="btn" tabindex="4">
+                        <input type="submit" name="preview" value="<?= __('screens.mail.preview_button') ?>" class="btn" tabindex="5">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </form>
 
                 <!-- Tribe Modal -->
                 <div id="tribe-modal" class="ui-draggable-handle"
@@ -163,37 +197,7 @@ $hkey = $hkey ?? ($session['hkey'] ?? '');
                     });
                 </script>
 
-                <tr>
-                    <td>
-                        <?= __('screens.mail.subject') ?>
-                    </td>
-                    <td>
-                        <input name="subject" tabindex="2" size="50"
-                            value="<?= htmlspecialchars($inputs['subject'] ?? '') ?>" type="text">
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">
-                        <!-- BBCode Toolbar -->
-                        <?php 
-                        $textareaId = 'message';
-                        include __DIR__ . '/../components/bbcode_toolbar.php'; 
-                        ?>
 
-                        <!-- Message Textarea -->
-                        <textarea id="message" name="text" tabindex="3" rows="20" cols="60"
-                             class="w-100 mt-10"><?= htmlspecialchars($inputs['text'] ?? '') ?></textarea>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2"  class="text-center" style="padding: 15px;">
-                        <input type="submit" name="send" value="<?= __('screens.mail.send_button') ?>" class="btn" tabindex="4">
-                        <input type="submit" name="preview" value="<?= __('screens.mail.preview_button') ?>" class="btn" tabindex="5">
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </form>
 </div>
 
 <?php if (isset($conversation) && !empty($conversation)): ?>

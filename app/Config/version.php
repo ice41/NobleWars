@@ -13,4 +13,4 @@
  *
  * Formato recomendado: a própria tag da release (ex.: 'Alpha 1.8.6.7').
  */
-return 'Alpha 1.9';
+return 'Alpha 1.9.1';

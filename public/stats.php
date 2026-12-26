@@ -11,8 +11,7 @@ ini_set('display_errors', '0');
 
 require_once __DIR__ . '/../app/bootstrap_public.php';
 
-// Direct Require (Autoloader bypass for stability)
-require_once __DIR__ . '/../app/Controllers/Screens/StatisticsScreen.php';
+// A classe StatisticsScreen vem do core (autoloader do CoreFetcher).
 
 // A sessao ja foi iniciada por bootstrap_public.php, com cookie HttpOnly/SameSite.
 $world = get_active_world();
@@ -46,8 +45,9 @@ try {
     $controller = new StatisticsScreen($world);
     echo $controller->render();
 } catch (Exception $e) {
-    // Load translation helpers
-    require_once(__DIR__ . '/../app/Helpers/language_helper.php');
-    init_locale();
+    // language_helper.php ja foi carregado por bootstrap_public.php
+    if (function_exists('init_locale')) {
+        init_locale();
+    }
     die(__('stats.config_load_error') . ': ' . $e->getMessage());
 }

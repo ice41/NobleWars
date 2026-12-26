@@ -22,7 +22,7 @@ if (!is_file(__DIR__ . '/../app/Config/Worlds/' . $world . '.php')) {
 
 // Mapeamento de screens permitidos para acesso de convidado
 if ($screen === 'ranking' || $screen === 'hall_of_fame') {
-    require_once __DIR__ . '/../app/Controllers/Screens/HallOfFameScreen.php';
+    // As classes do core vem pelo autoloader do CoreFetcher.
     try {
         $controller = new \App\Controllers\Screens\HallOfFameScreen($world);
         echo $controller->render();
@@ -30,7 +30,6 @@ if ($screen === 'ranking' || $screen === 'hall_of_fame') {
         die(__('stats.config_load_error') . ': ' . $e->getMessage());
     }
 } elseif ($screen === 'info_player' || $screen === 'info_ally') {
-    require_once __DIR__ . '/../app/Controllers/Screens/GuestInfoScreen.php';
     try {
         $controller = new \App\Controllers\Screens\GuestInfoScreen($world);
         echo $controller->render($screen, (int)($_GET['id'] ?? 0));
@@ -38,7 +37,6 @@ if ($screen === 'ranking' || $screen === 'hall_of_fame') {
         die(__('stats.config_load_error') . ': ' . $e->getMessage());
     }
 } elseif ($screen === 'statisics' || $screen === 'stats') {
-    require_once __DIR__ . '/../app/Controllers/Screens/StatisticsScreen.php';
     try {
         $controller = new \App\Controllers\Screens\StatisticsScreen($world);
         echo $controller->render();
@@ -47,7 +45,6 @@ if ($screen === 'ranking' || $screen === 'hall_of_fame') {
     }
 } else {
     // Redireciona para o Hall da Fama por padrão se a tela não for reconhecida
-    require_once __DIR__ . '/../app/Controllers/Screens/HallOfFameScreen.php';
     try {
         $controller = new \App\Controllers\Screens\HallOfFameScreen($world);
         echo $controller->render();

@@ -10,8 +10,8 @@ ini_set('display_errors', 0);
 
 require_once __DIR__ . '/../app/bootstrap_public.php';
 
-// Autoloader manual para garantir carregamento
-require_once __DIR__ . '/../app/Controllers/Screens/HallOfFameScreen.php';
+// A classe HallOfFameScreen vem do core (autoloader do CoreFetcher).
+// Nao requerer o ficheiro diretamente: no host o core nao esta em app/Controllers.
 
 $world = $_GET['world'] ?? '1';
 if (!is_string($world) || !preg_match('/^[a-zA-Z0-9_-]{1,32}$/', $world)) {

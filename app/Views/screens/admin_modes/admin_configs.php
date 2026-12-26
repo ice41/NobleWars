@@ -47,6 +47,7 @@ $adminBaseUrl = $is_standalone_admin ? 'admin.php?action=dashboard' : 'game.php?
 <!-- ==================================== -->
 <?php if ($tab === 'world'): ?>
     <form action="<?= $adminBaseUrl ?>&mode=configs&tab=world" method="post">
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
         <div class="admin-card">
             <h3><i class="fas fa-tachometer-alt"></i> <?= __('admin.configs.speed') ?></h3>
             <table class="vis" width="100%">
@@ -361,8 +362,8 @@ $adminBaseUrl = $is_standalone_admin ? 'admin.php?action=dashboard' : 'game.php?
                         <td><strong><?= $bonusConfig['day'] ?></strong></td>
                         <td><?= $bonusConfig['chest_type'] === 'golden' ? __('admin.bonus.chest_golden') : __('admin.bonus.chest_normal') ?></td>
                         <td><?= ucfirst($bonusConfig['reward_type']) ?></td>
-                        <td><?= htmlspecialchars($bonusConfig['description']) ?></td>
-                        <td><small><?= htmlspecialchars($bonusConfig['reward_data']) ?></small></td>
+                        <td><?= htmlspecialchars((string)($bonusConfig['description'] ?? '')) ?></td>
+                        <td><small><?= htmlspecialchars((string)($bonusConfig['reward_data'] ?? '')) ?></small></td>
                         <td>
                             <button class="btn" style="background: #ff9800; border-color: #e65100; color: white;" onclick="editBonus(<?= htmlspecialchars(json_encode($bonusConfig)) ?>)">
                                 <i class="fas fa-edit"></i> <?= __('admin.bonus.btn_edit') ?>
