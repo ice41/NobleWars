@@ -178,6 +178,23 @@ if (!function_exists('get_item_image')) {
         line-height: 1;
     }
 
+    .item-new-tag {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        background: #c0392b;
+        color: #fff;
+        font-size: 9px;
+        font-weight: bold;
+        padding: 1px 4px;
+        border-radius: 3px;
+        border: 1px solid #fff;
+        line-height: 1.1;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        z-index: 1;
+    }
+
     /* Preview content */
     .preview-placeholder {
         color: #8b7550;
@@ -380,6 +397,31 @@ if (!function_exists('get_item_image')) {
             <?php else: ?>
                 <div class="item-grid">
                     <?php foreach ($inventory_items as $index => $item): ?>
+                        <?php
+                            // Tag "Novo": usa is_new da linha; com core antigo consulta a BD.
+                            $isNewItem = !empty($item['is_new']);
+                            if (!array_key_exists('is_new', $item)) {
+                                try {
+                                    $invCheckDb = $db ?? null;
+                                    if (!$invCheckDb && isset($config['db_name'])) {
+                                        $invCheckDb = \App\Core\Database::getInstance($config['db_name'], $config['db_host'] ?? null, $config['db_user'] ?? null, $config['db_pw'] ?? null);
+                                    }
+                                    if ($invCheckDb) {
+                                        $invIds = array_map('intval', $item['inventory_ids'] ?? [$item['inventory_id']]);
+                                        if (!empty($invIds)) {
+                                            $invPh = implode(',', array_fill(0, count($invIds), '?'));
+                                            $invNewRow = $invCheckDb->fetch(
+                                                "SELECT COUNT(*) as cnt FROM player_inventory WHERE id IN ($invPh) AND is_new = 1",
+                                                $invIds
+                                            );
+                                            $isNewItem = ((int) ($invNewRow['cnt'] ?? 0)) > 0;
+                                        }
+                                    }
+                                } catch (\Exception $e) {
+                                    $isNewItem = false;
+                                }
+                            }
+                        ?>
                         <div class="item-cell" id="item-cell-<?= $item['inventory_id'] ?>"
                             <?php 
                                 $translatedItem = $item;
@@ -387,6 +429,7 @@ if (!function_exists('get_item_image')) {
                                 $translatedItem['description'] = __('items.item_' . $item['item_id'] . '_desc', $item['description']);
                             ?>
                              onclick="selectItem(<?= htmlspecialchars(json_encode($translatedItem)) ?>, '<?= get_item_image($item) ?>')">
+                            <?php if ($isNewItem): ?><span class="item-new-tag">Novo</span><?php endif; ?>
                             <?php $itemName = __('items.item_' . $item['item_id'] . '_name', $item['name']); ?>
                             <img src="<?= get_item_image($item) ?>" alt="<?= htmlspecialchars($itemName) ?>" />
                             <div class="item-badge">x<?= $item['total_quantity'] ?></div>

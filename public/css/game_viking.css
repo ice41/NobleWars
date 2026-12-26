@@ -4190,3 +4190,10 @@ body.theme-viking {
     background: none !important;
     border: none !important;
 }
+.theme-viking .map-screen table.padding2[width="1"] td.legend-swatch {
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    vertical-align: middle !important;
+}

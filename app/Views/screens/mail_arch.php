@@ -246,7 +246,8 @@ $hkey = $hkey ?? ($session['hkey'] ?? '');
                                 $isSent = ($msg['from_id'] === $user['id']);
                                 $bubbleClass = $isSent ? 'sent' : 'received';
                             ?>
-                            <div class="chat-bubble-wrapper <?= $bubbleClass ?>">
+                            <?php $msgKey = (string) ($msg['time'] ?? '') . '_' . md5((string) ($msg['text'] ?? '')); ?>
+                            <div class="chat-bubble-wrapper <?= $bubbleClass ?>" data-key="<?= htmlspecialchars($msgKey) ?>">
                                 <?php if (!$isSent): ?>
                                     <span class="chat-bubble-sender"><?= htmlspecialchars($msg['from_username']) ?></span>
                                 <?php endif; ?>
@@ -266,12 +267,14 @@ $hkey = $hkey ?? ($session['hkey'] ?? '');
                             </div>
                         <?php endforeach; ?>
                     </div>
+                    <div class="chat-typing" id="chatTyping" aria-live="polite" style="display:none;"></div>
                 </div>
 
                 <!-- Inline Reply Area -->
                 <?php if ($other_user_id !== -1): ?>
                     <div class="mail-reply-box">
                         <form action="game.php?village=<?= $village['id'] ?>&screen=mail&mode=new&reply=<?= $mail['id'] ?>&h=<?= $hkey ?>" method="post" id="chatReplyForm">
+                            <input type="hidden" name="reply_mode" value="<?= htmlspecialchars($mode ?? 'arch') ?>">
                             <input type="hidden" name="to" value="<?= htmlspecialchars($other_username) ?>">
                             <input type="hidden" name="subject" value="<?= htmlspecialchars($reply_subject) ?>">
                             
@@ -292,6 +295,7 @@ $hkey = $hkey ?? ($session['hkey'] ?? '');
                     </div>
                 <?php endif; ?>
             </div>
+            <?php include __DIR__ . '/../components/mail_chat_live.php'; ?>
 
             <script type="text/javascript">
                 $(document).ready(function() {

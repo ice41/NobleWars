@@ -96,6 +96,7 @@ $threadUrl = $baseUrl . '&thread_id=' . $thread['id'];
                 <td  style="padding:6px;">
 
                     <!-- BBCode toolbar (shared component) -->
+                    <?php $textareaId = 'reply_content'; ?>
                     <?php include __DIR__ . '/../components/bbcode_toolbar.php'; ?>
 
                     <textarea id="reply_content" name="content" rows="8"

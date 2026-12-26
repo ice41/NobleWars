@@ -421,7 +421,7 @@ body.theme-nped {
 .theme-nped .icon.header.new_mail,
 .theme-nped .icon.header.new_post {
   animation: glowPulse 2s infinite ease-in-out !important;
-  border-radius: 50% !important;
+  border-radius: 0 !important;
   filter: drop-shadow(0 0 4px var(--accent-danger)) !important;
 }
 
@@ -873,6 +873,16 @@ body.theme-nped {
 }
 .theme-nped .screen-profile a:not(.btn) { color: var(--accent-secondary) !important; }
 .theme-nped .screen-profile a:not(.btn):hover { color: var(--accent-primary) !important; }
+/* Awards privacy settings box: inline light background with forced light text; use the dark panel instead */
+.theme-nped .screen-profile div[style*="background-color: #f0e6c2"],
+.theme-nped .screen-profile div[style*="background-color:#f0e6c2"],
+.theme-nped .screen-profile div[style*="background-color: #F0E6C2"],
+.theme-nped .screen-profile div[style*="background-color:#F0E6C2"] {
+  background-color: var(--bg-panel) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md) !important;
+  color: var(--text-primary) !important;
+}
 
 .theme-nped .screen-profile td[id="content_value"] > div:not(.error):not(.success),
 .theme-nped .screen-profile td[valign="top"] > div:first-of-type {
@@ -1046,6 +1056,16 @@ body.theme-nped {
 .theme-nped .screen-premium div[style*="background-color: #fceec4"] *:not(button):not(.btn):not(select):not(option) {
   color: var(--text-primary) !important;
 }
+/* Auto-renew info boxes use an inline light background; match the dark theme so the text stays readable */
+.theme-nped .screen-premium .premium-card div[style*="background: #E7F3FF"],
+.theme-nped .screen-premium .premium-card div[style*="background:#E7F3FF"],
+.theme-nped .screen-premium .premium-card div[style*="background: #e7f3ff"],
+.theme-nped .screen-premium .premium-card div[style*="background:#e7f3ff"] {
+  background-color: rgba(33, 150, 243, 0.12) !important;
+  border: 1px solid rgba(33, 150, 243, 0.5) !important;
+  border-radius: var(--radius-sm) !important;
+  color: var(--text-primary) !important;
+}
 .theme-nped .screen-premium .premium-card a:not(.btn),
 .theme-nped .screen-premium .premium-package a:not(.btn),
 .theme-nped .screen-premium .payment-section a:not(.btn) {
@@ -1093,6 +1113,16 @@ body.theme-nped {
 .theme-nped .theme-nped .screen-settings table.vis,
 .theme-nped .theme-nped .screen-settings .vis {
   overflow: visible !important;
+}
+.theme-nped .screen-settings p,
+.theme-nped .screen-settings p b,
+.theme-nped .screen-settings p strong,
+.theme-nped .screen-settings b,
+.theme-nped .screen-settings strong,
+.theme-nped .screen-settings li,
+.theme-nped .screen-settings small,
+.theme-nped .screen-settings .description {
+  color: var(--text-primary) !important;
 }
 .theme-nped .language-selector,
 .theme-nped .theme-selector {
@@ -4289,4 +4319,12 @@ body.theme-nped a:hover { color: var(--accent-gold) !important; }
         margin: 5px auto !important;
         border-radius: 12px !important;
     }
+}
+
+.theme-nped .map-screen table.padding2[width="1"] td.legend-swatch {
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    vertical-align: middle !important;
 }

@@ -16,6 +16,7 @@ $hkey = $hkey ?? ($session['hkey'] ?? '');
 
 <form method="post"
     action="game.php?village=<?= $village['id'] ?>&screen=settings&mode=account&action=change_language&h=<?= $hkey ?>">
+    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
     <table class="vis">
         <tbody>
             <tr>
@@ -80,6 +81,7 @@ $hkey = $hkey ?? ($session['hkey'] ?? '');
 
 <form method="post"
     action="game.php?village=<?= $village['id'] ?>&screen=settings&mode=account&action=change_theme&h=<?= $hkey ?>">
+    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
     <table class="vis">
         <tbody>
             <tr>

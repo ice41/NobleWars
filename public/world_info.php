@@ -29,6 +29,9 @@ if (is_dir($worldsDir)) {
             continue;
         }
 
+        if (function_exists('opcache_invalidate')) {
+            @opcache_invalidate($file, true);
+        }
         $worldConfig = @include $file;
         if (!is_array($worldConfig)) {
             continue;

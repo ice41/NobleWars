@@ -5,6 +5,22 @@
     <div  class="text-red" style="font-size:large;"><?= $error ?></div>
 <?php endif; ?>
 
+<?php
+if (!isset($mail_unread)) {
+    $mail_unread = 0;
+    try {
+        if (isset($db) && is_object($db) && method_exists($db, 'fetch')) {
+            $mailUnreadRow = $db->fetch(
+                "SELECT COUNT(*) as cnt FROM mail_in WHERE to_id = ? AND is_archived = 0 AND is_read = 0",
+                [$user['id'] ?? 0]
+            );
+            $mail_unread = (int) ($mailUnreadRow['cnt'] ?? 0);
+        }
+    } catch (\Exception $e) {
+        error_log("Error counting unread mail (view): " . $e->getMessage());
+    }
+}
+?>
 <table>
     <tr>
         <td valign="top">
@@ -13,7 +29,7 @@
                     <tr>
                         <td class="<?= $mode === $f_mode ? 'selected' : '' ?>" width="120">
                             <a
-                                href="game.php?village=<?= $village['id'] ?>&screen=mail&mode=<?= $f_mode ?>"><?= $f_name ?></a>
+                                href="game.php?village=<?= $village['id'] ?>&screen=mail&mode=<?= $f_mode ?>"><?= $f_name ?><?php if ($f_mode === 'in' && (int) ($mail_unread ?? 0) > 0): ?><span class="report-unread"> (<?= (int) $mail_unread ?>)</span><?php endif; ?></a>
                         </td>
                     </tr>
                 <?php endforeach; ?>

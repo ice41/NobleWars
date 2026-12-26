@@ -125,6 +125,7 @@ $activeSectionId = $section['id'] ?? 0;
         <!-- BBCode Toolbar (shared component) -->
         <tr>
             <td colspan="2">
+                <?php $textareaId = 'poll_content_area'; ?>
                 <?php include __DIR__ . '/../components/bbcode_toolbar.php'; ?>
             </td>
         </tr>

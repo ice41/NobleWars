@@ -537,7 +537,7 @@ body.theme-modern {
 .theme-modern .icon.header.new_mail,
 .theme-modern .icon.header.new_post {
     animation: glowPulse 1.8s infinite ease-in-out !important;
-    border-radius: 10% !important;
+    border-radius: 0 !important;
     filter: drop-shadow(0 0 4px #ef5350) !important;
 }
 
@@ -958,6 +958,14 @@ body.theme-modern {
     padding: 0 !important;
 }
 
+.theme-modern .map-screen table.padding2[width="1"] td.legend-swatch {
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    vertical-align: middle !important;
+}
+
 .theme-modern .map-screen td.small {
     color: var(--parchment-text) !important;
     font-size: 11px !important;
@@ -1046,6 +1054,23 @@ body.theme-modern {
 /* ============================================
    REPORTS VIEW FIXES
    ============================================ */
+/* Report content column with the same width as classic (~688px) */
+.theme-modern .screen-report > table {
+    width: auto !important;
+}
+.theme-modern .screen-report.report-view > table:not(#attack_luck):not(.luck):not(.vis) {
+    width: auto !important;
+    max-width: none !important;
+}
+.theme-modern .screen-report > table > tbody > tr > td:last-child {
+    width: 688px !important;
+}
+/* Allow inner report tables to shrink to the classic column width */
+.theme-modern .report-view table.vis,
+.theme-modern .report-view table:not(#attack_luck):not(.luck):not(.vis) table:not(#attack_luck):not(.luck):not(.vis) {
+    table-layout: fixed !important;
+}
+
 /* Ensure the text and titles in report view have proper contrast and set box-sizing reset */
 .theme-modern .report-view {
     color: var(--parchment-text) !important;
@@ -1059,7 +1084,7 @@ body.theme-modern {
 }
 
 .theme-modern .report-view>div {
-    max-width: 820px !important;
+    max-width: 682px !important;
     width: 100% !important;
     background: #fdf6e2 !important;
     /* warmer parchment color */
@@ -3851,6 +3876,11 @@ body.theme-modern {
 
 .account-manager-btn {
     background-image: url('/graphic/new/account_manager.webp') !important;
+}
+.theme-modern .topbar a.manager_icon.manager-inactive {
+    filter: grayscale(1) !important;
+    opacity: 0.35 !important;
+    cursor: default !important;
 }
 
 .popup-title {

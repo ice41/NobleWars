@@ -37,7 +37,7 @@ if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
-require_once __DIR__ . '/../app/Helpers/WorldVoteHelper.php';
+// WorldVoteHelper vem do core (autoloader do CoreFetcher).
 $voteHelper = new \App\Helpers\WorldVoteHelper();
 
 $flash = $_SESSION['vote_flash'] ?? null;

@@ -13,7 +13,7 @@ $hkey = $hkey ?? ($session['hkey'] ?? '');
 $attack_res_error = false;
 if (($user['ally'] ?? '-1') !== '-1') {
     $counts = $db->fetch(
-        "SELECT COUNT(id) as count FROM rezerwacje WHERE do_wioski = ? AND od_plemienia = ? AND od_gracza != ?",
+        "SELECT COUNT(id) as count FROM reservations WHERE do_wioski = ? AND od_plemienia = ? AND od_gracza != ?",
         [$info_village['id'], $user['ally'], $user['id']]
     );
     $attack_res_error = ($counts['count'] ?? 0) > 0;
