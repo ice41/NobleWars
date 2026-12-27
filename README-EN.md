@@ -56,6 +56,8 @@
   <br />
   <img src="https://i.imgur.com/Rr6WEbm.jpeg" alt="preview">
   <img src="https://i.imgur.com/n7fz4Qs.png" alt="preview">
+  <img src="https://i.imgur.com/wwYWjxg_d.webp?maxwidth=760&fidelity=grand" alt="preview">
+  <img src="https://i.imgur.com/sbjAwuA.png" alt="preview">
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 
