@@ -56,7 +56,8 @@
 - **Ice41 é o criador e mentor deste motor**.
 - **Este repositório é open-source, mas com os ficheiros principais encriptados. Este é o resultado de um ano de trabalho dedicado. Quem desejar acesso total e completo aos ficheiros para fins comerciais ou de desenvolvimento, pode adquirir a licença correspondente, contribuindo assim para o suporte do desenvolvedor e para futuros projetos semelhantes. Agradecemos a compreensão.**
   <br />
-  <img src="https://i.imgur.com/Rr6WEbm.jpeg" alt="preview">
+  <img src="https://i.imgur.com/wwYWjxg_d.webp?maxwidth=760&fidelity=grand" alt="preview">
+  <img src="https://i.imgur.com/sbjAwuA.png" alt="preview">
   <img src="https://i.imgur.com/n7fz4Qs.png" alt="preview">
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
