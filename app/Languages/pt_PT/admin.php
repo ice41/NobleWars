@@ -270,7 +270,9 @@ return [
         'placeholder_section' => 'Ex: §1',
         'placeholder_title' => 'Ex: Informação Geral',
         'placeholder_content' => 'Conteúdo da regra...',
-        'btn_add' => 'Adicionar Regra'
+        'btn_add' => 'Adicionar Regra',
+        'language' => 'Idioma:',
+        'save_error' => 'Não foi possível gravar o ficheiro de regras. Verifique as permissões de escrita em app/Languages/.'
     ],
     'reset' => [
         'title' => 'Encerramento de Mundo',

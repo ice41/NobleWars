@@ -3,7 +3,7 @@ require (__DIR__ . '/../../app/Config/database.php');
 require (__DIR__ . '/../../app/Config/mail.php');
 
 //Engine version:
-$conf['version'] = '1.9.1'; 
+$conf['version'] = '1.9.2'; 
 // Fonte de verdade da versão: ficheiro carimbado automaticamente a cada
 // build/release. Se existir, sobrepõe-se ao valor por omissão acima.
 $_nw_version_file = __DIR__ . '/../../app/Config/version.php';

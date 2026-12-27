@@ -2267,6 +2267,44 @@ if ($expires !== false && $expires > $now) {
         clearPremiumWarning();
     }
 
+    function premiumNotify(msg, ok, delay) {
+        if (typeof UI !== 'undefined' && typeof UI.InfoMessage === 'function') {
+            if (ok) {
+                UI.SuccessMessage(msg, delay || 5000);
+            } else {
+                UI.ErrorMessage(msg, delay || 7000);
+            }
+            return;
+        }
+        if (window.nwMessage && window.nwMessage(msg, !!ok, delay)) { return; }
+        if (ok) { showPremiumWarning(msg); } else { alert(msg); }
+    }
+
+    function premiumPost(url, body) {
+        var token = (typeof csrf_token !== 'undefined' && csrf_token) ? csrf_token : '';
+        if (token && body.indexOf('csrf_token=') === -1) {
+            body += '&csrf_token=' + encodeURIComponent(token);
+        }
+        return fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRF-Token': token
+            },
+            body: body
+        }).then(function (r) {
+            return r.text().then(function (text) {
+                var data;
+                try { data = JSON.parse(text); } catch (e) {
+                    if (r.status === 403) { throw new Error('Sessao expirada ou pedido recusado. Atualiza a pagina (F5) e tenta novamente.'); }
+                    throw new Error('Resposta invalida do servidor (HTTP ' + r.status + ').');
+                }
+                if (!r.ok && data && !data.error) { data.error = 'Erro HTTP ' + r.status; }
+                return data;
+            });
+        });
+    }
+
     function closePremiumModal() {
         document.getElementById('premiumPurchaseModal').style.display = 'none';
         document.body.style.overflow = 'auto';
@@ -2356,13 +2394,8 @@ if ($expires !== false && $expires > $now) {
 
                 // Step 1: Create order on server
                 createOrder: function () {
-                    return fetch('game.php?village=<?= $village['id'] ?>&screen=paypal', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                        body: `action=create_order&package=${selectedPackage}`
-                    })
-                        .then(r => r.json())
-                        .then(data => {
+                    return premiumPost('game.php?village=<?= $village['id'] ?>&screen=paypal', 'action=create_order&package=' + selectedPackage)
+                        .then(function (data) {
                             if (data.error) throw new Error(data.error);
                             return data.id;
                         });
@@ -2370,20 +2403,18 @@ if ($expires !== false && $expires > $now) {
 
                 // Step 2: Capture after user approves on PayPal
                 onApprove: function (data) {
-                    return fetch('game.php?village=<?= $village['id'] ?>&screen=paypal', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                        body: `action=capture_order&order_id=${data.orderID}`
-                    })
-                        .then(r => r.json())
-                        .then(result => {
+                    return premiumPost('game.php?village=<?= $village['id'] ?>&screen=paypal', 'action=capture_order&order_id=' + encodeURIComponent(data.orderID))
+                        .then(function (result) {
                             if (result.success) {
                                 closePremiumModal();
-                                alert('✅ ' + result.message);
-                                window.location.reload();
+                                premiumNotify('✅ ' + result.message, true, 5000);
+                                setTimeout(function () { window.location.reload(); }, 1500);
                             } else {
-                                alert('❌ Erro: ' + (result.error || 'Pagamento não confirmado.'));
+                                premiumNotify('❌ Erro: ' + (result.error || 'Pagamento não confirmado.'), false);
                             }
+                        })
+                        .catch(function (err) {
+                            premiumNotify('❌ Erro: ' + (err && err.message ? err.message : 'Pagamento não confirmado.'), false);
                         });
                 },
 
@@ -2395,7 +2426,11 @@ if ($expires !== false && $expires > $now) {
 
                 onError: function (err) {
                     console.error('PayPal error:', err);
-                    alert('Erro no PayPal. Por favor, tenta novamente.');
+                    var detail = (err && err.message) ? err.message : '';
+                    if (detail && detail.indexOf('Falha') !== -1) {
+                        try { detail = JSON.parse(detail.replace(/^.*?\{/, '{')); detail = (detail.details && detail.details[0] && detail.details[0].description) || detail.message || detail.name || detail; } catch (e) { /* manter texto */ }
+                    }
+                    premiumNotify('Erro no PayPal. Por favor, tenta novamente.' + (detail ? ' (' + detail + ')' : ''), false, 8000);
                     document.querySelector('.payment-dropdown-premium').style.display = 'inline-block';
                     paypalContainer.style.display = 'none';
                 }
@@ -2455,12 +2490,7 @@ if ($expires !== false && $expires > $now) {
         payBtn.disabled = true;
         payBtn.textContent = 'A processar...';
 
-        fetch('game.php?village=<?= $village['id'] ?>&screen=paypal', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: `action=create_mbway_order&package=${selectedPackage}&phone=${phone}`
-        })
-            .then(r => r.json())
+        premiumPost('game.php?village=<?= $village['id'] ?>&screen=paypal', 'action=create_mbway_order&package=' + selectedPackage + '&phone=' + encodeURIComponent(phone))
             .then(data => {
                 payBtn.disabled = false;
                 payBtn.textContent = originalText;
@@ -2496,11 +2526,7 @@ if ($expires !== false && $expires > $now) {
             return;
         }
 
-        fetch('game.php?village=<?= $village['id'] ?>&screen=paypal', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: `action=cancel_mbway_order&order_id=${currentMbwayOrderId}`
-        })
+        premiumPost('game.php?village=<?= $village['id'] ?>&screen=paypal', 'action=cancel_mbway_order&order_id=' + encodeURIComponent(currentMbwayOrderId))
             .then(() => {
                 resetMbwayUI();
             })

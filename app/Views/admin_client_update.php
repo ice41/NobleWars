@@ -211,8 +211,8 @@ $adminNewgen = (($GLOBALS['conf']['index_theme'] ?? 'classic') === 'newgen');
             </div>
 
             <div class="actions">
-                <a class="btn btn-back" href="admin.php?action=dashboard">
-                    <i class="fas fa-arrow-left"></i> Voltar ao painel
+                <a class="btn btn-back" href="admin.php?action=home">
+                    <i class="fas fa-arrow-left"></i> Voltar ao painel geral
                 </a>
             </div>
 

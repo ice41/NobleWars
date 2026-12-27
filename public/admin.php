@@ -27,6 +27,9 @@ try {
         case 'logout':
             $controller->logout();
             break;
+        case 'home':
+            $controller->home();
+            break;
         case 'select_world':
             $controller->selectWorld();
             break;

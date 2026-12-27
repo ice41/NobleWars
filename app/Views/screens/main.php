@@ -204,7 +204,30 @@ $suffix = get_building_suffix($lvl, $max);
     <?php endif; ?>
 
     <?php if (!empty($error)): ?>
-        <font class="error"><?= $error ?></font>
+        <script>
+            (function () {
+                var msg = <?= json_encode((string) $error, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?>;
+                function showError() {
+                    if (window.UI && typeof UI.ErrorMessage === 'function') {
+                        UI.ErrorMessage(msg.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), 5000);
+                    } else {
+                        var box = document.createElement('div');
+                        box.className = 'autoHideBox error';
+                        var p = document.createElement('p');
+                        p.textContent = msg;
+                        box.appendChild(p);
+                        box.addEventListener('click', function () { box.remove(); });
+                        document.body.appendChild(box);
+                        setTimeout(function () { box.remove(); }, 5000);
+                    }
+                }
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', showError);
+                } else {
+                    showError();
+                }
+            })();
+        </script>
     <?php endif; ?>
 
     <style>
@@ -566,7 +589,30 @@ $suffix = get_building_suffix($lvl, $max);
     <?php endif; ?>
 
     <?php if (!empty($error)): ?>
-        <font class="error"><?= $error ?></font>
+        <script>
+            (function () {
+                var msg = <?= json_encode((string) $error, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?>;
+                function showError() {
+                    if (window.UI && typeof UI.ErrorMessage === 'function') {
+                        UI.ErrorMessage(msg.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), 5000);
+                    } else {
+                        var box = document.createElement('div');
+                        box.className = 'autoHideBox error';
+                        var p = document.createElement('p');
+                        p.textContent = msg;
+                        box.appendChild(p);
+                        box.addEventListener('click', function () { box.remove(); });
+                        document.body.appendChild(box);
+                        setTimeout(function () { box.remove(); }, 5000);
+                    }
+                }
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', showError);
+                } else {
+                    showError();
+                }
+            })();
+        </script>
     <?php endif; ?>
 
     <form name="burzenie"

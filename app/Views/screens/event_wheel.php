@@ -217,9 +217,10 @@ $chicken_buttons = [
     }
 
     function wheelShowMsg(msg, ok) {
+        if (!msg) { return; }
+        if (window.nwMessage && window.nwMessage(msg, ok, 5000)) { return; }
         var $box = $('#wheel-ajax-msg');
         if (!$box.length) { return; }
-        if (!msg) { $box.hide().text(''); return; }
         $box.toggleClass('err', !ok).text(msg).show();
     }
 

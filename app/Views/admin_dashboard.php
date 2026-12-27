@@ -25,9 +25,17 @@
                 <?= htmlspecialchars($_SESSION['admin_current_world'] ?? '') ?>
             </div>
 
+            <a href="admin.php?action=home" class="admin-nav-item">
+                <i class="fas fa-globe"></i> Painel Geral (Global)
+            </a>
+
+            <a href="admin.php?action=global_settings" class="admin-nav-item">
+                <i class="fas fa-cog"></i> Configurações Globais
+            </a>
+
             <a href="admin.php?action=dashboard&mode=index"
                 class="admin-nav-item <?= ($_GET['mode'] ?? 'index') === 'index' ? 'active' : '' ?>">
-                <i class="fas fa-tachometer-alt"></i> <?= __('admin.menu.dashboard') ?>
+                <i class="fas fa-tachometer-alt"></i> <?= __('admin.menu.dashboard') ?> do Mundo
             </a>
 
             <a href="admin.php?action=dashboard&mode=avisos"
@@ -35,10 +43,6 @@
                 <i class="fas fa-bullhorn"></i> <?= __('admin.menu.announcements') ?>
             </a>
 
-            <a href="admin.php?action=dashboard&mode=rules"
-                class="admin-nav-item <?= ($_GET['mode'] ?? '') === 'rules' ? 'active' : '' ?>">
-                <i class="fas fa-balance-scale"></i> <?= __('admin.menu.rules') ?>
-            </a>
 
             <a href="admin.php?action=dashboard&mode=jogadores"
                 class="admin-nav-item <?= ($_GET['mode'] ?? '') === 'jogadores' ? 'active' : '' ?>">
@@ -62,7 +66,7 @@
 
             <a href="admin.php?action=dashboard&mode=mail"
                 class="admin-nav-item <?= ($_GET['mode'] ?? '') === 'mail' ? 'active' : '' ?>">
-                <i class="fas fa-envelope"></i> <?= __('admin.menu.tickets') ?>
+                <i class="fas fa-headset"></i> <?= __('admin.menu.tickets') ?> (Globais)
             </a>
 
             <?php

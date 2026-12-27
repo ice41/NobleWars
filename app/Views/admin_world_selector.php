@@ -216,6 +216,10 @@
             <?= __('admin.world_selector.welcome') ?>
             <strong><?= htmlspecialchars($_SESSION['admin_username'] ?? 'Admin') ?></strong>
         </div>
+        <a href="admin.php?action=home" class="logout-btn"
+            style="background: #4a331c; border: 1px solid #8b6c42;">
+            <i class="fas fa-globe"></i> Painel Geral (Global)
+        </a>
         <a href="admin.php?action=global_settings" class="logout-btn"
             style="background: #4a331c; border: 1px solid #8b6c42;">
             <i class="fas fa-cog"></i> Configurações Globais

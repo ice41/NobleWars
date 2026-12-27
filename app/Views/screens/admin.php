@@ -32,6 +32,12 @@ $current_mode = $_GET['mode'] ?? 'index';
             <i class="fas fa-bullhorn"></i> <?= __('admin.menu.announcements') ?>
         </a>
 
+        <?php if (!empty($_SESSION['admin_logged_in'])): ?>
+        <a href="admin.php?action=home" class="admin-nav-item">
+            <i class="fas fa-globe"></i> Painel Geral (Global)
+        </a>
+        <?php endif; ?>
+
         <a href="<?= $baseUrl ?>&mode=rules" class="admin-nav-item <?= $current_mode === 'rules' ? 'active' : '' ?>">
             <i class="fas fa-balance-scale"></i> <?= __('admin.menu.rules') ?>
         </a>

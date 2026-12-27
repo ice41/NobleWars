@@ -15,7 +15,9 @@ return [
     // -------------------------------------------------------------------------
     // MODO: 'sandbox' para testes | 'live' para pagamentos reais
     // -------------------------------------------------------------------------
-    'mode' => 'live',
+    // As credenciais abaixo sao de SANDBOX (testadas: live devolve 401).
+    // Muda para 'live' so depois de colocar credenciais LIVE validas.
+    'mode' => 'sandbox',
 
     // -------------------------------------------------------------------------
     // CREDENCIAIS SANDBOX (para testes - não cobram dinheiro real)

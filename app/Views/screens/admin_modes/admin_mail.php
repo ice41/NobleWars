@@ -78,9 +78,10 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                     <div>
                         <strong><?= __('admin.mail.player') ?></strong>
-                        <a href="game.php?village=<?= $village['id'] ?>&screen=info_player&id=<?= $viewTicket['user_id'] ?>">
-                            <?= htmlspecialchars($viewTicket['username']) ?>
-                        </a>
+                        <?= htmlspecialchars($viewTicket['username']) ?>
+                        <?php if (!empty($viewTicket['world'])): ?>
+                            <small style="color:#666;">(<?= htmlspecialchars($viewTicket['world']) ?>)</small>
+                        <?php endif; ?>
                     </div>
                     <div>
                         <?php if ($viewTicket['status'] === 'open'): ?>
@@ -140,11 +141,10 @@
                     <input type="hidden" name="ticket_id" value="<?= $viewTicket['id'] ?>">
                     <div style="background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 15px; margin-bottom: 15px;">
                         <h4><i class="fas fa-reply"></i> <?= __('admin.mail.reply_title') ?></h4>
-                        <?php 
-                        echo $this->view('components/bbcode_toolbar', [
-                            'textareaId' => 'reply_ticket_view',
-                            'prefix' => 'view_'
-                        ]);
+                        <?php
+                        $textareaId = 'reply_ticket_view';
+                        $prefix = 'view_';
+                        include dirname(dirname(__DIR__)) . '/components/bbcode_toolbar.php';
                         ?>
                         <textarea name="reply" id="reply_ticket_view" rows="5"
                             style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;"
@@ -196,10 +196,10 @@
                                 <?php endif; ?>
                                 <br>
                                 <small style="color: #666;">
-                                    <?= __('admin.mail.by') ?> <a
-                                        href="game.php?village=<?= $village['id'] ?>&screen=info_player&id=<?= $ticket['user_id'] ?>">
-                                        <?= htmlspecialchars($ticket['username']) ?>
-                                    </a> |
+                                    <?= __('admin.mail.by') ?> <?= htmlspecialchars($ticket['username']) ?>
+                                    <?php if (!empty($ticket['world'])): ?>
+                                        <span style="color:#8b5a2b;">(<?= htmlspecialchars($ticket['world']) ?>)</span>
+                                    <?php endif; ?> |
                                     <?= date('d/m/Y H:i', strtotime($ticket['created_at'])) ?>
                                 </small>
                             </div>
@@ -267,11 +267,10 @@
                         <form method="post"
                             action="<?= $adminBaseUrl ?>&mode=mail&filter=<?= $filter ?>">
                             <input type="hidden" name="ticket_id" value="<?= $ticket['id'] ?>">
-                            <?php 
-                            echo $this->view('components/bbcode_toolbar', [
-                                'textareaId' => 'reply_list_' . $ticket['id'],
-                                'prefix' => 'list_' . $ticket['id'] . '_'
-                            ]);
+                            <?php
+                            $textareaId = 'reply_list_' . $ticket['id'];
+                            $prefix = 'list_' . $ticket['id'] . '_';
+                            include dirname(dirname(__DIR__)) . '/components/bbcode_toolbar.php';
                             ?>
                             <textarea name="reply" id="reply_list_<?= $ticket['id'] ?>" rows="5" style="width: 100%; padding: 10px;" placeholder="<?= __('admin.mail.reply_placeholder') ?>"
                                 required></textarea>
