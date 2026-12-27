@@ -684,6 +684,7 @@ function paladinSyncTicket() {
 
 function paladinShowMsg(msg, ok) {
     if (!msg) return;
+    if (window.nwMessage && window.nwMessage(msg, ok, 5000)) { return; }
     var $page = $('#paladin-app .paladin-page');
     if (!$page.length) return;
     $page.find('.paladin-ajax-msg').remove();

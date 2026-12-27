@@ -4112,3 +4112,47 @@ body.theme-dark { padding-bottom: 60px !important; }
     box-shadow: none !important;
     vertical-align: middle !important;
 }
+
+/* Noblewars: avisos (erro/sucesso) com autoHideBox em todos os temas */
+.theme-dark .autoHideBox.error {
+    border: 1px solid #000 !important;
+    background: #a90329 !important;
+    background: -moz-linear-gradient(top, #a90329 0%, #8f0222 44%, #6d0019 100%) !important;
+    background: -webkit-linear-gradient(top, #a90329 0%, #8f0222 44%, #6d0019 100%) !important;
+    background: -o-linear-gradient(top, #a90329 0%, #8f0222 44%, #6d0019 100%) !important;
+    background: -ms-linear-gradient(top, #a90329 0%, #8f0222 44%, #6d0019 100%) !important;
+    background: linear-gradient(to bottom, #a90329 0%, #8f0222 44%, #6d0019 100%) !important;
+    color: #fff !important;
+    text-shadow: 1px 1px 1px #000000 !important;
+}
+.theme-dark .autoHideBox.success {
+    border: 1px solid #204900 !important;
+    background: #19a903 !important;
+    background: -moz-linear-gradient(top, #19a903 0%, #159002 44%, #0f6e00 100%) !important;
+    background: -webkit-linear-gradient(top, #19a903 0%, #159002 44%, #0f6e00 100%) !important;
+    background: -o-linear-gradient(top, #19a903 0%, #159002 44%, #0f6e00 100%) !important;
+    background: -ms-linear-gradient(top, #19a903 0%, #159002 44%, #0f6e00 100%) !important;
+    background: linear-gradient(to bottom, #19a903 0%, #159002 44%, #0f6e00 100%) !important;
+    color: #fff !important;
+    text-shadow: 1px 1px 1px #000000 !important;
+}
+
+/* Noblewars: botao Completar (btn-btr) e Completar gratis (btn-premium-build) */
+.theme-dark .btn.btn-btr {
+    background: url('../graphic/new/buttons.png?b84b6') no-repeat 3px -49px, rgba(255, 255, 255, 0.05) !important;
+    padding: 3px 9px 3px 25px !important;
+}
+.theme-dark .btn.btn-btr:hover {
+    background: url('../graphic/new/buttons.png?b84b6') no-repeat 3px -49px, var(--accent-primary) !important;
+}
+.theme-dark .btn.btn-premium-build {
+    background: url('../graphic/new/buttons.png?b84b6') no-repeat 3px -49px, linear-gradient(to bottom, #0bac00 0%, #0e7a1e 100%) !important;
+    border-color: #006712 !important;
+    color: #ffffff !important;
+    padding: 3px 9px 3px 25px !important;
+}
+.theme-dark .btn.btn-premium-build:hover {
+    background: url('../graphic/new/buttons.png?b84b6') no-repeat 3px -49px, linear-gradient(to bottom, #13c600 0%, #129e23 100%) !important;
+    border-color: #006712 !important;
+    color: #ffffff !important;
+}

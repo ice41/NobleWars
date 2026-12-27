@@ -172,8 +172,10 @@
     function winterPad(n) { return (n < 10 ? '0' : '') + n; }
 
     function winterShowMsg(msg, ok) {
+        if (!msg) { return; }
+        if (window.nwMessage && window.nwMessage(msg, ok, 5000)) { return; }
         var $box = $('#winter-msg');
-        if (!$box.length || !msg) { return; }
+        if (!$box.length) { return; }
         $box.toggleClass('success', !!ok).toggleClass('error', !ok).text(msg).show();
     }
 

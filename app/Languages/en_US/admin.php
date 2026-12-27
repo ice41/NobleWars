@@ -270,7 +270,9 @@ return [
         'placeholder_section' => 'Ex: §1',
         'placeholder_title' => 'Ex: General Information',
         'placeholder_content' => 'Rule content...',
-        'btn_add' => 'Add Rule'
+        'btn_add' => 'Add Rule',
+        'language' => 'Language:',
+        'save_error' => 'Could not save the rules file. Check write permissions on app/Languages/.'
     ],
     'reset' => [
         'title' => 'World Closure',

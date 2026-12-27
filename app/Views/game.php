@@ -329,6 +329,45 @@ $iron_s = $iron_s ?? 0;
         var isIE7 = false;
         var topmenuIsAlwaysVisible = false;
 
+        // Mostra avisos (erro/sucesso) como autoHideBox em todo o motor.
+        window.nwMessage = function (msg, ok, delay) {
+            if (msg === undefined || msg === null || msg === '') { return false; }
+            delay = delay || 5000;
+            var safe = $('<div>').text(String(msg)).html();
+            if (window.UI && typeof UI.InfoMessage === 'function') {
+                if (ok) { UI.SuccessMessage(safe, delay); } else { UI.ErrorMessage(safe, delay); }
+                return true;
+            }
+            return false;
+        };
+
+        // Converte avisos impressos no ecra (error/success) em autoHideBox.
+        window.nwAutoHideFlash = function () {
+            if (!window.UI || typeof UI.InfoMessage !== 'function') { return; }
+            var sel = [
+                '.error_box', '.success_box', '.success',
+                'div.error', 'p.error', 'font.error', 'span.error', 'h2.error', 'h3.error',
+                'div.text-red[style*="font-size"]', 'div.text-red.bold',
+                '.barricade-msg', '.cave-msg', '.monster-msg', '.paladin-msg', '.spring-msg',
+                '.catapult-msg', '.wheel-msg', '.winter-msg', '.horse-race-msg', '.horde-msg'
+            ];
+            var errs = [], oks = [];
+            $('#content_value').find(sel.join(',')).each(function () {
+                var $el = $(this);
+                if ($el.is('#wheel-ajax-msg, #winter-msg, #catapult-ajax-msg, #monster-ajax-msg, .paladin-ajax-msg, .monster-ajax-msg, .catapult-ajax-msg')) { return; }
+                if ($el.parentsUntil('#content_value').filter('table, center, a, form').length) { return; }
+                if ($el.find('table, form, a, img, ul, ol, input, button, h1, h2, h3, h4').length) { return; }
+                var txt = $.trim($el.text());
+                if (!txt) { return; }
+                var isErr = $el.hasClass('error') || $el.hasClass('err') || $el.hasClass('error_box') || $el.hasClass('text-red');
+                var isOk = $el.hasClass('success') || $el.hasClass('success_box') || $el.hasClass('ok') || $el.hasClass('spring-msg') || (!isErr && ($el.hasClass('barricade-msg') || $el.hasClass('cave-msg') || $el.hasClass('monster-msg')));
+                if (isErr) { errs.push(txt); } else { oks.push(txt); }
+                $el.remove();
+            });
+            if (errs.length) { window.nwMessage(errs.join(' \u2022 '), false, 6000); }
+            if (oks.length) { window.nwMessage(oks.join(' \u2022 '), true, 5000); }
+        };
+
         $(function () { if (document.location.hash === "#questcomplete") UI.SuccessMessage("<?= __('common.game_quest_complete') ?>", 3000); });
         $(function () { if (document.location.hash === "#conta") UI.SuccessMessage("<?= sprintf(__('common.game_players_on_world'), $serverid, $conta) ?>", 5000); });
         $(function () { if (document.location.hash === "#admin") { <?php if (($user['admin'] ?? 0) === 0): ?>UI.SuccessMessage("<?= __('common.game_admin_panel_enter') ?>", 10000); <?php else: ?> UI.ErrorMessage("<?= __('common.game_no_admin_rank') ?>", 10000); <?php endif; ?> } });
@@ -347,6 +386,7 @@ $iron_s = $iron_s ?? 0;
         $(document).ready(function () {
             UI.ToolTip($('.group_tooltip'), { delay: 1000 });
             VillageContext.init();
+            window.nwAutoHideFlash();
         });
         });
         //]]>
@@ -1458,7 +1498,7 @@ $iron_s = $iron_s ?? 0;
                                                             <td class="box-item icon-box firstcell">
                                                                 <a href="game.php?village=<?= $village['id'] ?? 0 ?>&amp;screen=event_wheel"
                                                                     title="<?= htmlspecialchars(__('screens.event_wheel.title', 'Feira dos Nobres')) ?>">
-                                                                    <img src="graphic/events/feira_dos_nobres/logo_mini.webp"
+                                                                    <img src="graphic/events/feira_dos_nobres/wheel.webp"
                                                                         alt="<?= htmlspecialchars(__('screens.event_wheel.title', 'Feira dos Nobres')) ?>"
                                                                         class="icon-20">
                                                                 </a>

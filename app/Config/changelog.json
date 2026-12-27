@@ -1,6 +1,6 @@
 [
     {
-        "version": "Versão Alpha 1.9 \/ Alpha Version 1.9",
+        "version": "Versão Alpha 1.9.1 \/ Alpha Version 1.9.1",
         "open": true,
         "sections": [
             {
@@ -9,7 +9,7 @@
                     "Eventos adicionados",
                     "Alguns eventos corrigidos",
                     "Adicionadas páginas de gestão de conta fora do mundo",
-                    "Adicionadas novas funções para personalização de temas fora/ingame",
+                    "Adicionadas novas funções para personalização de temas fora\/ingame",
                     "Adicionadas novas funcionalidades",
                     "Revisão de código",
                     "Correções gerais"
@@ -21,7 +21,7 @@
                     "Added events",
                     "Fixed some events",
                     "Added account management pages outside the world",
-                    "Added new features for theme customization outside/ingame",
+                    "Added new features for theme customization outside\/ingame",
                     "Added new functionalities",
                     "Code review",
                     "General fixes"
@@ -29,7 +29,7 @@
             }
         ]
     },
-{
+    {
         "version": "Versão Alpha 1.8.9 \/ Alpha Version 1.8.9",
         "open": false,
         "sections": [

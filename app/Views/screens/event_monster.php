@@ -417,9 +417,10 @@ $node_image = function ($node) use ($asset) {
     }
 
     function monsterShowMsg(msg, ok) {
+        if (!msg) { return; }
+        if (window.nwMessage && window.nwMessage(msg, ok, 5000)) { return; }
         var $box = $('#monster-ajax-msg');
         if (!$box.length) { return; }
-        if (!msg) { $box.hide().text(''); return; }
         $box.addClass('monster-msg');
         $box.toggleClass('err', !ok);
         $box.text(msg).show();

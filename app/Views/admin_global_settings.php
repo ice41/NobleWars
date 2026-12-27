@@ -146,8 +146,9 @@
 
 <body class="nf-admin nf-admin-settings">
     <div style="max-width: 600px; margin: 0 auto;">
-        <a href="admin.php?action=select_world" class="back-link"><i class="fas fa-arrow-left"></i> Voltar ao
-            Seletor</a>
+        <a href="admin.php?action=home" class="back-link"><i class="fas fa-arrow-left"></i> Voltar ao Painel Geral</a>
+        &nbsp;|&nbsp;
+        <a href="admin.php?action=select_world" class="back-link"><i class="fas fa-globe"></i> Seletor de Mundos</a>
 
         <div class="container">
             <div class="header">

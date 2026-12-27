@@ -15,9 +15,11 @@ $adminBaseUrl = $is_standalone_admin ? 'admin.php?action=dashboard' : 'game.php?
     <a href="<?= $adminBaseUrl ?>&mode=avisos&tab=news" class="diamond-tab <?= $tab === 'news' ? 'active' : '' ?>">
         <i class="fas fa-newspaper"></i> Notícias do Servidor
     </a>
+    <?php if (!empty($canMassmail)): ?>
     <a href="<?= $adminBaseUrl ?>&mode=avisos&tab=massmail" class="diamond-tab <?= $tab === 'massmail' ? 'active' : '' ?>">
         <i class="fas fa-paper-plane"></i> Mensagem Global (Mass Mail)
     </a>
+    <?php endif; ?>
 </div>
 
 <!-- ============================================== -->
@@ -296,6 +298,9 @@ $adminBaseUrl = $is_standalone_admin ? 'admin.php?action=dashboard' : 'game.php?
 <!-- TAB 3: MASS MAIL (MENSAGEM GLOBAL)             -->
 <!-- ============================================== -->
 <?php if ($tab === 'massmail'): ?>
+    <?php if (empty($canMassmail)): ?>
+        <div class="admin-alert error mb-15"><i class="fas fa-info-circle"></i> A mensagem global (mass mail) é enviada para os jogadores de um mundo. Escolha um mundo no painel de admin para usar esta opção.</div>
+    <?php else: ?>
     <?php if (!empty($massmailError)): ?>
         <div class="admin-alert error mb-15" ><i class="fas fa-exclamation-triangle"></i> <?= htmlspecialchars($massmailError) ?></div>
     <?php endif; ?>
@@ -346,6 +351,7 @@ $adminBaseUrl = $is_standalone_admin ? 'admin.php?action=dashboard' : 'game.php?
             </table>
         </form>
     </div>
+    <?php endif; ?>
 <?php endif; ?>
 
 <script>

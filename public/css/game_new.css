@@ -2468,9 +2468,11 @@ h2.vidscreen-box {
 
 .btn-bcr-disabled,
 .btn-bcr-disabled:hover {
-    width: 60px;
-    text-align: right;
-    padding: 3px;
+    width: auto;
+    min-width: 60px;
+    text-align: center;
+    padding: 3px 9px 3px 25px;
+    white-space: nowrap;
     background: url("/graphic/new/buttons.png?b84b6") no-repeat 3px -24px, #646464;
     background: url("/graphic/new/buttons.png?b84b6") no-repeat 3px -24px, -moz-linear-gradient(top, #646464 0%, #4d4c4c 100%);
     background: url("/graphic/new/buttons.png?b84b6") no-repeat 3px -24px, -webkit-gradient(linear, left top, left bottom, color-stop(0%, #4d4c4c), color-stop(100%, #7b490c));
@@ -2482,9 +2484,11 @@ h2.vidscreen-box {
 }
 
 .btn-btr {
-    width: 60px;
-    text-align: right;
-    padding: 3px;
+    width: auto;
+    min-width: 60px;
+    text-align: center;
+    padding: 3px 9px 3px 25px;
+    white-space: nowrap;
     background: url("/graphic/new/buttons.png?b84b6") no-repeat 3px -49px, #6c4824;
     background: url("/graphic/new/buttons.png?b84b6") no-repeat 3px -49px, -moz-linear-gradient(top, #947a62 0%, #7b5c3d 22%, #6c4824 30%, #6c4824 100%);
     background: url("/graphic/new/buttons.png?b84b6") no-repeat 3px -49px, -webkit-gradient(linear, left top, left bottom, color-stop(0%, #947a62), color-stop(22%, #7b5c3d), color-stop(30%, #6c4824), color-stop(100%, #6c4824));
@@ -8059,9 +8063,11 @@ h2.vidscreen-box {
 
 .btn-bcr-disabled,
 .btn-bcr-disabled:hover {
-    width: 60px;
-    text-align: right;
-    padding: 3px;
+    width: auto;
+    min-width: 60px;
+    text-align: center;
+    padding: 3px 9px 3px 25px;
+    white-space: nowrap;
     background: url("../graphic/new/buttons.png?b84b6") no-repeat 3px -24px, #646464;
     background: url("../graphic/new/buttons.png?b84b6") no-repeat 3px -24px, -moz-linear-gradient(top, #646464 0%, #4d4c4c 100%);
     background: url("../graphic/new/buttons.png?b84b6") no-repeat 3px -24px, -webkit-gradient(linear, left top, left bottom, color-stop(0%, #4d4c4c), color-stop(100%, #7b490c));
@@ -8073,9 +8079,11 @@ h2.vidscreen-box {
 }
 
 .btn-btr {
-    width: 60px;
-    text-align: right;
-    padding: 3px;
+    width: auto;
+    min-width: 60px;
+    text-align: center;
+    padding: 3px 9px 3px 25px;
+    white-space: nowrap;
     background: url("../graphic/new/buttons.png?b84b6") no-repeat 3px -49px, #6c4824;
     background: url("../graphic/new/buttons.png?b84b6") no-repeat 3px -49px, -moz-linear-gradient(top, #947a62 0%, #7b5c3d 22%, #6c4824 30%, #6c4824 100%);
     background: url("../graphic/new/buttons.png?b84b6") no-repeat 3px -49px, -webkit-gradient(linear, left top, left bottom, color-stop(0%, #947a62), color-stop(22%, #7b5c3d), color-stop(30%, #6c4824), color-stop(100%, #6c4824));

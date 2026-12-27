@@ -648,7 +648,7 @@ body #overviewtable.sorting #rightcolumn {
                             <tbody>
                                 <tr>
                                     <td class="event-logo-cell">
-                                        <img src="graphic/events/feira_dos_nobres/logo_mini.webp" class="w-70px" alt="">
+                                        <img src="graphic/events/feira_dos_nobres/wheel.webp" class="w-70px" alt="">
                                     </td>
                                     <td class="p-10">
                                         <div class="bold-mb-5"><?= __('screens.overview.wheel_event_desc') ?></div>
