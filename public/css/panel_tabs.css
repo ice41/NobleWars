@@ -1,0 +1,44 @@
+/* Transições suaves entre abas do painel (newgen, modern, classic) */
+.nf-panel-grid > section,
+.m-panel-body,
+.cl-wrap > .cl-card,
+.cl-wrap > .cl-alert,
+.cl-wrap > .cl-tabs + * {
+    animation: nw-tab-in 0.3s ease both;
+}
+@keyframes nw-tab-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+}
+.nw-tab-leave {
+    opacity: 0 !important;
+    transform: translateY(-6px) !important;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.nf-tabs a,
+.m-tabs a,
+.cl-tabs a {
+    transition: color 0.2s, background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.nf-tabs a:hover,
+.m-tabs a:hover {
+    transform: translateX(3px);
+    box-shadow: 0 0 14px rgba(216, 178, 106, 0.18);
+}
+.cl-tabs a:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 12px rgba(216, 178, 106, 0.25);
+}
+@media (prefers-reduced-motion: reduce) {
+    .nf-panel-grid > section,
+    .m-panel-body,
+    .cl-wrap > .cl-card,
+    .cl-wrap > .cl-alert,
+    .cl-wrap > .cl-tabs + * {
+        animation: none;
+    }
+    .nw-tab-leave {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
