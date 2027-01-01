@@ -153,10 +153,10 @@ $boss_stats = $boss_node ?: ['hp' => 0, 'damage' => 0];
     .player-info { position: absolute; left: 8px; bottom: 24px; width: 100px; height: 220px; }
     .player-info-boxes { position: absolute; top: 0; left: 0; width: 66px; height: 195px; background: url('<?= $asset ?>player_info.webp') top left / 100% 100% no-repeat; }
     .player-info-box { position: absolute; left: 8px; width: 54px; height: 24px; line-height: 24px; font-size: 12px; font-weight: bold; text-align: right; padding-right: 2px; overflow: hidden; white-space: nowrap; background-repeat: no-repeat; background-position: left center; background-size: 22px 22px; }
-    .player-health { top: 6px; background-image: url('<?= $asset ?>health_icon.webp'); }
-    .player-damage { top: 37px; background-image: url('<?= $asset ?>damage_icon.webp'); }
-    .player-armor { top: 69px; background-image: url('<?= $asset ?>armor_icon.webp'); }
-    .player-critical-hit { top: 101px; background-image: url('<?= $asset ?>critical_hit_icon.webp'); }
+    .player-health { top: 5px; background-image: url('<?= $asset ?>health_icon.webp'); }
+    .player-damage { top: 38px; background-image: url('<?= $asset ?>damage_icon.webp'); }
+    .player-armor { top: 70px; background-image: url('<?= $asset ?>armor_icon.webp'); }
+    .player-critical-hit { top: 102px; background-image: url('<?= $asset ?>critical_hit_icon.webp'); }
     .player-inventory { position: absolute; left: 0; bottom: 0; width: 66px; height: 66px; }
     .inventory-slot { position: absolute; width: 24px; height: 24px; background-size: contain; background-repeat: no-repeat; }
     .slot-0 { top: 7px; left: 6px; }
@@ -168,11 +168,11 @@ $boss_stats = $boss_node ?: ['hp' => 0, 'damage' => 0];
     .npc-block { margin-top: 8px; }
     .npc-title { font-size: 11px; font-weight: bold; text-align: center; margin-bottom: 2px; }
     .npc-boxes { width: 66px; height: 130px; margin: 0 auto; background: url('<?= $asset ?>battle_info.webp') top left / 100% 100% no-repeat; position: relative; }
-    .npc-box { position: absolute; left: 8px; width: 54px; height: 24px; line-height: 24px; font-size: 12px; font-weight: bold; text-align: right; padding-right: 2px; overflow: hidden; white-space: nowrap; background-repeat: no-repeat; background-position: left center; background-size: 22px 22px; }
-    .npc-health { top: 6px; background-image: url('<?= $asset ?>health_icon.webp'); }
-    .npc-damage { top: 32px; background-image: url('<?= $asset ?>damage_icon.webp'); }
-    .npc-armor { top: 58px; background-image: url('<?= $asset ?>armor_icon.webp'); }
-    .npc-critical-hit { top: 84px; background-image: url('<?= $asset ?>critical_hit_icon.webp'); }
+    .npc-box { position: absolute; left: 8px; width: 54px; height: 24px; line-height: 24px; font-size: 12px; font-weight: bold; text-align: right; padding-right: 2px; overflow: hidden; white-space: nowrap; background-repeat: no-repeat; background-position: left center; background-size: 24px 24px; }
+    .npc-health { top: 5px; background-image: url('<?= $asset ?>health_icon.webp'); }
+    .npc-damage { top: 38px; background-image: url('<?= $asset ?>damage_icon.webp'); }
+    .npc-armor { top: 70px; background-image: url('<?= $asset ?>armor_icon.webp'); }
+    .npc-critical-hit { top: 102px; background-image: url('<?= $asset ?>critical_hit_icon.webp'); }
 
     .cave-msg { padding: 5px 8px; margin: 0 0 6px; font-size: 11px; border-radius: 4px; background: #eaf5e1; border: 1px solid #2d7a2d; color: #24401a; }
     .cave-msg.err { background: #fbe3e1; border-color: #a3362c; color: #5a1a15; }
@@ -185,8 +185,13 @@ $boss_stats = $boss_node ?: ['hp' => 0, 'damage' => 0];
     .cave-dialog .close { position: absolute; top: 4px; right: 6px; border: 0; background: none; font-size: 18px; font-weight: bold; color: #6b3f00; cursor: pointer; line-height: 1; }
     .battle-content { display: flex; justify-content: space-between; align-items: flex-start; }
     .battle-fighter { width: 83px; margin-top: 22px; position: relative; }
-    .battle-fighter .boxes { width: 66px; height: 130px; margin: 0 auto; background: url('<?= $asset ?>battle_info.webp') top left / 100% 100% no-repeat; position: relative; }
+    .battle-fighter .boxes { width: 83px; height: 162px; margin: 0 auto; background: url('<?= $asset ?>battle_info.webp') top left / contain no-repeat; position: relative; }
     .battle-fighter .name { font-size: 11px; font-weight: bold; text-align: center; margin-bottom: 2px; }
+    .battle-fighter .npc-box { left: 10px; width: 66px; height: 30px; line-height: 30px; font-size: 15px; background-size: 30px 30px; }
+    .battle-fighter .npc-health { top: 6px; }
+    .battle-fighter .npc-damage { top: 47px; }
+    .battle-fighter .npc-armor { top: 87px; }
+    .battle-fighter .npc-critical-hit { top: 127px; }
     .battle-image { flex: 1; text-align: center; }
     .battle-image img { width: 120px; max-width: 100%; }
     .cave-dialog .result { margin: 10px 0 6px; font-size: 12px; }
@@ -204,6 +209,29 @@ $boss_stats = $boss_node ?: ['hp' => 0, 'damage' => 0];
     .cave-btn-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
     .cave-help-text { text-align: left; font-size: 11px; line-height: 1.5; }
     .cave-help-text p { margin: 0 0 8px; }
+
+    /* Texto legivel nos dialogos claros com o tema modern */
+    .cave-dialog h3,
+    .cave-dialog p,
+    .cave-dialog .result,
+    .cave-dialog .result strong,
+    .cave-paths-title { color: #3a2a12 !important; }
+    /* Botoes legiveis nos dialogos claros com o tema dark */
+    .theme-dark .cave-dialog button,
+    .theme-dark .cave-dialog .cave-btn,
+    .theme-dark #cave-shop-modal .btn {
+        background: linear-gradient(to bottom, #c08a45, #6b4512) !important;
+        border-color: #3d2607 !important;
+        color: #fff !important;
+        text-shadow: none !important;
+    }
+    .theme-dark .cave-dialog .cave-btn.green { background: linear-gradient(to bottom, #5cb85c, #2d7a2d) !important; }
+    .theme-dark .cave-dialog button:hover,
+    .theme-dark .cave-dialog .cave-btn:hover,
+    .theme-dark #cave-shop-modal .btn:hover {
+        background: linear-gradient(to bottom, #d6a35a, #83591a) !important;
+        color: #fff !important;
+    }
 
     .cave-ranks { display: flex; gap: 10px; margin-top: 10px; }
     .cave-rank { flex: 1; background: #efe0bd; border: 2px solid #8c5f0d; border-radius: 6px; overflow: hidden; }
@@ -293,13 +321,16 @@ $boss_stats = $boss_node ?: ['hp' => 0, 'damage' => 0];
             </div>
 
             <?php if (!$done && !$shop_only && !empty($choices)): ?>
-            <form method="post" action="<?= $back_url ?>" class="cave-choices-form">
+            <form method="post" action="<?= $back_url ?>" class="cave-choices-form" id="cave-choices-form">
                 <input type="hidden" name="csrf_token" value="<?= $csrf ?>">
+                <input type="hidden" name="move" value="" id="cave-move-input">
                 <?php foreach ($choices as $c): ?>
-                    <button type="submit" name="move" value="<?= (int) $c['id'] ?>"
-                            class="cave-node choice<?= $c['type'] === 'exit' ? ' exit' : '' ?>"
-                            title="<?= htmlspecialchars($node_labels[$c['type']] ?? $c['type']) ?>"
-                            style="left: <?= (int) round($c['left'] * $scale) ?>px; top: <?= (int) round($c['top'] * $scale) ?>px; background-image: url('<?= $asset . $icon_for($c['type'], true) ?>');"></button>
+                    <a href="#" role="button" tabindex="0"
+                       class="cave-node choice<?= $c['type'] === 'exit' ? ' exit' : '' ?>"
+                       title="<?= htmlspecialchars($node_labels[$c['type']] ?? $c['type']) ?>"
+                       onclick="caveMove(<?= (int) $c['id'] ?>); return false;"
+                       onkeydown="if (event.key === 'Enter' || event.key === ' ') { caveMove(<?= (int) $c['id'] ?>); return false; }"
+                       style="left: <?= (int) round($c['left'] * $scale) ?>px; top: <?= (int) round($c['top'] * $scale) ?>px; background-image: url('<?= $asset . $icon_for($c['type'], true) ?>');"></a>
                 <?php endforeach; ?>
             </form>
             <?php endif; ?>
@@ -567,6 +598,14 @@ $boss_stats = $boss_node ?: ['hp' => 0, 'damage' => 0];
 <div id="cave-shop-overlay" class="w-100" style="display:none; position:fixed; top:0; left:0; height:100%; background:rgba(0,0,0,0.7); z-index:999;" onclick="$('#cave-shop-overlay, #cave-shop-modal').hide();"></div>
 
 <script>
+function caveMove(id) {
+    var form = document.getElementById('cave-choices-form');
+    var input = document.getElementById('cave-move-input');
+    if (!form || !input) { return; }
+    input.value = String(id);
+    form.submit();
+}
+
 function openCaveShop() {
     $('#cave-shop-overlay, #cave-shop-modal').show();
     $('#cave-shop-content').html(<?= json_encode(__('screens.event_shop.loading', 'A carregar...')) ?>);

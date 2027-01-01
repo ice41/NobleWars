@@ -1,10 +1,5 @@
 <?php
 
-/**
- * French (FR) - Units Translation
- * 
- * All unit names and descriptions
- */
 return [
     'spear' => [
         'name' => 'Lancier',
@@ -61,5 +56,19 @@ return [
     'militia' => [
         'name' => 'Milice',
         'description' => 'Citoyens qui s\'arment pour défendre le village. Réduit la production de ressources de 50%.',
+    ],
+    'popup' => [
+        'att' => 'Puissance d\'attaque',
+        'costs' => 'Frais',
+        'def' => 'Puissance de défense',
+        'def_archer' => 'Puissance de défense contre les archers',
+        'def_cav' => 'Défense contre la cavalerie',
+        'level' => 'Niveau',
+        'loot' => 'Capacité de charge',
+        'minutes_per_field' => '{minutes} Minutes par champ',
+        'no_requirements' => 'Unité disponible sans exigences.',
+        'pop' => 'Population',
+        'requirements' => 'Niveaux de construction requis pour recruter cette unité',
+        'speed' => 'Vitesse',
     ],
 ];

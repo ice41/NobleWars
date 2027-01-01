@@ -19,7 +19,7 @@
                         <table class="vis welcome-table-inner">
                             <tr class="row_a">
                                 <td class="welcome-td-label"><?= __('welcome.rank_label') ?></td>
-                                <td class="welcome-td-value"><?= format_number($user['rang']) ?></td>
+                                <td class="welcome-td-value"><?= format_number($user['rank']) ?></td>
                             </tr>
                             <tr class="row_b">
                                 <td class="welcome-td-label-no-width"><?= __('welcome.villages_label') ?></td>
@@ -105,12 +105,12 @@
                             $counter = 0;
                             foreach ($news as $item): 
                                 $counter++;
-                                $newsTitle = trim((string) ($item['nazwa'] ?? ''));
+                                $newsTitle = trim((string) ($item['name'] ?? ''));
                                 $newsDate = trim((string) ($item['data'] ?? ''));
                             ?>
                                 <div class="news-item welcome-news-item" style="<?= $counter < $total_news ? 'border-bottom: 1px dashed #dfbc7a;' : '' ?>">
                                     <?php if ($newsTitle !== ''): ?>
-                                        <span class="<?= ($item['typ'] !== 0) ? 'global-' : '' ?>news welcome-news-title"><?= htmlspecialchars($newsTitle) ?></span>
+                                        <span class="<?= ($item['type'] !== 0) ? 'global-' : '' ?>news welcome-news-title"><?= htmlspecialchars($newsTitle) ?></span>
                                     <?php endif; ?>
                                     <?php if ($newsDate !== ''): ?>
                                         <span class="welcome-news-date">(<?= htmlspecialchars($newsDate) ?>)</span>
@@ -297,7 +297,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 let fallbackVal = 0;
                 if (activeMetric === 'points') fallbackVal = <?= (int)$user['points'] ?>;
                 else if (activeMetric === 'villages') fallbackVal = <?= (int)$user['villages'] ?>;
-                else if (activeMetric === 'rank') fallbackVal = <?= (int)$user['rang'] ?>;
+                else if (activeMetric === 'rank') fallbackVal = <?= (int)$user['rank'] ?>;
                 
                 targetData = {
                     labels: [new Date().toLocaleDateString('<?= str_replace('_', '-', current_locale()) ?>', {day:'2-digit', month:'2-digit'})],

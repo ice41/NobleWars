@@ -123,7 +123,7 @@
                                                     <?php elseif ($mapLibrary->isDecoration($coords)): ?>
                                                         <?php $dec = $mapLibrary->getDecoration($coords); ?>
                                                         <td id="tile_<?= $x ?>_<?= $y ?>" style="position: relative;">
-                                                            <img src="<?= $getMapGraphic($dec['typ'] . '.png') ?>" alt="" />
+                                                            <img src="<?= $getMapGraphic($dec['type'] . '.png') ?>" alt="" />
                                                             <?php if ($has_faith): ?>
                                                                 <div style="position:absolute; top:0; left:0; width:53px; height:38px; background-color: rgba(0, 0, 255, 0.15); pointer-events: none;"></div>
                                                             <?php endif; ?>
@@ -677,7 +677,7 @@
             <?php elseif ($mapLibrary->isDecoration($coords)):
                 $dec = $mapLibrary->getDecoration($coords);
                 ?>
-                mapData.tiles.push({ x: <?= $x ?>, y: <?= $y ?>, type: 'decoration', graphic: '<?= str_replace('.png', '', $dec['typ']) ?>' });
+                mapData.tiles.push({ x: <?= $x ?>, y: <?= $y ?>, type: 'decoration', graphic: '<?= str_replace('.png', '', $dec['type']) ?>' });
             <?php elseif ($mapLibrary->isBush($coords)): ?>
                 mapData.tiles.push({ x: <?= $x ?>, y: <?= $y ?>, type: 'bush', graphic: '<?= str_replace('.png', '', $mapLibrary->getBushType($coords)) ?>' });
             <?php elseif ($mapLibrary->isGrass($coords)): ?>

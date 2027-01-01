@@ -70,6 +70,9 @@ $success = false;
 $newUserId = 0;
 $new_username = '';
 $activation_code = '';
+$activationEmailSent = false;
+$nameTaken = false;
+$emailTaken = false;
 
 // Cloudflare Turnstile (ativo apenas com as chaves preenchidas no config.php)
 $turnstileSiteKey = trim((string) ($conf['turnstile_site_key'] ?? ''));
@@ -123,13 +126,13 @@ if ($mode === 'register' && isset($_GET['action']) && $_GET['action'] === 'creat
 
 		if (empty($error)) {
 			// Verificar duplicados
-			$stmtUsername = mysqli_prepare($conn, "SELECT COUNT(id) FROM conta WHERE nazwa = ?");
+			$stmtUsername = mysqli_prepare($conn, "SELECT COUNT(id) FROM conta WHERE name = ?");
 			mysqli_stmt_bind_param($stmtUsername, 's', $name);
 			mysqli_stmt_execute($stmtUsername);
 			$usernameCount = mysqli_fetch_array(mysqli_stmt_get_result($stmtUsername))[0];
 			mysqli_stmt_close($stmtUsername);
 
-			$stmtEmail = mysqli_prepare($conn, "SELECT COUNT(id) FROM conta WHERE email = ?");
+			$stmtEmail = mysqli_prepare($conn, "SELECT COUNT(id) FROM conta WHERE LOWER(email) = LOWER(?)");
 			mysqli_stmt_bind_param($stmtEmail, 's', $email);
 			mysqli_stmt_execute($stmtEmail);
 			$emailCount = mysqli_fetch_array(mysqli_stmt_get_result($stmtEmail))[0];
@@ -137,7 +140,9 @@ if ($mode === 'register' && isset($_GET['action']) && $_GET['action'] === 'creat
 
 			if ($usernameCount > 0) {
 				$error = __('public.register.errors.name_taken');
+				$nameTaken = true;
 			} elseif ($emailCount > 0) {
+				$emailTaken = true;
 				$error = __('public.register.errors.email_taken');
 			} else {
 				// Criar conta
@@ -149,15 +154,31 @@ if ($mode === 'register' && isset($_GET['action']) && $_GET['action'] === 'creat
 				$activation_code = generateActivationCode(32);
 
 				// SECURITY FIX: Explicitly set admin = 0 to prevent privilege escalation
-				$stmtInsert = mysqli_prepare($conn, "INSERT INTO conta (nazwa, haslo, email, date_reg, ip_reg, kod, admin, activated) VALUES (?, ?, ?, ?, ?, ?, 0, 0)");
-				mysqli_stmt_bind_param($stmtInsert, 'ssssss', $name, $passwordHash, $email, $dateReg, $ipReg, $activation_code);
+				$accountLanguage = function_exists('current_locale') ? current_locale() : 'pt_PT';
+				$stmtInsert = mysqli_prepare($conn, "INSERT INTO conta (name, password, email, date_reg, ip_reg, code, admin, activated, language) VALUES (?, ?, ?, ?, ?, ?, 0, 0, ?)");
+				mysqli_stmt_bind_param($stmtInsert, 'sssssss', $name, $passwordHash, $email, $dateReg, $ipReg, $activation_code, $accountLanguage);
 				if (mysqli_stmt_execute($stmtInsert)) {
 					$newUserId = mysqli_insert_id($conn);
 					if (session_status() === PHP_SESSION_NONE) { session_start(); }
+					// Enviar e-mail de ativação com o código e o link
+					$emailSent = false;
+					try {
+						$scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'http://';
+						$host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+						$dir = rtrim(str_replace('\\', '/', dirname((string) ($_SERVER['SCRIPT_NAME'] ?? '/'))), '/');
+						$activationLink = $scheme . $host . $dir . '/ativar.php?user=' . rawurlencode($name) . '&code=' . rawurlencode($activation_code);
+						$templateFunc = require(__DIR__ . '/../app/Views/emails/activation.php');
+						$unsubUrl = \App\Helpers\AccountMailHelper::emailUnsubscribeUrl($email);
+						$emailMessage = $templateFunc($name, $activation_code, $activationLink, '', ($conf['index_theme'] ?? 'classic'), $unsubUrl);
+						$emailSent = \App\Helpers\MailHelper::send($email, __('public.activation.register_mail_subject'), $emailMessage);
+					} catch (\Throwable $e) {
+						error_log('[REGISTER MAIL] ' . $e->getMessage());
+					}
 					$_SESSION['register_success'] = [
 						'id' => (int) $newUserId,
 						'username' => $name,
 						'activation_code' => $activation_code,
+						'email_sent' => $emailSent,
 					];
 					header("Location: register.php?mode=success");
 					exit;
@@ -186,6 +207,7 @@ if ($mode === 'success') {
 		$success = true;
 		$new_username = (string) $regSuccess['username'];
 		$activation_code = (string) ($regSuccess['activation_code'] ?? '');
+		$activationEmailSent = !empty($regSuccess['email_sent']);
 	}
 }
 

@@ -39,7 +39,7 @@ if ($max_stage > 3) {
                     <?php else: ?>
                         <img src="graphic/icons/<?= $screen ?>.png" alt="" />
                     <?php endif; ?>
-                    <?= $lev['opis'] ?>
+                    <?= $lev['description'] ?>
                 </td>
                 <td>
                     <b><?= $lev['produkcja'] ?></b>

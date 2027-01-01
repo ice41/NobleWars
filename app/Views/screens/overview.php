@@ -1053,7 +1053,7 @@ body #overviewtable.sorting #rightcolumn,
                                         <?= $num ?>
                                         </b>
                                         <?php if ($dbname === 'unit_paladin'): ?>
-                                            <?= $pala_name ?>
+                                            <?= $paladin_name ?>
                                         <?php else: ?>
                                             <?= $cl_units->get_name($dbname) ?>
                                         <?php endif; ?>

@@ -74,6 +74,7 @@ CREATE TABLE `ally` (
   `intern_text` longtext CHARACTER SET latin1 COLLATE latin1_german1_ci NOT NULL,
   `intern_text_bb` text NOT NULL,
   `description` longtext CHARACTER SET latin1 COLLATE latin1_german1_ci NOT NULL,
+<<<<<<< Updated upstream
   `internal_text` text DEFAULT NULL,
   `description_bb` text NOT NULL,
   `homepage` varchar(640) NOT NULL,
@@ -89,6 +90,27 @@ CREATE TABLE `ally` (
   `killed_units_altogether_rang` int(11) NOT NULL DEFAULT 0,
   `add_ffid` int(11) NOT NULL DEFAULT 0
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+=======
+  `internal_text` text COLLATE utf8mb3_unicode_ci,
+  `description_bb` text CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `homepage` varchar(640) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `irc` varchar(640) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `image` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `reservation_time` int NOT NULL DEFAULT '3',
+  `reservation_max` int NOT NULL DEFAULT '5',
+  `killed_units_att` bigint NOT NULL DEFAULT '0',
+  `killed_units_def` bigint NOT NULL DEFAULT '0',
+  `killed_units_altogether` bigint NOT NULL DEFAULT '0',
+  `killed_units_att_rank` int NOT NULL DEFAULT '0',
+  `killed_units_def_rank` int NOT NULL DEFAULT '0',
+  `killed_units_altogether_rank` int NOT NULL DEFAULT '0',
+  `add_ffid` int NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  KEY `rank` (`rank`),
+  KEY `name` (`name`),
+  KEY `short` (`short`)
+) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+>>>>>>> Stashed changes
 
 -- --------------------------------------------------------
 
@@ -300,11 +322,22 @@ CREATE TABLE `announcement` (
 --
 
 CREATE TABLE `awards` (
+<<<<<<< Updated upstream
   `id` int(11) NOT NULL,
   `od_gracza` int(11) NOT NULL,
   `do_gracza` int(11) NOT NULL,
   `kolor` varchar(15) NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_general_ci;
+=======
+  `id` int NOT NULL AUTO_INCREMENT,
+  `from_player` int NOT NULL,
+  `to_player` int NOT NULL,
+  `color` varchar(15) CHARACTER SET latin1 COLLATE latin1_general_ci NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `from_player` (`from_player`),
+  KEY `to_player` (`to_player`)
+) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=latin1 COLLATE=latin1_general_ci;
+>>>>>>> Stashed changes
 
 -- --------------------------------------------------------
 
@@ -392,10 +425,54 @@ CREATE TABLE `bot` (
 CREATE TABLE `build` (
   `id` int(11) NOT NULL,
   `building` varchar(30) CHARACTER SET latin1 COLLATE latin1_german1_ci NOT NULL,
+<<<<<<< Updated upstream
   `villageid` int(11) DEFAULT NULL,
   `end_time` int(11) NOT NULL,
   `build_time` int(11) NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+=======
+  `villageid` int DEFAULT NULL,
+  `end_time` int NOT NULL,
+  `build_time` int NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `villageid` (`villageid`),
+  KEY `idx_build_village` (`villageid`)
+) ENGINE=MyISAM AUTO_INCREMENT=163645 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `chat`
+--
+
+CREATE TABLE `chat` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL DEFAULT '0',
+  `message` varchar(200) COLLATE utf8mb4_general_ci NOT NULL DEFAULT '',
+  `time` int NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  KEY `user_id` (`user_id`),
+  KEY `time` (`time`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `codigos`
+--
+
+CREATE TABLE `codigos` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `type` varchar(64) NOT NULL DEFAULT '',
+  `code` varchar(64) NOT NULL DEFAULT '',
+  `used` char(1) NOT NULL DEFAULT 'N',
+  `userid` int NOT NULL DEFAULT '0',
+  `used_at` int NOT NULL DEFAULT '0',
+  `created_at` int NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  KEY `code` (`code`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+>>>>>>> Stashed changes
 
 -- --------------------------------------------------------
 
@@ -404,6 +481,7 @@ CREATE TABLE `build` (
 --
 
 CREATE TABLE `conquer_log` (
+<<<<<<< Updated upstream
   `id` int(11) NOT NULL,
   `village_id` int(11) NOT NULL,
   `unix_timestamp` int(11) NOT NULL,
@@ -411,6 +489,34 @@ CREATE TABLE `conquer_log` (
   `old_owner` int(11) NOT NULL,
   `points` int(11) NOT NULL DEFAULT 0
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+=======
+  `id` int NOT NULL AUTO_INCREMENT,
+  `village_id` int NOT NULL,
+  `unix_timestamp` int NOT NULL,
+  `new_owner` int NOT NULL,
+  `old_owner` int NOT NULL,
+  `points` int NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  KEY `new_owner` (`new_owner`),
+  KEY `old_owner` (`old_owner`),
+  KEY `village_id` (`village_id`),
+  KEY `unix_timestamp` (`unix_timestamp`)
+) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `contracts`
+--
+
+CREATE TABLE `contracts` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `from_ally` int NOT NULL,
+  `to_ally` int NOT NULL,
+  `type` varchar(10) CHARACTER SET latin1 COLLATE latin1_general_ci NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_general_ci;
+>>>>>>> Stashed changes
 
 -- --------------------------------------------------------
 
@@ -488,12 +594,51 @@ CREATE TABLE `dealers` (
 --
 
 CREATE TABLE `decoration` (
+<<<<<<< Updated upstream
   `id` int(11) NOT NULL,
   `x` int(11) NOT NULL,
   `y` int(11) NOT NULL,
   `typ` varchar(25) NOT NULL,
   `typ2` varchar(10) NOT NULL DEFAULT 'k'
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_general_ci;
+=======
+  `id` int NOT NULL AUTO_INCREMENT,
+  `x` int NOT NULL,
+  `y` int NOT NULL,
+  `type` varchar(25) CHARACTER SET latin1 COLLATE latin1_general_ci NOT NULL,
+  `type2` varchar(10) CHARACTER SET latin1 COLLATE latin1_general_ci NOT NULL DEFAULT 'k',
+  PRIMARY KEY (`id`),
+  KEY `x_y` (`x`,`y`),
+  KEY `kt` (`type2`)
+) ENGINE=MyISAM AUTO_INCREMENT=10498 DEFAULT CHARSET=latin1 COLLATE=latin1_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `decoration_rings`
+--
+
+CREATE TABLE `decoration_rings` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `ring` int NOT NULL DEFAULT '1',
+  `villages_in_ring` int NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`)
+) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `descobertas`
+--
+
+CREATE TABLE `descobertas` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `village` int NOT NULL DEFAULT '0',
+  `type` varchar(50) COLLATE utf8mb4_general_ci NOT NULL DEFAULT '',
+  PRIMARY KEY (`id`),
+  KEY `village` (`village`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+>>>>>>> Stashed changes
 
 -- --------------------------------------------------------
 
@@ -502,12 +647,251 @@ CREATE TABLE `decoration` (
 --
 
 CREATE TABLE `destory` (
+<<<<<<< Updated upstream
   `id` int(11) NOT NULL,
   `build` varchar(50) NOT NULL,
   `end_time` int(11) NOT NULL,
   `trwanie` int(11) NOT NULL,
   `villageid` int(11) NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_general_ci;
+=======
+  `id` int NOT NULL AUTO_INCREMENT,
+  `build` varchar(50) CHARACTER SET latin1 COLLATE latin1_general_ci NOT NULL,
+  `end_time` int NOT NULL,
+  `duration` int NOT NULL,
+  `villageid` int NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `villageid` (`villageid`)
+) ENGINE=MyISAM AUTO_INCREMENT=430 DEFAULT CHARSET=latin1 COLLATE=latin1_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `event_barricade_data`
+--
+
+CREATE TABLE `event_barricade_data` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
+  `points` int NOT NULL DEFAULT '0',
+  `currency` int NOT NULL DEFAULT '0',
+  `units_sent` int NOT NULL DEFAULT '0',
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `unit_skirmisher` int NOT NULL DEFAULT '0',
+  `unit_longbow` int NOT NULL DEFAULT '0',
+  `unit_bill` int NOT NULL DEFAULT '0',
+  `unit_knight` int NOT NULL DEFAULT '0',
+  `unit_pike` int NOT NULL DEFAULT '0',
+  `granted` tinyint(1) NOT NULL DEFAULT '0',
+  `stage` int NOT NULL DEFAULT '1',
+  `last_refill` int NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `user_id` (`user_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `event_catapult_data`
+--
+
+CREATE TABLE `event_catapult_data` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
+  `energy` int NOT NULL DEFAULT '0',
+  `last_energy` int NOT NULL DEFAULT '0',
+  `currency` int NOT NULL DEFAULT '0',
+  `points` int NOT NULL DEFAULT '0',
+  `destroyed` int NOT NULL DEFAULT '0',
+  `shots` int NOT NULL DEFAULT '0',
+  `hits` int NOT NULL DEFAULT '0',
+  `camps` int NOT NULL DEFAULT '1',
+  `map_size` tinyint NOT NULL DEFAULT '5',
+  `map_json` mediumtext COLLATE utf8mb4_general_ci NOT NULL,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `user_id` (`user_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `event_cave_data`
+--
+
+CREATE TABLE `event_cave_data` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
+  `energy` int NOT NULL DEFAULT '0',
+  `last_energy` int NOT NULL DEFAULT '0',
+  `health` int NOT NULL DEFAULT '100',
+  `last_health` int NOT NULL DEFAULT '0',
+  `node` int NOT NULL DEFAULT '0',
+  `monster_hp` int NOT NULL DEFAULT '0',
+  `rubies` int NOT NULL DEFAULT '0',
+  `points` int NOT NULL DEFAULT '0',
+  `done` tinyint(1) NOT NULL DEFAULT '0',
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `kills` int NOT NULL DEFAULT '0',
+  `looted` tinyint(1) NOT NULL DEFAULT '0',
+  `best` int NOT NULL DEFAULT '0',
+  `path` varchar(120) COLLATE utf8mb4_general_ci NOT NULL DEFAULT '',
+  `cave_ver` tinyint NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `user_id` (`user_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `event_horde_data`
+--
+
+CREATE TABLE `event_horde_data` (
+  `user_id` int NOT NULL,
+  `energy` int DEFAULT '10',
+  `last_energy_update` int DEFAULT NULL,
+  `guidons` int DEFAULT '0',
+  `secret_combination` varchar(100) DEFAULT NULL,
+  `locked_slots` varchar(100) DEFAULT '0,0,0,0,0',
+  `last_attempt` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`user_id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `event_horse_race`
+--
+
+CREATE TABLE `event_horse_race` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
+  `distance` int DEFAULT '0',
+  `energy` int DEFAULT '10',
+  `trophies` int DEFAULT '0',
+  `last_energy_update` int DEFAULT '0',
+  `race_cycle` int DEFAULT '0',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `user_id` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `event_monster_data`
+--
+
+CREATE TABLE `event_monster_data` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
+  `energy` int NOT NULL DEFAULT '0',
+  `last_energy` int NOT NULL DEFAULT '0',
+  `crystals` int NOT NULL DEFAULT '0',
+  `points` int NOT NULL DEFAULT '0',
+  `completed` text COLLATE utf8mb4_general_ci NOT NULL,
+  `hp` text COLLATE utf8mb4_general_ci NOT NULL,
+  `equipment` text COLLATE utf8mb4_general_ci NOT NULL,
+  `mountain` int NOT NULL DEFAULT '1',
+  `cleared` tinyint(1) NOT NULL DEFAULT '0',
+  `best` int NOT NULL DEFAULT '0',
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `user_id` (`user_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `event_notices`
+--
+
+CREATE TABLE `event_notices` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
+  `event_key` varchar(20) COLLATE utf8mb4_general_ci NOT NULL,
+  `phase` varchar(10) COLLATE utf8mb4_general_ci NOT NULL,
+  `marker` varchar(32) COLLATE utf8mb4_general_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `user_event_phase_marker` (`user_id`,`event_key`,`phase`,`marker`)
+) ENGINE=InnoDB AUTO_INCREMENT=6616 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `event_paladin_data`
+--
+
+CREATE TABLE `event_paladin_data` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
+  `tickets` int NOT NULL DEFAULT '0',
+  `last_ticket` int NOT NULL DEFAULT '0',
+  `currency` int NOT NULL DEFAULT '0',
+  `points` int NOT NULL DEFAULT '0',
+  `matches` int NOT NULL DEFAULT '0',
+  `wins` int NOT NULL DEFAULT '0',
+  `pass_claimed` text COLLATE utf8mb4_general_ci NOT NULL,
+  `game_state` mediumtext COLLATE utf8mb4_general_ci NOT NULL,
+  `last_result` text COLLATE utf8mb4_general_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `user_id` (`user_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `event_spring_data`
+--
+
+CREATE TABLE `event_spring_data` (
+  `user_id` int NOT NULL,
+  `points` int DEFAULT '0',
+  `last_point_date` date DEFAULT NULL,
+  `opened_boxes` text,
+  `created_at` int DEFAULT NULL,
+  `last_point_time` int NOT NULL DEFAULT '0',
+  PRIMARY KEY (`user_id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `event_wheel_data`
+--
+
+CREATE TABLE `event_wheel_data` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
+  `spins` int NOT NULL DEFAULT '0',
+  `last_spin` int NOT NULL DEFAULT '0',
+  `activity_count` int NOT NULL DEFAULT '0',
+  `last_activity` int NOT NULL DEFAULT '0',
+  `faster_animation` tinyint NOT NULL DEFAULT '0',
+  `wheel_json` text COLLATE utf8mb4_general_ci NOT NULL,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `user_id` (`user_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `event_winter_data`
+--
+
+CREATE TABLE `event_winter_data` (
+  `user_id` int NOT NULL,
+  `points` int DEFAULT '0',
+  `opened_boxes` text,
+  `last_point_time` int NOT NULL DEFAULT '0',
+  `created_at` int DEFAULT NULL,
+  PRIMARY KEY (`user_id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+>>>>>>> Stashed changes
 
 -- --------------------------------------------------------
 
@@ -595,10 +979,19 @@ CREATE TABLE `farm_targets` (
 --
 
 CREATE TABLE `favorite` (
+<<<<<<< Updated upstream
   `id` int(11) NOT NULL,
   `gracz` int(11) NOT NULL,
   `wioska` int(11) NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_general_ci;
+=======
+  `id` int NOT NULL AUTO_INCREMENT,
+  `player` int NOT NULL,
+  `village` int NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `player` (`player`)
+) ENGINE=MyISAM AUTO_INCREMENT=6 DEFAULT CHARSET=latin1 COLLATE=latin1_general_ci;
+>>>>>>> Stashed changes
 
 -- --------------------------------------------------------
 
@@ -697,10 +1090,19 @@ CREATE TABLE `f_ankiety` (
 --
 
 CREATE TABLE `history` (
+<<<<<<< Updated upstream
   `id` int(11) NOT NULL,
   `graczid` int(11) NOT NULL,
   `wioska` int(11) NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_general_ci;
+=======
+  `id` int NOT NULL AUTO_INCREMENT,
+  `player_id` int NOT NULL,
+  `village` int NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `player_id` (`player_id`)
+) ENGINE=MyISAM AUTO_INCREMENT=5051 DEFAULT CHARSET=latin1 COLLATE=latin1_general_ci;
+>>>>>>> Stashed changes
 
 -- --------------------------------------------------------
 
@@ -1030,6 +1432,7 @@ CREATE TABLE `paypal_orders` (
 --
 
 CREATE TABLE `players` (
+<<<<<<< Updated upstream
   `id` int(11) NOT NULL,
   `ilosc` int(11) NOT NULL,
   `time` int(11) NOT NULL
@@ -1107,6 +1510,13 @@ CREATE TABLE `premium_buildings` (
   `priority` int(11) DEFAULT 5,
   `enabled` tinyint(1) DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+=======
+  `id` int NOT NULL AUTO_INCREMENT,
+  `amount` int NOT NULL,
+  `time` int NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=MyISAM AUTO_INCREMENT=6 DEFAULT CHARSET=latin1 COLLATE=latin1_general_ci;
+>>>>>>> Stashed changes
 
 -- --------------------------------------------------------
 
@@ -1392,6 +1802,7 @@ CREATE TABLE `reports` (
   `see_def_units` int(11) NOT NULL DEFAULT 1,
   `ally` int(11) NOT NULL,
   `allyname` varchar(200) CHARACTER SET latin1 COLLATE latin1_german1_ci NOT NULL,
+<<<<<<< Updated upstream
   `from_username` varchar(200) NOT NULL,
   `to_username` varchar(200) NOT NULL,
   `sorowce_poz` varchar(100) NOT NULL,
@@ -1403,6 +1814,26 @@ CREATE TABLE `reports` (
   `pala_find_item` varchar(55) NOT NULL,
   `bonus_noc` int(11) NOT NULL DEFAULT 0
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+=======
+  `from_username` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `to_username` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `resources` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `buildings` varchar(300) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `att_paladin_item` varchar(55) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `def_paladin_item` varchar(55) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `att_paladin_name` varchar(35) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `def_paladin_name` varchar(35) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `paladin_find_item` varchar(55) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `night_bonus` int NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  KEY `receiver_userid` (`receiver_userid`),
+  KEY `group` (`in_group`),
+  KEY `idx_reports_is_new` (`is_new`),
+  KEY `idx_reports_user_group` (`receiver_userid`,`in_group`,`id`),
+  KEY `idx_reports_user_new` (`receiver_userid`,`is_new`),
+  KEY `idx_reports_time` (`time`)
+) ENGINE=MyISAM AUTO_INCREMENT=179461 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+>>>>>>> Stashed changes
 
 -- --------------------------------------------------------
 
@@ -1413,10 +1844,20 @@ CREATE TABLE `reports` (
 CREATE TABLE `research` (
   `id` int(11) NOT NULL,
   `research` varchar(30) CHARACTER SET latin1 COLLATE latin1_german1_ci NOT NULL,
+<<<<<<< Updated upstream
   `villageid` int(11) NOT NULL,
   `end_time` int(11) NOT NULL,
   `trwanie` int(11) NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+=======
+  `villageid` int NOT NULL,
+  `end_time` int NOT NULL,
+  `duration` int NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `villageid` (`villageid`),
+  KEY `idx_research_end_time` (`end_time`)
+) ENGINE=MyISAM AUTO_INCREMENT=30359 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+>>>>>>> Stashed changes
 
 -- --------------------------------------------------------
 
@@ -1438,6 +1879,7 @@ CREATE TABLE `research_queue` (
 -- Estrutura da tabela `rezerwacje`
 --
 
+<<<<<<< Updated upstream
 CREATE TABLE `rezerwacje` (
   `id` int(11) NOT NULL,
   `do_wioski` int(11) NOT NULL,
@@ -1446,6 +1888,19 @@ CREATE TABLE `rezerwacje` (
   `start` int(11) NOT NULL,
   `koniec` int(11) NOT NULL,
   `od_gname` varchar(100) NOT NULL
+=======
+CREATE TABLE `reservations` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `to_village` int NOT NULL,
+  `from_player` int NOT NULL,
+  `from_ally` int NOT NULL,
+  `start` int NOT NULL,
+  `end_time` int NOT NULL,
+  `from_name` varchar(100) CHARACTER SET latin1 COLLATE latin1_general_ci NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx1` (`from_player`),
+  KEY `idx2` (`from_ally`)
+>>>>>>> Stashed changes
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_general_ci;
 
 -- --------------------------------------------------------
@@ -1578,6 +2033,7 @@ CREATE TABLE `support_post` (
 --
 
 CREATE TABLE `topics` (
+<<<<<<< Updated upstream
   `id` int(11) NOT NULL,
   `nazwa` text NOT NULL,
   `typ` int(11) NOT NULL DEFAULT 0,
@@ -1607,6 +2063,27 @@ CREATE TABLE `twozenie_osady` (
   `okrag` int(11) NOT NULL DEFAULT 1,
   `osad_na_okragu` int(11) NOT NULL DEFAULT 0,
   `suma_wiosek` int(11) NOT NULL DEFAULT 0
+=======
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` text CHARACTER SET latin1 COLLATE latin1_general_ci NOT NULL,
+  `type` int NOT NULL DEFAULT '0',
+  `player_id` int NOT NULL,
+  `forum` int NOT NULL,
+  `last_ptime` int NOT NULL,
+  `last_pauthor` text CHARACTER SET latin1 COLLATE latin1_general_ci NOT NULL,
+  `last_puid` int NOT NULL,
+  `replies` int NOT NULL DEFAULT '0',
+  `is_close` int NOT NULL DEFAULT '0',
+  `important` int NOT NULL DEFAULT '0',
+  `first_post_id` int NOT NULL,
+  `created_at` int NOT NULL,
+  `player_name` text CHARACTER SET latin1 COLLATE latin1_general_ci NOT NULL,
+  `show_results` int NOT NULL,
+  `answer` text CHARACTER SET latin1 COLLATE latin1_general_ci NOT NULL,
+  `results` text CHARACTER SET latin1 COLLATE latin1_general_ci NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `forum` (`forum`)
+>>>>>>> Stashed changes
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_general_ci;
 
 -- --------------------------------------------------------
@@ -1616,6 +2093,7 @@ CREATE TABLE `twozenie_osady` (
 --
 
 CREATE TABLE `unit_place` (
+<<<<<<< Updated upstream
   `unit_spear` int(11) DEFAULT 0,
   `unit_sword` int(11) DEFAULT 0,
   `unit_axe` int(11) DEFAULT 0,
@@ -1632,6 +2110,27 @@ CREATE TABLE `unit_place` (
   `villages_from_id` int(11) NOT NULL DEFAULT 0,
   `villages_to_id` int(11) NOT NULL DEFAULT 0,
   `unit_militia` int(11) NOT NULL DEFAULT 0
+=======
+  `unit_spear` int DEFAULT '0',
+  `unit_sword` int DEFAULT '0',
+  `unit_axe` int DEFAULT '0',
+  `unit_monk` int DEFAULT '0',
+  `unit_archer` int NOT NULL DEFAULT '0',
+  `unit_spy` int DEFAULT '0',
+  `unit_light` int DEFAULT '0',
+  `unit_cav_archer` int NOT NULL DEFAULT '0',
+  `unit_heavy` int DEFAULT '0',
+  `unit_ram` int DEFAULT '0',
+  `unit_catapult` int DEFAULT '0',
+  `unit_snob` int DEFAULT '0',
+  `unit_paladin` int NOT NULL DEFAULT '0',
+  `villages_from_id` int NOT NULL DEFAULT '0',
+  `villages_to_id` int NOT NULL DEFAULT '0',
+  `unit_militia` int NOT NULL DEFAULT '0',
+  UNIQUE KEY `unique_place` (`villages_from_id`,`villages_to_id`),
+  KEY `villages_from_id` (`villages_from_id`),
+  KEY `villages_to_id` (`villages_to_id`)
+>>>>>>> Stashed changes
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
 
 -- --------------------------------------------------------
@@ -1641,6 +2140,7 @@ CREATE TABLE `unit_place` (
 --
 
 CREATE TABLE `users` (
+<<<<<<< Updated upstream
   `tw_id` int(11) NOT NULL,
   `id` int(11) NOT NULL,
   `hkey` varchar(50) NOT NULL,
@@ -1780,11 +2280,153 @@ CREATE TABLE `users` (
   `premium_expires` bigint(20) DEFAULT 0 COMMENT 'Premium expiration timestamp',
   `farm_templates` text DEFAULT NULL COMMENT 'Farm assistant templates A and B',
   `research_targets` text DEFAULT NULL COMMENT 'Research target levels',
+=======
+  `tw_id` int NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `hkey` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `username` varchar(150) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `password` varchar(255) COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT '',
+  `start_gaming` int NOT NULL,
+  `last_restart` int DEFAULT '0',
+  `banned` enum('0','1') COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT '0',
+  `ban_reason` text CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `ban_start` int NOT NULL,
+  `ban_end_time` int NOT NULL,
+  `ban_number` int NOT NULL DEFAULT '0',
+  `admin` enum('0','1') CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT '0',
+  `memo_name` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT 'Notatka',
+  `premium_p` int NOT NULL DEFAULT '0',
+  `villages` int NOT NULL,
+  `points` int NOT NULL,
+  `ennobled_by` varchar(90) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `support_new` int NOT NULL DEFAULT '0',
+  `new_post` int NOT NULL DEFAULT '0',
+  `ally` int NOT NULL DEFAULT '-1',
+  `ally_title` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `ally_found` int NOT NULL DEFAULT '0',
+  `ally_lead` int NOT NULL DEFAULT '0',
+  `ally_invite` int NOT NULL DEFAULT '0',
+  `ally_diplomacy` int NOT NULL DEFAULT '0',
+  `ally_mass_mail` int NOT NULL DEFAULT '0',
+  `ally_mod_forum` int NOT NULL DEFAULT '0',
+  `ally_forum_switch` int NOT NULL DEFAULT '0',
+  `ally_forum_trust` int NOT NULL DEFAULT '0',
+  `rank` int NOT NULL,
+  `villages_mode` varchar(25) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT 'prod',
+  `attacks` int DEFAULT '0',
+  `new_report` int NOT NULL DEFAULT '0',
+  `new_mail` int DEFAULT '0',
+  `mails_per_page` int NOT NULL DEFAULT '12',
+  `reports_per_page` int NOT NULL DEFAULT '15',
+  `market_sell` varchar(10) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT 'all',
+  `market_buy` varchar(10) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT 'all',
+  `market_ratio_max` varchar(5) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT '3',
+  `killed_units_att` int NOT NULL,
+  `killed_units_att_rank` int NOT NULL,
+  `killed_units_def` int NOT NULL,
+  `killed_units_def_rank` int NOT NULL,
+  `killed_units_altogether` int NOT NULL,
+  `killed_units_altogether_rank` int NOT NULL,
+  `do_action` varchar(32) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `last_activity` int NOT NULL,
+  `birthday` varchar(10) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `vacation_id` int NOT NULL DEFAULT '-1',
+  `vacation_name` varchar(150) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `vacation_accept` int NOT NULL DEFAULT '0',
+  `b_day` int NOT NULL,
+  `b_month` int NOT NULL,
+  `b_year` int NOT NULL,
+  `sex` enum('f','m','x') CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT 'x',
+  `home` varchar(150) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `image` varchar(20) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `personal_text` longtext CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `personal_text_bb` longtext CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `window_width` int NOT NULL DEFAULT '840',
+  `show_toolbar` int NOT NULL DEFAULT '1',
+  `quickbar_buildings` text COLLATE utf8mb3_unicode_ci COMMENT 'JSON array of building keys for custom quickbar (max 8)',
+  `dyn_menu` int NOT NULL DEFAULT '1',
+  `confirm_queue` int NOT NULL DEFAULT '1',
+  `map_size` int NOT NULL DEFAULT '9',
+  `classic_graphics` int NOT NULL DEFAULT '0',
+  `memo` longtext CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `memo_bb` longtext CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `map_reload` text CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `current_page` int NOT NULL DEFAULT '0',
+  `o_labels` smallint NOT NULL DEFAULT '1',
+  `o_style` smallint NOT NULL DEFAULT '1',
+  `o_anims` smallint NOT NULL DEFAULT '0',
+  `coins` bigint NOT NULL DEFAULT '0',
+  `looted_resources` bigint NOT NULL DEFAULT '0',
+  `farmed_villages` int NOT NULL DEFAULT '0',
+  `destroyed_buildings` int NOT NULL DEFAULT '0',
+  `destroyed_walls` int NOT NULL DEFAULT '0',
+  `killed_nobles` int NOT NULL DEFAULT '0',
+  `attacked_players` int NOT NULL DEFAULT '0',
+  `def_spy_attacks` int NOT NULL DEFAULT '0',
+  `destroyed_armies` int NOT NULL DEFAULT '0',
+  `offers` int NOT NULL DEFAULT '0',
+  `days_in_ally` int NOT NULL DEFAULT '0',
+  `awards_ally` int NOT NULL DEFAULT '0',
+  `awards_lastarel` int NOT NULL DEFAULT '0',
+  `conquered_self` int NOT NULL DEFAULT '0',
+  `noble_bad_luck` int NOT NULL DEFAULT '0',
+  `knight_all_items` int NOT NULL DEFAULT '0',
+  `own_units_lost` bigint NOT NULL DEFAULT '0',
+  `killed_units_support` bigint NOT NULL DEFAULT '0',
+  `support_other_players` int NOT NULL DEFAULT '0',
+  `killed_units` bigint NOT NULL DEFAULT '0',
+  `successful_reservations` int NOT NULL DEFAULT '0',
+  `game_starts` int NOT NULL DEFAULT '0',
+  `daily_looted_resources` int NOT NULL DEFAULT '0',
+  `daily_farmed_villages` int NOT NULL DEFAULT '0',
+  `daily_killed_att` int NOT NULL DEFAULT '0',
+  `daily_killed_def` int NOT NULL DEFAULT '0',
+  `daily_conquests` int NOT NULL DEFAULT '0',
+  `award_levels` longtext CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `paladins` int NOT NULL DEFAULT '0',
+  `paladin_name` varchar(35) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT 'Paladino',
+  `paladin_train` int NOT NULL DEFAULT '0',
+  `paladin_items` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `paladin_village` int NOT NULL,
+  `paladin_to_next_item` int NOT NULL DEFAULT '0',
+  `paladin_current_item` varchar(55) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `daily_awards` longtext CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `reservation_limit` int NOT NULL DEFAULT '10',
+  `awards_points` int NOT NULL DEFAULT '0',
+  `day_aw_points` int NOT NULL DEFAULT '0',
+  `awards_points_all` int NOT NULL DEFAULT '0',
+  `noble_good_luck` int NOT NULL DEFAULT '0',
+  `award_rank` int NOT NULL DEFAULT '1',
+  `groups` longtext CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `current_group` varchar(75) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT 'all',
+  `villages_per_page` int NOT NULL DEFAULT '30',
+  `toolbar` varchar(15000) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT 'a:9:{i:0;a:3:{s:7:"obrazek";s:30:"/ds_graphic/buildings/main.png";s:5:"name";s:6:"Edificio Principal";s:4:"link";s:45:"game.php?village=[akuvillage]&amp;screen=main";}i:1;a:3:{s:7:"foto";s:34:"/ds_graphic/buildings/barracks.png";s:5:"nome";s:7:"quartel";s:4:"link";s:49:"game.php?village=[akuvillage]&amp;screen=barracks";}i:2;a:3:{s:7:"foto";s:32:"/ds_graphic/buildings/stable.png";s:5:"name";s:7:"EstÃ¡bulo";s:4:"link";s:47:"game.php?village=[akuvillage]&amp;screen=stable";}i:3;a:3:{s:7:"obrazek";s:32:"/ds_graphic/buildings/garage.png";s:5:"name";s:8:"Warsztat";s:4:"link";s:47:"game.php?village=[akuvillage]&amp;screen=garage";}i:4;a:3:{s:7:"obrazek";s:30:"/ds_graphic/buildings/snob.png";s:5:"name";s:5:"Paï¿½ac";s:4:"link";s:45:"game.php?village=[akuvillage]&amp;screen=snob";}i:5;a:3:{s:7:"obrazek";s:31:"/ds_graphic/buildings/smith.png";s:5:"name";s:6:"Kuï¿½nia";s:4:"link";s:46:"game.php?village=[akuvillage]&amp;screen=smith";}i:6;a:3:{s:7:"obrazek";s:31:"/ds_graphic/buildings/place.png";s:5:"name";s:4:"Plac";s:4:"link";s:46:"game.php?village=[akuvillage]&amp;screen=place";}i:7;a:3:{s:7:"obrazek";s:32:"/ds_graphic/buildings/market.png";s:5:"name";s:5:"Rynek";s:4:"link";s:47:"game.php?village=[akuvillage]&amp;screen=market";}i:8;a:3:{s:7:"obrazek";s:34:"/ds_graphic/buildings/barracks.png";s:5:"name";s:10:"Rekrutacja";s:4:"link";s:46:"game.php?village=[akuvillage]&amp;screen=train";}}',
+  `hide_own_awards` int NOT NULL DEFAULT '1',
+  `hide_own_ranking` int NOT NULL DEFAULT '1',
+  `last_move` int NOT NULL DEFAULT '0',
+  `last_command` varchar(11) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `map_show_moral` int NOT NULL DEFAULT '1',
+  `map_show_ressis` int NOT NULL DEFAULT '1',
+  `map_show_workers` int NOT NULL DEFAULT '1',
+  `map_show_traders` int NOT NULL DEFAULT '1',
+  `map_show_troups` int NOT NULL DEFAULT '1',
+  `map_show_runtimes` int NOT NULL DEFAULT '1',
+  `map_show_mule_runtimes` int NOT NULL DEFAULT '1',
+  `snob_coins` int NOT NULL DEFAULT '0',
+  `snob_max_coins` int NOT NULL DEFAULT '0',
+  `bot` tinyint(1) DEFAULT '0',
+  `premium_points` int DEFAULT '0' COMMENT 'Premium points balance',
+  `premium_active` tinyint DEFAULT '0' COMMENT 'Premium status',
+  `premium_expires` bigint DEFAULT '0' COMMENT 'Premium expiration timestamp',
+  `farm_templates` text COLLATE utf8mb3_unicode_ci COMMENT 'Farm assistant templates A and B',
+  `research_targets` text COLLATE utf8mb3_unicode_ci COMMENT 'Research target levels',
+>>>>>>> Stashed changes
   `account_manager_expires` datetime DEFAULT NULL,
   `farm_assistant_expires` datetime DEFAULT NULL,
   `wood_production_expires` datetime DEFAULT NULL,
   `clay_production_expires` datetime DEFAULT NULL,
   `iron_production_expires` datetime DEFAULT NULL,
+<<<<<<< Updated upstream
   `premium_exchange_expires` int(11) DEFAULT 0,
   `show_active_worlds` tinyint(1) NOT NULL DEFAULT 0 COMMENT 'Show awards from other active worlds (0=hide, 1=show)',
   `show_closed_worlds` tinyint(1) NOT NULL DEFAULT 0 COMMENT 'Show awards from closed worlds (0=hide, 1=show)',
@@ -1853,6 +2495,34 @@ CREATE TRIGGER `update_ally_stats_after_user_update` AFTER UPDATE ON `users` FOR
 END
 $$
 DELIMITER ;
+=======
+  `premium_exchange_expires` int DEFAULT '0',
+  `show_active_worlds` tinyint(1) NOT NULL DEFAULT '0' COMMENT 'Show awards from other active worlds (0=hide, 1=show)',
+  `show_closed_worlds` tinyint(1) NOT NULL DEFAULT '0' COMMENT 'Show awards from closed worlds (0=hide, 1=show)',
+  `farm_assistant_auto_renew` tinyint(1) NOT NULL DEFAULT '0' COMMENT 'Auto-renew Farm Assistant subscription',
+  `account_manager_auto_renew` tinyint(1) NOT NULL DEFAULT '0' COMMENT 'Auto-renew Account Manager subscription',
+  `avatar` int DEFAULT NULL,
+  `ban_end` int NOT NULL DEFAULT '0',
+  `ort` varchar(64) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `wood_production_auto_renew` tinyint(1) NOT NULL DEFAULT '0',
+  `stone_production_auto_renew` tinyint(1) NOT NULL DEFAULT '0',
+  `iron_production_auto_renew` tinyint(1) NOT NULL DEFAULT '0',
+  `farm_auto_renew` tinyint(1) NOT NULL DEFAULT '0',
+  `storage_auto_renew` tinyint(1) NOT NULL DEFAULT '0',
+  `next_defeat_milestone` int DEFAULT '200',
+  `next_achievement_milestone` int DEFAULT '150',
+  `invite_reward_claimed` tinyint DEFAULT '0',
+  `clay_production_auto_renew` tinyint(1) DEFAULT '0',
+  `player_colors` text COLLATE utf8mb3_unicode_ci,
+  `email_attack_alerts` tinyint(1) NOT NULL DEFAULT '1',
+  PRIMARY KEY (`id`),
+  KEY `username` (`username`),
+  KEY `rank` (`rank`),
+  KEY `vacation_id` (`vacation_id`),
+  KEY `idx_users_points` (`points`),
+  KEY `idx_points` (`points`)
+) ENGINE=MyISAM AUTO_INCREMENT=199005 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+>>>>>>> Stashed changes
 
 -- --------------------------------------------------------
 
@@ -1876,6 +2546,7 @@ CREATE TABLE `user_cosmetics` (
 -- Estrutura da tabela `user_flags`
 --
 
+<<<<<<< Updated upstream
 CREATE TABLE `user_flags` (
   `id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
@@ -1885,6 +2556,29 @@ CREATE TABLE `user_flags` (
   `is_active` tinyint(1) DEFAULT 0,
   `acquired_at` int(11) NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+=======
+CREATE TABLE `village_history` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `village_id` int NOT NULL DEFAULT '0',
+  `date` int NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  KEY `village_id` (`village_id`),
+  KEY `date` (`date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `village_rings`
+--
+
+CREATE TABLE `village_rings` (
+  `ring` int NOT NULL DEFAULT '1',
+  `villages_in_ring` int NOT NULL DEFAULT '0',
+  `village_total` int NOT NULL DEFAULT '0',
+  PRIMARY KEY (`ring`)
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_general_ci;
+>>>>>>> Stashed changes
 
 -- --------------------------------------------------------
 
@@ -1893,6 +2587,7 @@ CREATE TABLE `user_flags` (
 --
 
 CREATE TABLE `villages` (
+<<<<<<< Updated upstream
   `id` int(11) NOT NULL,
   `x` int(11) NOT NULL,
   `y` int(11) NOT NULL,
@@ -1985,6 +2680,109 @@ CREATE TABLE `villages` (
   `active_flag_level` int(11) DEFAULT 0,
   `group_id` int(11) NOT NULL DEFAULT 0
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+=======
+  `id` int NOT NULL AUTO_INCREMENT,
+  `x` int NOT NULL,
+  `y` int NOT NULL,
+  `name` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `userid` int NOT NULL,
+  `r_wood` varchar(230) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT '500',
+  `r_stone` varchar(230) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT '500',
+  `r_iron` varchar(230) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT '400',
+  `r_bh` int DEFAULT '52',
+  `last_prod_time` int NOT NULL,
+  `points` int DEFAULT '26',
+  `continent` int NOT NULL,
+  `main` int DEFAULT '1',
+  `barracks` int DEFAULT '0',
+  `stable` int DEFAULT '0',
+  `church` int DEFAULT '0',
+  `garage` int DEFAULT '0',
+  `snob` int DEFAULT '0',
+  `smith` int DEFAULT '0',
+  `place` int DEFAULT '1',
+  `market` int DEFAULT '0',
+  `wood` int DEFAULT '0',
+  `stone` int DEFAULT '0',
+  `iron` int DEFAULT '0',
+  `storage` int DEFAULT '1',
+  `farm` int DEFAULT '1',
+  `hide` int DEFAULT '0',
+  `wall` int DEFAULT '0',
+  `watchtower` int DEFAULT '0',
+  `unit_spear_tec_level` int DEFAULT '1' COMMENT 'Pesquisa',
+  `unit_sword_tec_level` int DEFAULT '0' COMMENT 'Pesquisa',
+  `unit_axe_tec_level` int DEFAULT '0' COMMENT 'Pesquisa',
+  `unit_archer_tec_level` int NOT NULL DEFAULT '0' COMMENT 'Pesquisa',
+  `unit_spy_tec_level` int DEFAULT '0' COMMENT 'Pesquisa',
+  `unit_light_tec_level` int DEFAULT '0' COMMENT 'Pesquisa',
+  `unit_cav_archer_tec_level` int NOT NULL DEFAULT '0' COMMENT 'Pesquisa',
+  `unit_heavy_tec_level` int DEFAULT '0' COMMENT 'Pesquisa',
+  `unit_ram_tec_level` int DEFAULT '0' COMMENT 'Pesquisa',
+  `unit_catapult_tec_level` int DEFAULT '0' COMMENT 'Pesquisa',
+  `unit_snob_tec_level` int DEFAULT '1' COMMENT 'Pesquisa',
+  `unit_monk_tec_level` int DEFAULT '1' COMMENT 'Pesquisa',
+  `trader_away` int DEFAULT '0',
+  `main_build` varchar(20) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL COMMENT '	',
+  `all_unit_spear` int NOT NULL DEFAULT '0' COMMENT 'ocupado na aldeia',
+  `all_unit_sword` int DEFAULT '0' COMMENT 'ocupado na aldeia	',
+  `all_unit_axe` int DEFAULT '0' COMMENT 'ocupado na aldeia	',
+  `all_unit_monk` int DEFAULT '0' COMMENT 'ocupado na aldeia	',
+  `all_unit_archer` int NOT NULL DEFAULT '0' COMMENT 'ocupado na aldeia	',
+  `all_unit_spy` int DEFAULT '0' COMMENT 'ocupado na aldeia	',
+  `all_unit_light` int DEFAULT '0' COMMENT 'ocupado na aldeia	',
+  `all_unit_cav_archer` int NOT NULL DEFAULT '0' COMMENT 'ocupado na aldeia	',
+  `all_unit_heavy` int DEFAULT '0' COMMENT 'ocupado na aldeia	',
+  `all_unit_ram` int DEFAULT '0' COMMENT 'ocupado na aldeia	',
+  `all_unit_catapult` int DEFAULT '0' COMMENT 'ocupado na aldeia	',
+  `all_unit_snob` int DEFAULT '0' COMMENT 'ocupado na aldeia	',
+  `all_unit_paladin` int NOT NULL DEFAULT '0' COMMENT 'ocupado na aldeia	',
+  `recruited_snobs` int DEFAULT '0',
+  `control_villages` int DEFAULT '0',
+  `attacks` int DEFAULT '0',
+  `agreement` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT '100',
+  `agreement_current` int NOT NULL,
+  `snobed_by` int DEFAULT '-1',
+  `dealers_outside` int NOT NULL DEFAULT '0',
+  `create_time` int NOT NULL,
+  `smith_tec` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `conmap_con` varchar(10) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `statue` int DEFAULT '1',
+  `last_barbar_build` int NOT NULL DEFAULT '0',
+  `bonus` int NOT NULL DEFAULT '0',
+  `group` varchar(75) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT 'all',
+  `allw` varchar(230) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT '0',
+  `alls` varchar(230) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT '0',
+  `alli` varchar(230) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT '0',
+  `botgroup` varchar(3) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT '',
+  `militia_end_time` int NOT NULL DEFAULT '0',
+  `all_unit_militia` int NOT NULL DEFAULT '0',
+  `all_spear` int NOT NULL DEFAULT '0',
+  `all_sword` int NOT NULL DEFAULT '0',
+  `all_axe` int NOT NULL DEFAULT '0',
+  `all_archer` int NOT NULL DEFAULT '0',
+  `all_spy` int NOT NULL DEFAULT '0',
+  `all_light` int NOT NULL DEFAULT '0',
+  `all_marcher` int NOT NULL DEFAULT '0',
+  `all_heavy` int NOT NULL DEFAULT '0',
+  `all_ram` int NOT NULL DEFAULT '0',
+  `all_catapult` int NOT NULL DEFAULT '0',
+  `all_knight` int NOT NULL DEFAULT '0',
+  `all_snob` int NOT NULL DEFAULT '0',
+  `active_flag_type` varchar(50) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `active_flag_level` int DEFAULT '0',
+  `group_id` int NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `x_2` (`x`,`y`),
+  KEY `name` (`name`),
+  KEY `userid` (`userid`),
+  KEY `g1` (`group`),
+  KEY `continent` (`continent`),
+  KEY `idx_villages_userid_points` (`userid`,`points`),
+  KEY `idx_coords` (`x`,`y`),
+  KEY `idx_userid_points` (`userid`,`points`)
+) ENGINE=MyISAM AUTO_INCREMENT=199007 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+>>>>>>> Stashed changes
 
 -- --------------------------------------------------------
 

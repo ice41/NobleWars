@@ -1,12 +1,6 @@
 <?php
 
-/**
- * Turkish - Public Pages Translations
- *
- * Translations for public-facing pages (index, rules, team, help)
- */
 return [
-    // Index Page
     'index' => [
         'title' => 'Ana Sayfa',
         'meta_description' => 'Noblewars, Orta Çağ\'da geçen bir tarayıcı oyunudur. Her oyuncu küçük bir köyün efendisidir ve köyünün güç ve şöhret kazanmasına yardımcı olmalıdır.',
@@ -27,20 +21,21 @@ return [
         'enter' => 'Giriş yap',
         'recover_password' => 'Şifremi kurtar',
         'select_world' => 'Hangi dünyaya girmek istiyorsun?',
+        'closed' => 'Kapalı',
         'world' => 'Dünya',
         'enter_as_admin' => 'Çıkış',
         'admin_panel' => 'Yönetici Paneli',
         'footer' => 'Çeviri ve düzenleme by ice41 | Motor Tribos PL-Lan Sürüm 8.4 ©',
         'news' => 'Haberler',
         'error_password' => 'Şifre yanlış',
+        'error_too_many_attempts' => 'Çok fazla başarısız deneme. {minutes} dakika sonra tekrar dene.',
         'error_user_not_found' => 'Kullanıcı bulunamadı',
         'error_world_connection' => '{world} dünyasına bağlanırken hata',
         'error_world_db_not_found' => '{world} dünyasına bağlanırken hata ({db} veritabanı bulunamadı)',
         'error_account_banned' => 'Hesabınız yasaklandı.',
         'error_account_not_activated' => 'Hesabınız henüz etkinleştirilmedi.',
+        'recovery_sent' => 'E-posta kayıtlıysa kısa süre içinde bir mesaj alacaksınız.',
     ],
-
-    // Rules Page
     'rules' => [
         'title' => 'Kurallar',
         'heading' => 'Genel Oyun Kuralları',
@@ -50,8 +45,6 @@ return [
         'back_to_home' => 'Ana sayfaya dön',
         'reign_rules' => 'Krallık Kuralları',
     ],
-
-    // Team Page
     'team' => [
         'title' => 'Ekip',
         'heading' => 'Ekip',
@@ -93,8 +86,6 @@ return [
         'support_helper' => 'Destek yardımcısı',
         'customer_support' => 'Müşteri desteği',
     ],
-
-    // Help Page
     'help' => [
         'title' => 'Yardım',
         'heading' => 'Yardım Merkezi',
@@ -119,13 +110,9 @@ return [
             'not_found' => 'Sayfa bulunamadı.',
         ],
     ],
-
-    // Hall of Fame
     'hall_of_fame' => [
         'title' => 'Şöhret Salonu',
     ],
-
-    // World Information
     'world_info' => [
         'title' => 'Dünya Bilgileri',
         'heading' => 'Dünya Bilgileri',
@@ -163,6 +150,7 @@ return [
         'fields' => '{count} alan',
         'noble_system' => 'Soyluluk sistemi',
         'noble_packages' => 'Paketler',
+        'noble_academies' => 'Akademiler',
         'noble_coins' => 'Madeni para basımı',
         'noble_levels' => 'Seviyeler',
         'loyalty_drop' => 'Saldırı başına kaybedilen sadakat',
@@ -178,8 +166,6 @@ return [
         'leave_ally' => 'Kabileden ayrıl',
         'close_ally' => 'Kabile dağıt',
     ],
-
-    // Registration Page
     'register' => [
         'page_title' => 'Kayıt',
         'title' => 'Kayıt',
@@ -211,6 +197,7 @@ return [
             'username_label' => 'Kullanıcı adı:',
             'activation_code_label' => 'Etkinleştirme kodu:',
             'manual_activation' => 'Veya şu adreste manuel etkinleştir:',
+            'email_sent' => 'Bir etkinleştirme e-postası gönderdik. Gelen kutunuzu (ve spam klasörünü) kontrol edin.',
         ],
         'nav' => [
             'home' => 'Ana Sayfa',
@@ -227,14 +214,14 @@ return [
             'name_too_long' => 'Ad en fazla {max} karakter olabilir',
             'name_invalid' => 'Ad yalnızca harf, rakam ve alt çizgi içerebilir.',
             'name_taken' => 'Bu adda bir oyuncu var. Farklı bir ad seç.',
+            'name_taken_short' => 'Bu isimde bir hesap zaten var.',
             'email_taken' => 'E-posta kullanımda!',
+            'email_taken_user' => 'Bu e-posta zaten şu hesaba kayıtlı: {username}.',
             'email_invalid' => 'E-posta adresi doğru değil',
             'email_host_invalid' => 'E-posta alan adı geçerli değil (ör: gmail, hotmail vb. geçerlidir)',
             'create_error' => 'Hesap oluşturulurken hata: {error}',
         ],
     ],
-
-    // Activation Page
     'activation' => [
         'page_title' => 'Hesap Etkinleştirme',
         'title' => 'Etkinleştirme',
@@ -248,10 +235,27 @@ return [
         'invalid_code' => 'Girilen etkinleştirme kodu geçersiz.',
         'user_not_found' => 'Belirtilen kullanıcı bulunamadı.',
         'technical_error' => 'Hesap etkinleştirilirken teknik bir hata oluştu. Lütfen daha sonra tekrar dene.',
+        'resend_title' => 'Kodu almadınız mı?',
+        'resend_hint' => 'Etkinleştirilmemiş hesabın e-postasını gir, yeni bir etkinleştirme kodu gönderelim.',
+        'resend_label' => 'Hesap e-postası:',
+        'resend_placeholder' => 'senin@email.com',
+        'resend_btn' => 'Kodu yeniden gönder',
+        'resend_sent' => 'E-posta etkinleştirilmemiş bir hesaba aitse yeni bir etkinleştirme kodu gönderdik.',
+        'resend_invalid_email' => 'Geçerli bir e-posta gir.',
+        'resend_wait' => 'Başka bir kod istemeden önce bir dakika bekle.',
+        'resend_mail_subject' => 'Yeni etkinleştirme kodu — Noblewars',
+        'resend_mail_title' => 'Etkinleştirme kodu',
+        'resend_mail_greeting' => 'Merhaba',
+        'resend_mail_body' => 'Hesabının etkinleştirme kodunu yeniden gönderme isteği aldık. Aşağıdaki kodu ativar.php sayfasında kullan:',
         'login_now' => 'Şimdi Giriş Yap',
+        'register_mail_subject' => 'Hesabınızı etkinleştirin — NobleWars',
+        'register_mail_title' => 'NobleWars\'a hoş geldiniz',
+        'register_mail_greeting' => 'Merhaba',
+        'register_mail_intro' => 'Hesabınız oluşturuldu. Oyuna başlamak için aşağıdaki kodla hesabınızı etkinleştirin:',
+        'register_mail_button' => 'Hesabı Etkinleştir',
+        'register_mail_link_hint' => 'Düğme çalışmazsa bu bağlantıyı tarayıcınıza kopyalayın:',
+        'register_mail_ignore' => 'Bu hesabı siz oluşturmadıysanız bu e-postayı yok sayın.',
     ],
-
-    // Password Recovery
     'password_recovery' => [
         'title' => 'Şifre Kurtarma',
         'heading' => 'Şifre Kurtarma',
@@ -263,9 +267,8 @@ return [
         'error_email_not_found' => 'E-posta bulunamadı.',
         'success_sent' => 'Şifre kurtarma e-postası başarıyla gönderildi. Lütfen gelen kutunu kontrol et.',
         'dev_link_label' => 'Kurtarma bağlantısı (yalnızca geliştirme için):',
+        'page_title' => 'Şifre kurtarma',
     ],
-
-    // Reset Password
     'reset_password' => [
         'title' => 'Şifreyi Sıfırla',
         'heading' => 'Şifreyi Sıfırla',
@@ -286,5 +289,62 @@ return [
         'error_update_failed' => 'Şifre güncellenirken hata oluştu. Tekrar dene.',
         'success_message' => 'Şifre başarıyla değiştirildi! Artık giriş yapabilirsin.',
         'invalid_link' => 'Geçersiz veya süresi dolmuş bağlantı.',
+        'page_title' => 'Şifreyi sıfırla',
+    ],
+    'world_announce' => [
+        'subject' => 'Yeni Dünya açıldı: {world} — NobleWars',
+        'title' => 'Yeni Dünya Açıldı!',
+        'greeting' => 'Merhaba',
+        'intro' => 'NobleWars üzerinde yeni bir dünya açıldı: {world}. Şimdi katıl ve köyünü seç.',
+        'button' => 'Yeni Dünyaya Gir',
+        'link_hint' => 'Düğme çalışmazsa bu bağlantıyı tarayıcına kopyala:',
+        'ignore' => 'Bu e-postayı NobleWars üzerinde kayıtlı bir hesabın olduğu için alıyorsun.',
+    ],
+    'inactive_mail' => [
+        'subject' => 'Seni özledik, savaşçı — NobleWars',
+        'title' => 'Seni özledik, savaşçı!',
+        'greeting' => 'Merhaba',
+        'intro' => 'NobleWars\'a son ziyaretinden bu yana bir aydan fazla zaman geçti. Savaş alanı seni özlüyor.',
+        'worlds_title' => 'Kayıt olabileceğin dünyalar:',
+        'world_button' => 'Gir',
+        'unsubscribe' => 'Abonelikten çık (Unsubscribe)',
+        'ignore' => 'Bu e-postayı NobleWars\'ta bir hesabın olduğu için alıyorsun.',
+    ],
+    'unsubscribe' => [
+        'heading' => 'Abonelikten çık',
+        'ok_title' => 'Abonelik iptal edildi',
+        'ok_message' => 'Artık NobleWars bildirim e-postaları almayacaksın. Oyuna normal şekilde giriş yapmaya devam edebilirsin.',
+        'invalid_title' => 'Geçersiz bağlantı',
+        'invalid_message' => 'Bu abonelik iptal bağlantısı geçersiz veya zaten kullanılmış.',
+        'back' => 'Ana sayfaya dön',
+    ],
+    'mail' => [
+        'unsubscribe' => 'Abonelikten çık (Unsubscribe)',
+        'attack_subject' => '[NobleWars] Saldırı Uyarısı: {village} köyün saldırı altında!',
+        'attack_greeting' => 'Merhaba',
+        'attack_body' => '{village} ({x}|{y}) köyün {attacker} tarafından {origin} ({ox}|{oy}) köyünden saldırıya uğruyor!',
+        'attack_eta' => 'Saldırı {time} (sunucu saati) zamanında ulaşacak.',
+        'attack_cta' => 'Savunmanı ve desteklerini düzenlemek için hemen oyuna gir!',
+        'attack_ignore' => 'Bu uyarıyı alıyorsun çünkü e-posta saldırı uyarıların açık. Oyun ayarlarından kapatabilirsin.',
+    ],
+    'recovery_mail' => [
+        'subject' => 'Şifre kurtarma — NobleWars',
+        'title' => 'Şifre Kurtarma',
+        'greeting' => 'Merhaba',
+        'intro' => 'NobleWars hesabının şifresini sıfırlama talebi aldık.',
+        'intro2' => 'Yeni bir şifre seçmek için aşağıdaki düğmeye tıkla (bağlantı 1 saat geçerlidir):',
+        'button' => 'Şifreyi Sıfırla',
+        'link_hint' => 'Düğme çalışmazsa bu bağlantıyı tarayıcına kopyala:',
+        'ignore' => 'Bu kurtarmayı sen istemediysen bu e-postayı yoksay. Hesabın güvende kalır.',
+    ],
+    'friend_invite_mail' => [
+        'subject' => '{inviter} oyun daveti — NobleWars',
+        'title' => 'Savaşa Davetlisin!',
+        'greeting' => 'Merhaba',
+        'intro' => 'Arkadaşın {inviter} seni NobleWars savaş alanında ona katılmaya davet etti!',
+        'intro2' => 'İmparatorluğunu kur, aşılmaz surlar ör, ordulara komuta et ve dünyayı fethetmek için müttefiklerinle yan yana savaş. Daveti kabul etmek ve hesabını oluşturmak için aşağıdaki altın düğmeye tıkla:',
+        'button' => 'Daveti Kabul Et ve Oyna',
+        'link_hint' => 'Yukarıdaki düğmeyle sorun yaşarsan bu bağlantıyı tarayıcına kopyala ve yapıştır:',
+        'ignore' => 'Bu daveti aldın çünkü bir arkadaşın NobleWars üzerinde e-postanı girdi.',
     ],
 ];

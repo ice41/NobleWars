@@ -14,7 +14,7 @@ if (!empty($_SESSION['user_id'])) {
         mysqli_query($conn, "SET SESSION sql_mode = ''");
         mysqli_set_charset($conn, 'utf8');
         $uid = (int)$_SESSION['user_id'];
-        $res = mysqli_query($conn, "SELECT id, nazwa, banned, activated FROM conta WHERE id = $uid LIMIT 1");
+        $res = mysqli_query($conn, "SELECT id, name, banned, activated FROM conta WHERE id = $uid LIMIT 1");
         $row = $res ? mysqli_fetch_assoc($res) : null;
         if ($row && (int)($row['banned'] ?? 0) === 0 && (string)($row['activated'] ?? '') === '1') {
             $user_info = $row;
@@ -77,6 +77,8 @@ $lastReset = $voteHelper->lastReset();
 $current_theme = $conf['index_theme'] ?? 'classic';
 if ($current_theme === 'modern') {
     include __DIR__ . '/../app/Views/vote_modern.php';
+} elseif ($current_theme === 'classic') {
+    include __DIR__ . '/../app/Views/vote_classic.php';
 } else {
     include __DIR__ . '/../app/Views/vote_newgen.php';
 }

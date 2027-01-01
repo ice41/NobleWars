@@ -18,13 +18,11 @@ include __DIR__ . '/components/newgen_head.php';
     </header>
 
     <main class="nf-main">
-        <section class="nf-panel" style="margin-bottom: 18px;">
-            <p><strong><?= htmlspecialchars(__('public.team.support_note')) ?></strong></p>
-        </section>
+        
 
         <section class="nf-panel">
             <div class="nf-team-head">
-                <span class="nf-ico"><i class="fas fa-shield-alt"></i></span>
+                <!-- <span class="nf-ico"><i class="fas fa-shield-alt"></i></span> -->
                 <h2><?= htmlspecialchars(__('public.team.guardians')) ?></h3>
             </div>
 
@@ -125,6 +123,9 @@ include __DIR__ . '/components/newgen_head.php';
             <p style="margin-top:18px;"><?= __('public.team.footer_note') ?></p>
             <p style="margin-top:16px;"><a class="inline" href="index.php">← <?= htmlspecialchars(__('public.team.back_to_home')) ?></a></p>
         </section>
+    <section class="nf-panel" style="margin-bottom: 18px;">
+            <p><strong><a href="panel.php?tab=tickets"><?= htmlspecialchars(__('public.team.support_note')) ?></a></strong></p>
+    </section>
     </main>
 
 <?php include __DIR__ . '/components/footer_newgen.php'; ?>

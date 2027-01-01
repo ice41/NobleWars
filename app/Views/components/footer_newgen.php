@@ -10,7 +10,6 @@ $nw_footer_discord = $nw_discord ?? 'https://discord.gg/CxTTt5F6Gj';
                 <a href="index.php" class="nf-brand">
                     <span>NobleWars</span>
                 </a>
-                <p>&copy; <?= date('Y') ?> NoblesWars - by Ice41</p>
                 <div class="nf-footer-lang">
                     <span class="lbl"><?= htmlspecialchars(__('newgen.nav.language')) ?></span>
                     <?php include __DIR__ . '/language_selector_public.php'; ?>
@@ -53,7 +52,7 @@ $nw_footer_discord = $nw_discord ?? 'https://discord.gg/CxTTt5F6Gj';
         </div>
 
         <div class="nf-footer-bottom">
-            <span>&copy; <?= date('Y') ?> NobleWars</span>
+            <p>&copy; <?= date('Y') ?> NoblesWars - by Ice41</p>
             <span><a href="privacy.php"><?= htmlspecialchars(__('newgen.nav.privacy')) ?></a></span>
         </div>
     </footer>

@@ -71,7 +71,7 @@ function get_prod($level, $speed, $arr_production)
 
 // Fetch data for all villages
 $placeholders = str_repeat('?,', count($villageIds) - 1) . '?';
-$sql = "SELECT id, r_wood, r_stone, r_iron, r_bh, storage, wood, stone, iron, farm, last_prod_aktu, bonus 
+$sql = "SELECT id, r_wood, r_stone, r_iron, r_bh, storage, wood, stone, iron, farm, last_prod_time, bonus 
         FROM villages WHERE id IN ($placeholders) AND userid = ?";
 
 $villages = $db->fetchAll($sql, array_merge($villageIds, [(int) $sessionData['userid']]));
@@ -93,7 +93,7 @@ foreach ($villages as $village) {
     }
 
     // Production Calculation based on time elapsed
-    $last_prod = $village['last_prod_aktu'];
+    $last_prod = $village['last_prod_time'];
     $time_diff = $timenow - $last_prod;
 
     if ($time_diff > 0) {
@@ -129,7 +129,7 @@ foreach ($villages as $village) {
     // Persist to DB if changed or time elapsed
     if ($time_diff > 0) {
         $db->query(
-            "UPDATE villages SET r_wood = ?, r_stone = ?, r_iron = ?, last_prod_aktu = ? WHERE id = ? AND userid = ?",
+            "UPDATE villages SET r_wood = ?, r_stone = ?, r_iron = ?, last_prod_time = ? WHERE id = ? AND userid = ?",
             [$r_wood, $r_stone, $r_iron, $timenow, $village['id'], (int) $sessionData['userid']]
         );
     }

@@ -2,12 +2,12 @@
 
 return [
     'no_user' => 'Não existe nenhum jogador com este nome',
-    'wrong_password' => 'Senha incorreta',
+    'wrong_password' => 'Palavra-passe incorreta',
     'account_banned' => 'A sua conta está banida.',
     'account_not_activated' => 'A sua conta ainda não foi activada.',
     'confirm_rules' => 'Deve confirmar as <a href="rules.php">Regras</a>!',
-    'password_too_short' => 'A senha deve conter pelo menos 4 caracteres',
-    'passwords_dont_match' => 'Os campos senha e senha repetida devem ser idênticos',
+    'password_too_short' => 'A palavra-passe deve conter pelo menos 4 caracteres',
+    'passwords_dont_match' => 'Os campos palavra-passe e palavra-passe repetida devem ser idênticos',
     'name_too_short' => 'O nome deve conter pelo menos 4 caracteres',
     'name_too_long' => 'O nome pode conter até 75 caracteres',
     'name_spaces_only' => 'O nome não pode conter apenas espaços',

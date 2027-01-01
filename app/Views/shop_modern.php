@@ -10,7 +10,7 @@ $links = $links ?? [
     'world_info.php' => __('public.world_info.title'),
     'help.php' => __('public.help.title'),
 ];
-$mp_username = (string)($user['nazwa'] ?? '');
+$mp_username = (string)($user['name'] ?? '');
 $mp_balance = (int)($balance ?? 0);
 ?>
 <!DOCTYPE html>

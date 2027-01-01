@@ -15,7 +15,7 @@ mysqli_set_charset($conn, 'utf8');
 $uid = (int)($_SESSION['user_id'] ?? 0);
 $user = null;
 if ($uid > 0) {
-    $res = mysqli_query($conn, "SELECT id, nazwa, email, premium_p, ip_reg, date_reg, banned, activated FROM conta WHERE id = $uid LIMIT 1");
+    $res = mysqli_query($conn, "SELECT id, name, email, premium_p, ip_reg, date_reg, banned, activated FROM conta WHERE id = $uid LIMIT 1");
     $row = $res ? mysqli_fetch_assoc($res) : null;
     if ($row && (int)($row['banned'] ?? 0) === 0 && (string)($row['activated'] ?? '') === '1') {
         $user = $row;

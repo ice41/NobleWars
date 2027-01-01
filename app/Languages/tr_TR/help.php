@@ -27,6 +27,8 @@ return [
             'iron' => 'Demir',
             'population' => 'Nüfus',
         ],
+        'special_intro' => 'Bazı binaların oyunda belirli mekanikleri ve amaçları vardır:',
+        'special_title' => 'Özel Binalar',
     ],
     'units' => [
         'title' => 'Birimler',

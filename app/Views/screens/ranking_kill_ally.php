@@ -30,9 +30,9 @@
                     <th width="25%"><?= __('screens.ranking.eliminated') ?></th>
                 </tr>
                 <?php foreach ($ally_rangs as $allyinfo): ?>
-                    <tr class="<?= ($allyinfo['rang'] === $aktu) ? 'lit' : '' ?>">
+                    <tr class="<?= ($allyinfo['rank'] === $aktu) ? 'lit' : '' ?>">
                         <td class="lit-item">
-                            <?= $allyinfo['rang'] ?>
+                            <?= $allyinfo['rank'] ?>
                         </td>
                         <td class="lit-item">
                             <?php

@@ -63,7 +63,7 @@ $unitsLib = new UnitsLibrary($worldDb);
 
 // Get research queue
 $research_queue = $db->fetchAll(
-    "SELECT id, research as unit, end_time, trwanie FROM research WHERE villageid = ? ORDER BY id",
+    "SELECT id, research as unit, end_time, duration FROM research WHERE villageid = ? ORDER BY id",
     [$villageId]
 );
 

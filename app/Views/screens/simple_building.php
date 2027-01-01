@@ -36,7 +36,7 @@ if ($max_stage > 3) {
                 <tr>
                     <td width="200">
                         <img src="graphic/icons/resources.png" alt="" />
-                        <?= $lev['opis'] ?>
+                        <?= $lev['description'] ?>
                     </td>
                     <td>
                         <b><?= $lev['produkcja'] ?></b>
@@ -53,7 +53,7 @@ if ($max_stage > 3) {
                 <tr>
                     <td width="200">
                         <img src="graphic/<?= $screen ?>.png" alt="" />
-                        <?= $lev['opis'] ?>
+                        <?= $lev['description'] ?>
                     </td>
                     <td>
                         <b><?= $lev['produkcja'] ?></b>
@@ -101,7 +101,7 @@ if ($max_stage > 3) {
             <?php foreach ($wall_arr as $lev): ?>
                 <tr>
                     <td>
-                        <?= $lev['opis'] ?>
+                        <?= $lev['description'] ?>
                     </td>
                     <td>
                         <?= $lev['bonus'] ?>

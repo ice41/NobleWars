@@ -320,12 +320,54 @@
 	font-size: medium
 }
 
+.horse-race-page {
+	max-width: 880px;
+	margin: 0 auto;
+}
+
+#horse-shop-modal,
+#horse-shop-modal h3,
+#horse-shop-modal p,
+#double-chance-modal,
+#double-chance-modal h3,
+#double-chance-modal p,
+#double-chance-modal > div,
+#double-chance-modal strong,
+#buy-energy-modal,
+#buy-energy-modal h3,
+#buy-energy-modal p,
+#buy-energy-modal > div,
+#buy-energy-modal strong {
+	color: #3a2a12 !important;
+}
+
+/* Botoes legiveis nos modais claros com o tema dark */
+.theme-dark #horse-shop-modal .btn,
+.theme-dark #horse-shop-modal button,
+.theme-dark #double-chance-modal .btn,
+.theme-dark #double-chance-modal button,
+.theme-dark #buy-energy-modal .btn,
+.theme-dark #buy-energy-modal button {
+	background: linear-gradient(to bottom, #724c32 0%, #4b301f 50%, #352115 100%) !important;
+	border-color: #352115 !important;
+	color: #f5e1bc !important;
+	text-shadow: none !important;
+}
+.theme-dark #horse-shop-modal .btn:hover,
+.theme-dark #horse-shop-modal button:hover,
+.theme-dark #double-chance-modal .btn:hover,
+.theme-dark #double-chance-modal button:hover,
+.theme-dark #buy-energy-modal .btn:hover,
+.theme-dark #buy-energy-modal button:hover {
+	background: linear-gradient(to bottom, #875b3c 0%, #5d3d28 50%, #462c1d 100%) !important;
+	color: #fff !important;
+}
+
 .horse-race-event {
 	background-image: url("/graphic/events/horse_race/crowd.webp");
 	background-position: bottom center;
 	background-repeat: no-repeat;
-	background-size: 200px 100px;
-	background-position:bottom center;
+	background-size: 100% 100%;
 }
 
 .mds .event-option-footer p {

@@ -291,7 +291,7 @@ if ($maxstage > 3) {
             if (!info) return;
 
             var imgOverrides = {
-                'unit_mnich': 'monge'
+                'unit_monk': 'monge'
             };
             var imgBase = imgOverrides[unit] || unit.replace('unit_', '');
 

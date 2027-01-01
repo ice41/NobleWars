@@ -40,13 +40,13 @@
                     <a href="game.php?village=<?= $village['id'] ?>&screen=info_player&id=<?= $arr['id'] ?>">
                         <?= htmlspecialchars($arr['username']) ?>
                     </a>
-                    <?php if (!empty($arr['ally_titel'])): ?>
-                        (<?= htmlspecialchars($arr['ally_titel']) ?>)
+                    <?php if (!empty($arr['ally_title'])): ?>
+                        (<?= htmlspecialchars($arr['ally_title']) ?>)
                     <?php endif; ?>
                 </td>
                 <td class="lit-item"><?= $rank ?></td>
                 <td class="lit-item"><?= format_number($arr['points']) ?></td>
-                <td class="lit-item"><?= $arr['rang'] ?></td>
+                <td class="lit-item"><?= $arr['rank'] ?></td>
                 <td class="lit-item"><?= format_number($arr['villages']) ?></td>
 
                 <?php if (($user['ally_lead'] ?? 0) === 1 || ($user['ally_found'] ?? 0) === 1): ?>

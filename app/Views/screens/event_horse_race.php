@@ -11,6 +11,7 @@ $timeStr = sprintf("%02d:%02d:%02d", floor($timeToNext/3600), floor(($timeToNext
 
 
 
+<div class="horse-race-page">
 <table  class="w-100 mb-20">
     <tr>
         <td valign="top"  class="p-10" style="width: 100px;">
@@ -186,6 +187,7 @@ $timeStr = sprintf("%02d:%02d:%02d", floor($timeToNext/3600), floor(($timeToNext
         </table>
     </div>
 </div>
+</div><!-- /.horse-race-page -->
 
 <!-- Shop Modal -->
 <div id="horse-shop-modal"  style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:#e3d5b8; border:2px solid #8c5f0d; padding:20px; z-index:1000; width:800px; max-height:80vh; overflow-y:auto;">

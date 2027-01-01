@@ -128,7 +128,7 @@ if ($selectedWorld === null && !empty($worlds_list)) {
 
                                 $nobleStyle = (int) ($cfg['noble_style'] ?? 1);
                                 if ($nobleStyle === 0) {
-                                    $nobleSystem = __('public.world_info.noble_packages');
+                                    $nobleSystem = __('public.world_info.noble_academies');
                                 } elseif ($nobleStyle === 1) {
                                     $nobleSystem = __('public.world_info.noble_coins');
                                 } else {

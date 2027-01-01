@@ -14,9 +14,9 @@
                     <th width="60"><?= __('screens.ranking.total_villages') ?></th>
                 </tr>
                 <?php foreach ($continent_rangs as $userinfo): ?>
-                    <tr class="<?= ($userinfo['rang'] === $aktu) ? 'lit' : '' ?>">
+                    <tr class="<?= ($userinfo['rank'] === $aktu) ? 'lit' : '' ?>">
                         <td class="lit-item">
-                            <?= $userinfo['rang'] ?>
+                            <?= $userinfo['rank'] ?>
                         </td>
                         <td class="lit-item">
                             <?php

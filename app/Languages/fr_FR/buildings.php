@@ -1,10 +1,5 @@
 <?php
 
-/**
- * French (FR) - Buildings Translation
- * 
- * All building names and descriptions
- */
 return [
     'main' => [
         'name' => 'Quartier général',
@@ -81,5 +76,12 @@ return [
     'watchtower' => [
         'name' => 'Tour de guet',
         'description' => 'La Tour de guet détecte les attaques entrantes et fournit des informations sur leur composition.',
+    ],
+    'popup' => [
+        'costs' => 'Frais',
+        'level' => 'Niveau',
+        'max_level' => 'Niveau d\'extension maximum :',
+        'pop_and_total' => 'Population / Total',
+        'requirements' => 'Niveaux de construction requis',
     ],
 ];

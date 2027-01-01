@@ -12,3 +12,5 @@ $conf['smtp_user'] = '';          // Utilizador/Email SMTP (se requerer autentic
 $conf['smtp_pass'] = '';          // Senha do SMTP (se requerer autenticação)
 $conf['from_email'] = '';
 $conf['from_name'] = 'NoReply - NobleWars';
+$conf['unsubscribe_secret'] = 'nw_unsub_7f3a9c2e5b814d6f0a9e2c4b6d8f1a3e';
+$conf['site_url'] = 'https://noblewars.ice41.pt';

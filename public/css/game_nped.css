@@ -3095,6 +3095,22 @@ body.theme-nped { padding-bottom: 60px !important; }
     font-weight: bold !important;
     display: inline-block !important;
 }
+.theme-nped .vis td a.btn-overview-event.btn-event-winter,
+.theme-nped .vis td a.btn-overview-event.btn-event-barricade,
+.theme-nped .vis td a.btn-overview-event.btn-event-cave,
+.theme-nped .vis td a.btn-overview-event.btn-event-paladin,
+.theme-nped .vis td a.btn-overview-event.btn-event-monster,
+.theme-nped .vis td a.btn-overview-event.btn-event-catapult,
+.theme-nped .vis td a.btn-overview-event.btn-event-wheel {
+    padding: 10px 15px !important;
+    background: linear-gradient(to bottom, #a36f26, #5c3a1e) !important;
+    color: #ffffff !important;
+    border-radius: 4px !important;
+    text-decoration: none !important;
+    font-weight: bold !important;
+    display: inline-block !important;
+}
+
 .mr-5px {
     margin-right: 5px !important;
 }

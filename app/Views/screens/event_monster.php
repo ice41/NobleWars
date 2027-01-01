@@ -133,7 +133,7 @@ $node_image = function ($node) use ($asset) {
     .monster-board { position: relative; width: 760px; max-width: 100%; height: 1013px; margin: 0 auto; background: url('<?= $asset ?>mountain.webp') center top / 100% 100% no-repeat; border: 4px solid #1c0e2a; border-radius: 0 0 6px 6px; overflow: hidden; box-sizing: border-box; }
     .monster-board * { box-sizing: border-box; }
 
-    .monster-node { position: absolute; width: 44px; height: 60px; margin-left: -22px; background-size: contain; background-position: center; background-repeat: no-repeat; background-color: transparent; border: 0; padding: 0; cursor: default; z-index: 2; }
+    .monster-node { position: absolute; width: 44px; height: 60px; margin-left: -22px; background-size: contain; background-position: center; background-repeat: no-repeat; background-color: transparent; border: 0; padding: 0; cursor: default; z-index: 2; appearance: none; -webkit-appearance: none; }
     .monster-node.unlocked { cursor: pointer; filter: drop-shadow(0 0 4px rgba(255, 225, 120, .95)); z-index: 3; }
     .monster-node.unlocked:hover { transform: scale(1.12); }
     .monster-node.done { opacity: .7; cursor: default; filter: grayscale(.25); }
@@ -177,6 +177,30 @@ $node_image = function ($node) use ($asset) {
     .monster-rank td.num, .monster-rank th.num { text-align: right; white-space: nowrap; }
     .monster-help-text { text-align: left; }
     .monster-help-text p { font-size: 12px; }
+
+    /* Texto legivel nos dialogos claros com o tema modern */
+    .monster-dialog h3,
+    .monster-dialog p,
+    .monster-dialog .stats,
+    .monster-dialog .stats strong,
+    .monster-rank td,
+    .monster-rank th { color: #3a2a12 !important; }
+    .monster-rank .bar { color: #fff !important; }
+    /* Botoes legiveis nos dialogos claros com o tema dark */
+    .theme-dark .monster-dialog button,
+    .theme-dark .monster-dialog .btn,
+    .theme-dark #monster-shop-modal .btn {
+        background: linear-gradient(to bottom, #724c32 0%, #4b301f 50%, #352115 100%) !important;
+        border-color: #352115 !important;
+        color: #f5e1bc !important;
+        text-shadow: none !important;
+    }
+    .theme-dark .monster-dialog button:hover,
+    .theme-dark .monster-dialog .btn:hover,
+    .theme-dark #monster-shop-modal .btn:hover {
+        background: linear-gradient(to bottom, #875b3c 0%, #5d3d28 50%, #462c1d 100%) !important;
+        color: #fff !important;
+    }
 </style>
 
 <div id="monster-app">
@@ -234,7 +258,7 @@ $node_image = function ($node) use ($asset) {
             <div class="modifier" title="<?= htmlspecialchars(__('screens.event_monster.bonus_help', 'Cada nível de equipamento dá +1% de cristais e +3 de dano.')) ?>">+<?= (int) $bonus_percent ?>%</div>
         </div>
 
-        <button type="button" class="monster-side shop" onclick="openMonsterShop(); return false;" title="<?= htmlspecialchars(__('screens.event_monster.shop', 'Loja do evento')) ?>">
+        <button type="button" class="monster-side shop" data-open="monster-shop-modal" title="<?= htmlspecialchars(__('screens.event_monster.shop', 'Loja do evento')) ?>">
             <img src="<?= $asset ?>shop-chest.webp" alt="">
         </button>
         <button type="button" class="monster-side rank" data-open="monster-rank-modal" title="<?= htmlspecialchars(__('screens.event_monster.ranking', 'Classificação')) ?>">
@@ -274,7 +298,7 @@ $node_image = function ($node) use ($asset) {
             }
             ?>
             <?php if ($open && !$shop_only): ?>
-                <button type="button" class="<?= $cls ?>"
+                <a href="#" role="button" tabindex="0" class="<?= $cls ?>"
                         style="left: <?= $node['left'] ?>%; bottom: <?= $node['bottom'] ?>%; background-image: url('<?= $node_image($node) ?>');"
                         data-node-open="<?= $nid ?>"
                         data-node-name="<?= htmlspecialchars($name) ?>"
@@ -283,8 +307,7 @@ $node_image = function ($node) use ($asset) {
                         data-node-reward="<?= (int) $node['reward'] ?>"
                         data-node-type="<?= htmlspecialchars($node['type']) ?>"
                         data-node-equip="<?= htmlspecialchars($equip_names[$node['equip']] ?? '') ?>"
-                        title="<?= htmlspecialchars($name) ?>">
-                </button>
+                        title="<?= htmlspecialchars($name) ?>"></a>
             <?php else: ?>
                 <div class="<?= $cls ?>"
                      style="left: <?= $node['left'] ?>%; bottom: <?= $node['bottom'] ?>%; background-image: url('<?= $node_image($node) ?>');"
@@ -406,6 +429,7 @@ $node_image = function ($node) use ($asset) {
 <script>
 (function () {
     var monsterUrl = <?= json_encode($back_url) ?>;
+    var monsterShopUrl = <?= json_encode('game.php?village=' . (int) $village['id'] . '&screen=event_monster_shop&ajax=shop_html') ?>;
     var monsterIntervalId = null;
 
     function monsterReplaceApp(html) {
@@ -430,6 +454,21 @@ $node_image = function ($node) use ($asset) {
         $('.monster-modal').addClass('hidden');
     }
 
+    function monsterLoadShop() {
+        var $content = $('#monster-shop-content');
+        if (!$content.length) { return; }
+        $content.html(<?= json_encode(__('screens.event_shop.loading', 'A carregar...')) ?>);
+        $.get(monsterShopUrl).done(function (html) {
+            $content.html(html || '');
+        }).fail(function () {
+            $content.text(<?= json_encode(__('screens.event_monster.err_generic', 'Ocorreu um erro. Tenta outra vez.')) ?>);
+        });
+    }
+    window.openMonsterShop = function () {
+        $('#monster-shop-modal').removeClass('hidden');
+        monsterLoadShop();
+    };
+
     function monsterFillModal(btn) {
         var $b = $(btn);
         var hp = parseInt($b.attr('data-node-hp'), 10) || 0;
@@ -451,9 +490,19 @@ $node_image = function ($node) use ($asset) {
         e.preventDefault();
         monsterFillModal(this);
     });
+    $(document).on('keydown', '#monster-app [data-node-open]', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            monsterFillModal(this);
+        }
+    });
     $(document).on('click', '#monster-app [data-open]', function (e) {
         e.preventDefault();
         $('#' + $(this).attr('data-open')).removeClass('hidden');
+    });
+    $(document).on('click', '#monster-app [data-open="monster-shop-modal"]', function (e) {
+        e.preventDefault();
+        monsterLoadShop();
     });
     $(document).on('click', '#monster-app [data-close]', function (e) {
         e.preventDefault();
@@ -551,24 +600,11 @@ $node_image = function ($node) use ($asset) {
 </script>
 
 <!-- Shop Modal -->
-<div id="monster-shop-modal" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:#e3d5b8; border:2px solid #8c5f0d; padding:20px; z-index:1000; width:800px; max-width:94vw; max-height:80vh; overflow-y:auto;">
-    <div class="text-right mb-10">
-        <button class="btn" onclick="$('#monster-shop-overlay, #monster-shop-modal').hide();"><?= __('screens.event_shop.close', 'Fechar') ?></button>
+<div class="monster-modal hidden" id="monster-shop-modal">
+    <div class="monster-dialog" style="width: 860px; max-width: 94vw; max-height: 88vh; overflow-y: auto; text-align: left; padding: 16px;">
+        <button type="button" class="close" data-close>&times;</button>
+        <div id="monster-shop-content"><?= __('screens.event_shop.loading', 'A carregar...') ?></div>
     </div>
-    <div id="monster-shop-content"><?= __('screens.event_shop.loading', 'A carregar...') ?></div>
 </div>
-<div id="monster-shop-overlay" class="w-100" style="display:none; position:fixed; top:0; left:0; height:100%; background:rgba(0,0,0,0.7); z-index:999;" onclick="$('#monster-shop-overlay, #monster-shop-modal').hide();"></div>
 </div><!-- /#monster-app -->
-
-<script>
-function openMonsterShop() {
-    $('#monster-shop-overlay, #monster-shop-modal').show();
-    $('#monster-shop-content').html(<?= json_encode(__('screens.event_shop.loading', 'A carregar...')) ?>);
-    $.get('/game.php?village=<?= (int) $village['id'] ?>&screen=event_monster_shop&ajax=shop_html', function(html) {
-        var $holder = $('<div>').html(html);
-        var $shop = $holder.find('#event-shop-root');
-        $('#monster-shop-content').html($shop.length ? $shop.prop('outerHTML') : html);
-    });
-}
-</script>
 <?php /* fim da vista */ ?>

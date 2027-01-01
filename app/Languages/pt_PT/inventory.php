@@ -35,4 +35,5 @@ return [
     'building_upgraded_free' => 'O edifício foi expandido em {levels} níveis gratuitamente!',
     'noble_added_instantly' => 'Um Nobre foi adicionado instantaneamente à aldeia!',
     'flags_package_opened' => 'Abriste o pacote e recebeste 3 bandeiras! Ver no ecrã de bandeiras.',
+    'cosmetic_no_art' => 'Este design de vila ainda não possui arte no jogo.',
 ];

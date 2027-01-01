@@ -27,6 +27,8 @@ return [
             'iron' => 'Żelazo',
             'population' => 'Populacja',
         ],
+        'special_intro' => 'Niektóre budynki mają w grze określoną mechanikę i cele:',
+        'special_title' => 'Budynki specjalne',
     ],
     'units' => [
         'title' => 'Jednostki',

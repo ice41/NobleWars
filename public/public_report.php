@@ -87,8 +87,8 @@ if (!$public_report['show_all']) {
     }
 
     if (!$public_report['show_buildings']) {
-        $report['budynki'] = '';
-        $report['sorowce_poz'] = '';
+        $report['buildings'] = '';
+        $report['resources'] = '';
     }
 }
 
@@ -120,8 +120,8 @@ $report['c_units'] = explode(';', $report['c_units'] ?? '');
 $report['d_units'] = explode(';', $report['d_units'] ?? '');
 $report['e_units'] = explode(';', $report['e_units'] ?? '');
 $report['hives'] = explode(';', $report['hives'] ?? '');
-$report['budynki'] = $report['budynki'] ? explode(';', $report['budynki']) : [];
-$report['sorowce_poz'] = $report['sorowce_poz'] ? explode(';', $report['sorowce_poz']) : [];
+$report['buildings'] = $report['buildings'] ? explode(';', $report['buildings']) : [];
+$report['resources'] = $report['resources'] ? explode(';', $report['resources']) : [];
 $report['f_units'] = $report['f_units'] ? explode(';', $report['f_units']) : [];
 
 // Set up required variables for the view
@@ -169,8 +169,8 @@ $buildings = [
 // Set visibility flags
 $see_def_units = ($public_report['show_all'] || $public_report['show_enemy_units']) ? 1 : 0;
 $def_out_units_see = !empty($report['f_units']) && array_sum($report['f_units']) > 0;
-$def_out_res_see = !empty($report['sorowce_poz']) && array_sum($report['sorowce_poz']) > 0;
-$has_buildings = !empty($report['budynki']) && array_sum($report['budynki']) > 0;
+$def_out_res_see = !empty($report['resources']) && array_sum($report['resources']) > 0;
+$has_buildings = !empty($report['buildings']) && array_sum($report['buildings']) > 0;
 
 // Set default values for missing fields
 $report['from_villagename'] = $report['from_villagename'] ?? __('screens.reports.public.unknown_village');

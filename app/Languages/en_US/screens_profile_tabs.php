@@ -1,3 +1,5 @@
+<?php
+return [
 // Profile Screen
 'profile' => [
 // Tab Names

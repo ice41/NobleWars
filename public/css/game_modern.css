@@ -1131,9 +1131,9 @@ body.theme-modern {
 
 /* Specific styling for the luck/morale overlay text to ensure readability */
 .theme-modern .report-view .report_transparent_overlay,
-.theme-modern .report-view .report_transparent_overlay td,
-.theme-modern .report-view .report_transparent_overlay b,
-.theme-modern .report-view .report_transparent_overlay h4 {
+.theme-modern .report-view .report_image .report_transparent_overlay td,
+.theme-modern .report-view .report_image .report_transparent_overlay b,
+.theme-modern .report-view .report_image .report_transparent_overlay h4 {
     color: var(--parchment-text) !important;
     text-shadow: none !important;
 }
@@ -4111,6 +4111,22 @@ body.theme-modern {
     font-weight: bold !important;
     display: inline-block !important;
 }
+.theme-modern .vis td a.btn-overview-event.btn-event-winter,
+.theme-modern .vis td a.btn-overview-event.btn-event-barricade,
+.theme-modern .vis td a.btn-overview-event.btn-event-cave,
+.theme-modern .vis td a.btn-overview-event.btn-event-paladin,
+.theme-modern .vis td a.btn-overview-event.btn-event-monster,
+.theme-modern .vis td a.btn-overview-event.btn-event-catapult,
+.theme-modern .vis td a.btn-overview-event.btn-event-wheel {
+    padding: 10px 15px !important;
+    background: linear-gradient(to bottom, #a36f26, #5c3a1e) !important;
+    color: #ffffff !important;
+    border-radius: 4px !important;
+    text-decoration: none !important;
+    font-weight: bold !important;
+    display: inline-block !important;
+}
+
 
 .mr-5px {
     margin-right: 5px !important;
@@ -5314,6 +5330,7 @@ body.theme-modern {
 .theme-modern .btn.btn-btr {
     background: url('../graphic/new/buttons.png?b84b6') no-repeat 3px -49px, linear-gradient(to bottom, #724c32 0%, #4b301f 50%, #352115 100%) !important;
     padding: 3px 9px 3px 25px !important;
+    min-height: 0 !important;
 }
 .theme-modern .btn.btn-btr:hover {
     background: url('../graphic/new/buttons.png?b84b6') no-repeat 3px -49px, linear-gradient(to bottom, #875b3c 0%, #5d3d28 50%, #462c1d 100%) !important;
@@ -5323,9 +5340,62 @@ body.theme-modern {
     border-color: #006712 !important;
     color: #ffffff !important;
     padding: 3px 9px 3px 25px !important;
+    min-height: 0 !important;
 }
 .theme-modern .btn.btn-premium-build:hover {
     background: url('../graphic/new/buttons.png?b84b6') no-repeat 3px -49px, linear-gradient(to bottom, #13c600 0%, #129e23 100%) !important;
     border-color: #006712 !important;
     color: #ffffff !important;
+}
+
+/* ============================================
+   Luck area inside report image — match classic theme
+   ============================================ */
+.theme-modern .report-view .report_image .report_transparent_overlay {
+    padding: 15px !important;
+}
+.theme-modern .report-view .report_image .report_transparent_overlay h4 {
+    color: #000 !important;
+    font-family: Verdana, Arial, sans-serif !important;
+    font-size: 10pt !important;
+    font-style: italic !important;
+    font-weight: 700 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    text-shadow: none !important;
+    line-height: normal !important;
+    background: none !important;
+    margin: 2px 4px !important;
+    padding: 0 !important;
+    border: none !important;
+}
+.theme-modern .report-view .report_image .report_transparent_overlay table#attack_luck {
+    margin: 0 !important;
+    width: auto !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.theme-modern .report-view .report_image .report_transparent_overlay table#attack_luck td {
+    padding: 2px 3px !important;
+    height: auto !important;
+    color: #000 !important;
+    font-size: 11px !important;
+    font-family: Verdana, Arial, sans-serif !important;
+    line-height: normal !important;
+}
+.theme-modern .report-view .report_image .report_transparent_overlay table#attack_luck td[style*="padding: 0pt"] {
+    padding: 0 !important;
+}
+.theme-modern .report-view .report_image .report_transparent_overlay table#attack_luck table.luck td {
+    padding: 0 !important;
+}
+table#attack_luck table.luck td.luck-item {
+    height: 12px !important;
+}
+table#attack_luck table.luck {
+    border: 1px solid #000 !important;
+}
+.theme-modern .report-view .report_image .report_transparent_overlay table#attack_luck b {
+    color: #000 !important;
 }

@@ -41,13 +41,18 @@
                 <form action="register.php?mode=register&action=create" method="post">
                     <div class="form-group">
                         <label><i class="fas fa-user"></i> <?= __('public.register.username') ?></label>
-                        <input name="name" type="text" value="<?= htmlspecialchars($_POST['name'] ?? '') ?>" required autofocus>
+                        <input id="reg-name" name="name" type="text" class="<?= !empty($nameTaken) ? 'is-taken' : '' ?>" value="<?= htmlspecialchars($_POST['name'] ?? '') ?>" data-msg-taken="<?= htmlspecialchars(__('public.register.errors.name_taken_short')) ?>" data-taken="<?= !empty($nameTaken) ? '1' : '0' ?>" required autofocus>
+                        <?php if (!empty($nameTaken)): ?><span id="reg-name-error" class="nf-field-error" role="alert"><?= htmlspecialchars(__('public.register.errors.name_taken_short')) ?></span><?php endif; ?>
                     </div>
                     
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
                         <div class="form-group">
                             <label><i class="fas fa-lock"></i> <?= __('public.register.password') ?></label>
-                            <input name="password" type="password" required>
+                            <input id="reg-pass" name="password" type="password" required>
+                            <div class="pw-strength" id="regPasswordStrength" data-weak="<?= htmlspecialchars(__('newgen.panel.password_strength_weak')) ?>" data-medium="<?= htmlspecialchars(__('newgen.panel.password_strength_medium')) ?>" data-strong="<?= htmlspecialchars(__('newgen.panel.password_strength_strong')) ?>">
+                                <div class="pw-strength-track"><div class="pw-strength-fill"></div></div>
+                                <span class="pw-strength-label" id="regPasswordStrengthLabel" aria-live="polite"></span>
+                            </div>
                         </div>
                         <div class="form-group">
                             <label><i class="fas fa-check-circle"></i> <?= __('public.register.confirm') ?></label>
@@ -57,7 +62,8 @@
 
                     <div class="form-group">
                         <label><i class="fas fa-envelope"></i> <?= __('public.register.email') ?></label>
-                        <input name="email" type="email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required>
+                        <input id="reg-email" name="email" type="email" class="<?= !empty($emailTaken) ? 'is-taken' : '' ?>" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" data-msg-taken-email="<?= htmlspecialchars(__('public.register.errors.email_taken')) ?>" data-taken-email="<?= !empty($emailTaken) ? '1' : '0' ?>" required>
+                        <?php if (!empty($emailTaken)): ?><span id="reg-email-error" class="nf-field-error" role="alert"><?= htmlspecialchars(__('public.register.errors.email_taken')) ?></span><?php endif; ?>
                     </div>
 
                     <div style="margin: 15px 0; font-size: 14px;">
@@ -83,14 +89,14 @@
                     <i class="fas fa-check-circle" style="font-size: 48px; color: #2e7d32; margin-bottom: 15px;"></i>
                     <h3 style="margin-bottom: 10px;"><?= __('public.register.success.heading') ?></h3>
                     <p style="margin-bottom: 20px;"><?= __('public.register.success.message') ?></p>
-                    
-                    <div style="background: #e6d5ac; padding: 15px; border-radius: 8px; border: 1px dashed #5d4037; margin-bottom: 25px;">
-                        <strong><?= __('public.register.success.activation_code_label') ?></strong><br>
-                        <code style="font-size: 20px; color: #8b2323;"><?= $activation_code ?></code>
-                    </div>
+                    <?php if (!empty($activationEmailSent)): ?>
+                        <p style="margin-bottom: 15px;"><?= htmlspecialchars(__('public.register.success.email_sent')) ?></p>
+                    <?php else: ?>
+                        <p style="margin-bottom: 15px;"><a href="ativar.php"><?= __('public.register.success.activation_required') ?></a></p>
+                    <?php endif; ?>
 
-                    <a class="medieval-button" href="ativar.php?user=<?= urlencode($new_username) ?>&code=<?= urlencode($activation_code) ?>">
-                        <?= __('public.register.success.activate_button') ?>
+                    <a class="medieval-button" href="index.php">
+                        <?= __('public.activation.login_now') ?>
                     </a>
                 </div>
             <?php endif; ?>
@@ -101,5 +107,6 @@
 
     <?php include __DIR__ . '/components/footer_modern.php'; ?>
 
+    <script src="js/register_check.js" defer></script>
 </body>
 </html>

@@ -20,6 +20,31 @@ $shop_title = sprintf(__('screens.event_shop.title', 'Loja do evento (%s)'), $ev
 .event-item-price { margin: 10px 0; font-weight: bold; color: #8c5f0d; border-top: 1px solid #c8ab78; padding-top: 10px; }
 .btn-buy { background: linear-gradient(to bottom, #2d7a2d, #1a4d1a); color: white; border: 1px solid #000; padding: 5px 10px; cursor: pointer; border-radius: 3px; font-weight: bold; width: 100%; }
 .btn-buy:hover { background: linear-gradient(to bottom, #3a9a3a, #206020); }
+/* Texto legivel nos modais claros com o tema modern */
+#event-shop-root,
+#event-shop-root h2,
+#event-shop-root .event-shop-header,
+#event-shop-root .event-item-desc { color: #3a2a12 !important; }
+/* Botoes legiveis na loja clara com o tema dark */
+.theme-dark #event-shop-root .btn-buy,
+.theme-dark #event-shop-root a.btn,
+.theme-dark #event-shop-root .btn-buy:hover,
+.theme-dark #event-shop-root a.btn:hover {
+    color: #fff !important;
+    text-shadow: none !important;
+}
+.theme-dark #event-shop-root .btn-buy {
+    background: linear-gradient(to bottom, #2d7a2d, #1a4d1a) !important;
+    border-color: #1a4d1a !important;
+}
+.theme-dark #event-shop-root a.btn {
+    background: #2d7a2d !important;
+    border-color: #1a4d1a !important;
+}
+.theme-dark #event-shop-root .btn-buy:hover,
+.theme-dark #event-shop-root a.btn:hover {
+    background: linear-gradient(to bottom, #3a9a3a, #206020) !important;
+}
 </style>
 
 <h2><?= htmlspecialchars($shop_title) ?></h2>
@@ -69,7 +94,7 @@ function buyEventShopItem(itemId, cost) {
         return;
     }
 
-    $.post('/game.php?village=<?= (int) $village['id'] ?>&screen=<?= htmlspecialchars($shop_screen) ?>&ajax_action=buy_item',
+    $.post('game.php?village=<?= (int) $village['id'] ?>&screen=<?= htmlspecialchars($shop_screen) ?>&ajax_action=buy_item',
         { item_id: itemId, cost: cost, csrf_token: typeof csrf_token !== 'undefined' ? csrf_token : '' },
         function (res) {
             if (res.success) {

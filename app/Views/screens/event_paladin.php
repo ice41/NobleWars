@@ -133,9 +133,9 @@ $render_card = function ($card, $faceUp = true, $extra_class = '') use ($card_la
     .progress-milestone.m4 { background-image: url('<?= $asset ?>silver-3.webp'); }
     .progress-milestone.final { width: 50px; }
     .progress-milestone.final img { width: 40px; height: 40px; object-fit: contain; }
-    .progress-bar { display: flex; position: relative; height: 14px; background: #241a10; border: 2px solid #9b8a70; border-radius: 3px; overflow: hidden; }
-    .progress-bar .fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(180deg, #a03a28, #c2482c 50%, #942e20); z-index: 1; }
-    .progress-bar .seg { flex: 1; border-right: 3px solid #9a9a9a; z-index: 2; box-sizing: border-box; }
+    .progress-bar { display: flex; position: relative; height: 16px; background: linear-gradient(180deg, #3d2c18, #22170c); border: 2px solid #b08a4a; border-radius: 9px; overflow: hidden; box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.35); }
+    .paladin-page .progress-bar > .fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(180deg, #ffe38f 0%, #f0b63c 48%, #c98a1c 100%) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55); border-radius: 6px 0 0 6px; transition: width 0.35s ease; z-index: 1; }
+    .paladin-page .progress-bar > .seg { flex: 1; background: transparent !important; border-right: 3px solid rgba(45, 31, 15, 0.55); border-radius: 0; z-index: 2; box-sizing: border-box; }
     .progress-bar .seg:last-child { border-right: none; }
     .progress-caption { text-align: center; font-size: 10px; margin-top: 3px; color: #5c4520; }
 
@@ -146,6 +146,9 @@ $render_card = function ($card, $faceUp = true, $extra_class = '') use ($card_la
     .board-stage { position: relative; width: 100%; max-width: 640px; margin: 0 auto; }
     .board-bg { position: relative; width: 100%; padding-bottom: 104%; background: url('<?= $asset ?>cardgame_board.webp') center / cover no-repeat; border: 1px solid #5c3a1e; border-radius: 4px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
     .board-overlay { position: absolute; inset: 0; }
+    .loss-tokens { position: absolute; left: 30.15%; right: 30.15%; top: 0.72%; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; z-index: 5; }
+    .loss-token { width: 9%; aspect-ratio: 1 / 1; }
+    .loss-token.filled { background: url('<?= $asset ?>token_red.webp') center / contain no-repeat; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6)); }
 
     .npc-hand { position: absolute; top: 4.8%; left: 5.5%; right: 5.5%; height: 19%; display: flex; align-items: center; justify-content: space-around; }
     .npc-hand .pcard, .npc-hand .pcard-empty { width: 18%; height: 88%; }
@@ -210,8 +213,8 @@ $render_card = function ($card, $faceUp = true, $extra_class = '') use ($card_la
     .pass-next .pass-next-label { font-size: 10px; color: #5c3a1e; }
     .pass-milestones { padding: 2px 5px 6px; }
     .pass-row { display: flex; align-items: center; gap: 4px; background: #efe0bd; border: 1px solid #cbb282; border-radius: 4px; padding: 3px 4px; margin-bottom: 3px; font-size: 10px; }
-    .pass-row.done { background: #dff0d8; border-color: #7eb56a; }
-    .pass-row.locked { opacity: 0.7; }
+    .pass-row.is-claimed { background: #dff0d8; border-color: #7eb56a; }
+    .pass-row.is-locked { opacity: 0.7; }
     .pass-row img { width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; }
     .pass-row .pass-info { flex: 1; min-width: 0; line-height: 1.2; }
     .pass-row .pass-reward { font-weight: bold; color: #6b4a12; }
@@ -220,8 +223,24 @@ $render_card = function ($card, $faceUp = true, $extra_class = '') use ($card_la
     .pass-rank-line { padding: 4px 6px; text-align: center; font-size: 10px; }
     .paladin-rank-badge { display: inline-block; color: #fff; font-weight: bold; padding: 1px 8px; border-radius: 8px; font-size: 10px; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45); }
 
-    .paladin-result { background: #f7ecd0; border: 2px solid #8c5f0d; border-radius: 6px; padding: 8px 10px; margin: 4px 0 8px; font-size: 12px; }
-    .paladin-result h3 { margin: 0 0 4px; font-size: 14px; }
+    .paladin-result { background: #f7ecd0; color: #3a2a12; border: 2px solid #8c5f0d; border-left-width: 6px; border-radius: 6px; padding: 9px 12px; margin: 4px 0 8px; font-size: 12px; }
+    .paladin-result.win { background: #eef7e2; border-color: #3c7a23; }
+    .paladin-result.lose { background: #fbe9e5; border-color: #a3291b; }
+    .paladin-result h3 { margin: 0 0 2px; font-size: 15px; color: #5b2a0a !important; }
+    .paladin-result.win h3 { color: #2f6d1f !important; }
+    .paladin-result.lose h3 { color: #a3291b !important; }
+    .paladin-result-margin { font-weight: bold; margin: 0 0 5px; color: #5c4214 !important; }
+    .paladin-result-score { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 6px; }
+    .paladin-score-cell { flex: 1 1 90px; background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(140, 95, 13, 0.3); border-radius: 5px; padding: 4px 6px; text-align: center; line-height: 1.1; }
+    .paladin-score-cell b { display: block; font-size: 18px; }
+    .paladin-score-cell span { font-size: 10px; color: #5c4214; text-transform: uppercase; letter-spacing: 0.3px; }
+    .paladin-score-cell.win b { color: #2f6d1f; }
+    .paladin-score-cell.lose b { color: #a3291b; }
+    .paladin-result-rewards { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+    .paladin-reward-chip { display: inline-block; padding: 2px 9px; border-radius: 10px; font-weight: bold; font-size: 12px; }
+    .paladin-reward-chip.chips { background: #f2d27a; color: #4a3308; border: 1px solid #b58a2a; }
+    .paladin-reward-chip.pass { background: #dcebcf; color: #244d17; border: 1px solid #7ea55f; }
+    .paladin-reward-note { font-size: 10px; color: #6b4a12; }
     .ranking-wrap { display: flex; gap: 10px; margin-top: 8px; }
     .ranking-box { flex: 1; background: #f7ecd0; border: 2px solid #8c5f0d; border-radius: 5px; overflow: hidden; min-width: 0; }
     .ranking-box h4 { margin: 0; background: linear-gradient(to bottom, #8e3b22, #5d2112); color: #fff; text-align: center; font-size: 11px; padding: 4px; }
@@ -245,6 +264,43 @@ $render_card = function ($card, $faceUp = true, $extra_class = '') use ($card_la
     }
 </style>
 
+<?php
+// Conta as jogadas perdidas do jogador no tabuleiro atual (mesma regra do modelo).
+$count_board_losses = function ($board) {
+    $lost = 0;
+    foreach ((array) $board as $i => $card) {
+        if (!$card || ($card['owner'] ?? '') !== 'player') {
+            continue;
+        }
+        $r = intdiv((int) $i, 3);
+        $c = (int) $i % 3;
+        $neighbors = [];
+        if ($c < 2) $neighbors[1] = (int) $i + 1;
+        if ($c > 0) $neighbors[3] = (int) $i - 1;
+        if ($r > 0) $neighbors[0] = (int) $i - 3;
+        if ($r < 2) $neighbors[2] = (int) $i + 3;
+        foreach ($neighbors as $dir => $j) {
+            if (empty($board[$j]) || ($board[$j]['owner'] ?? '') !== 'npc') {
+                continue;
+            }
+            $foeDir = ($dir + 2) % 4;
+            $mine = (int) ($card['attacks'][$dir] ?? 0);
+            $theirs = (int) ($board[$j]['attacks'][$foeDir] ?? 0);
+            if ($mine < $theirs) {
+                $lost++;
+            }
+        }
+    }
+    return $lost;
+};
+$lossTokens = 0;
+if ($game !== null) {
+    $lossTokens = min(9, $count_board_losses($game['board'] ?? []));
+} elseif ($result !== null) {
+    $lossTokens = min(9, (int) ($result['lost'] ?? 0));
+}
+?>
+
 <div id="paladin-app">
 <div id="paladin-ticket-data" style="display:none;" data-seconds="<?= (int) $tickets_seconds ?>" data-minutes="<?= (int) $tickets_minutes ?>" data-tickets="<?= (int) $tickets ?>" data-max="<?= (int) $tickets_max ?>"></div>
 <div class="paladin-page">
@@ -264,7 +320,7 @@ $render_card = function ($card, $faceUp = true, $extra_class = '') use ($card_la
     </div>
 
     <div id="paladin-help-box" class="paladin-help-box">
-        <strong><?= __('screens.event_paladin.help', 'Ajuda') ?>:</strong> <?= __('screens.event_paladin.help_text', 'Cada partida gasta 1 bilhete. Tens 5 cartas e o NPC tem o paladino no centro. Coloca uma carta numa casa livre; o NPC responde logo. No fim, cada carta tua ganha pontos às cartas vizinhas quando o ataque nessa direção é maior. Ganhas fichas e progresso no passe. Aos 25 pontos sobes de nível e recebes o Comandante de Guerra; aos 5, 10, 15 e 20 podes receber fichas. As fichas compram itens na loja do evento.') ?>
+        <strong><?= __('screens.event_paladin.help', 'Ajuda') ?>:</strong> <?= __('screens.event_paladin.help_text', 'Cada partida gasta 1 bilhete. Tens 5 cartas e o NPC 4; o paladino Paul (4/4/4/4) é sorteado para a mão de um dos dois. Coloca uma carta numa casa livre; o NPC responde logo. No fim, cada carta tua ganha pontos às cartas vizinhas quando o ataque nessa direção é maior. Ganhas fichas e progresso no passe. Aos 25 pontos sobes de nível e recebes o Comandante de Guerra; aos 5, 10, 15 e 20 podes receber fichas. As fichas compram itens na loja do evento.') ?>
     </div>
 
     <?php if ($shop_only): ?>
@@ -310,28 +366,50 @@ $render_card = function ($card, $faceUp = true, $extra_class = '') use ($card_la
             </div>
         </div>
         <div class="progress-crown" title="<?= htmlspecialchars($rank_names[min(3, $rank + 1)]) ?>">
-            <img src="<?= $rank >= 1 ? 'silver.webp' : 'silver.webp' ?>" alt="" style="<?= $rank >= 1 ? '' : 'filter: grayscale(0.7); opacity:0.6;' ?>">
+            <img src="<?= $asset ?>silver.webp" alt="" style="<?= $rank >= 1 ? '' : 'filter: grayscale(0.7); opacity:0.6;' ?>">
         </div>
     </div>
 
     <div class="paladin-layout">
         <div class="paladin-main">
             <?php if ($result !== null): ?>
-                <div class="paladin-result">
-                    <h3><?= !empty($result['victory'])
+                <?php
+                $resWon = (int) ($result['won'] ?? 0);
+                $resLost = (int) ($result['lost'] ?? 0);
+                $resDraw = (int) ($result['draw'] ?? 0);
+                $resType = !empty($result['victory']) ? 'win' : ($resWon === $resLost ? 'draw' : 'lose');
+                $resBonus = (int) ($result['bonus_currency'] ?? 0);
+                $resChips = (int) ($result['reward'] ?? 0) + $resBonus;
+                ?>
+                <div class="paladin-result <?= $resType ?>">
+                    <h3><?= $resType === 'win'
                         ? __('screens.event_paladin.win', 'Ganhaste a partida!')
-                        : (($result['won'] ?? 0) == ($result['lost'] ?? 0)
+                        : ($resType === 'draw'
                             ? __('screens.event_paladin.draw', 'Empate.')
                             : __('screens.event_paladin.lose', 'Perdeste a partida.')) ?></h3>
-                    <div><?= sprintf(__('screens.event_paladin.result_text', 'Jogadas ganhas: %d. Perdidas: %d. Empates: %d.'), (int) ($result['won'] ?? 0), (int) ($result['lost'] ?? 0), (int) ($result['draw'] ?? 0)) ?></div>
-                    <div>
-                        <?= sprintf(__('screens.event_paladin.result_reward', 'Recebeste %d fichas e %d pontos no passe.'), (int) ($result['reward'] ?? 0), (int) ($result['progress'] ?? 0)) ?>
-                        <?php if (!empty($result['bonus_currency'])): ?>
-                            (+<?= (int) $result['bonus_currency'] ?> <?= htmlspecialchars(__('screens.event_paladin.currency', 'Fichas')) ?>)
+                    <div class="paladin-result-margin">
+                        <?php if ($resType === 'win'): ?>
+                            <?= sprintf(__('screens.event_paladin.result_win_margin', 'Ganhaste por %d jogadas.'), max(0, $resWon - $resLost)) ?>
+                        <?php elseif ($resType === 'lose'): ?>
+                            <?= sprintf(__('screens.event_paladin.result_lose_margin', 'Perdeste por %d jogadas.'), max(0, $resLost - $resWon)) ?>
+                        <?php else: ?>
+                            <?= __('screens.event_paladin.result_draw_note', 'Mesmo número de jogadas ganhas e perdidas.') ?>
                         <?php endif; ?>
                     </div>
+                    <div class="paladin-result-score">
+                        <div class="paladin-score-cell win"><b><?= $resWon ?></b><span><?= __('screens.event_paladin.result_won_rounds', 'Jogadas ganhas') ?></span></div>
+                        <div class="paladin-score-cell lose"><b><?= $resLost ?></b><span><?= __('screens.event_paladin.result_lost_rounds', 'Jogadas perdidas') ?></span></div>
+                        <div class="paladin-score-cell"><b><?= $resDraw ?></b><span><?= __('screens.event_paladin.result_draws', 'Empates') ?></span></div>
+                    </div>
+                    <div class="paladin-result-rewards">
+                        <span class="paladin-reward-chip chips">+<?= $resChips ?> <?= htmlspecialchars(__('screens.event_paladin.currency', 'Fichas')) ?></span>
+                        <?php if ($resBonus > 0): ?>
+                            <span class="paladin-reward-note">(<?= sprintf(__('screens.event_paladin.result_bonus', 'inclui %d de bónus'), $resBonus) ?>)</span>
+                        <?php endif; ?>
+                        <span class="paladin-reward-chip pass"><?= sprintf(__('screens.event_paladin.result_pass_points', '+%d pontos no passe'), (int) ($result['progress'] ?? 0)) ?></span>
+                    </div>
                     <?php if (!empty($result['item_reward'])): ?>
-                        <div style="margin-top:4px; color:#1f5c1f; font-weight:bold;"><?= __('screens.event_paladin.msg_item_reward', 'Subiste de nível no passe! Recebeste o item Comandante de Guerra no inventário.') ?></div>
+                        <div style="margin-top:5px; color:#1f5c1f; font-weight:bold;"><?= __('screens.event_paladin.msg_item_reward', 'Subiste de nível no passe! Recebeste o item Comandante de Guerra no inventário.') ?></div>
                     <?php endif; ?>
                 </div>
             <?php endif; ?>
@@ -341,11 +419,7 @@ $render_card = function ($card, $faceUp = true, $extra_class = '') use ($card_la
                     <div class="board-bg"><div class="board-overlay">
                         <div class="board-grid-wrap"><div class="board-grid">
                             <?php for ($cell = 0; $cell < 9; $cell++): ?>
-                                <div class="card-drop-container <?= $cell === 4 ? 'center' : '' ?>">
-                                    <?php if ($cell === 4): ?>
-                                        <?= $render_card(['type' => 'paladin', 'paladin' => 'paul', 'attacks' => [4, 4, 4, 4], 'owner' => 'npc']) ?>
-                                    <?php endif; ?>
-                                </div>
+                                <div class="card-drop-container <?= $cell === 4 ? 'center' : '' ?>"></div>
                             <?php endfor; ?>
                         </div></div>
                     </div></div>
@@ -369,17 +443,16 @@ $render_card = function ($card, $faceUp = true, $extra_class = '') use ($card_la
                 <div class="board-stage">
                     <div class="board-bg">
                         <div class="board-overlay">
+                            <div class="loss-tokens" aria-hidden="true">
+                                <?php for ($i = 0; $i < 9; $i++): ?><span class="loss-token<?= $i < $lossTokens ? ' filled' : '' ?>"></span><?php endfor; ?>
+                            </div>
                             <div class="npc-hand">
                                 <?php for ($i = 0; $i < 4; $i++): ?><div class="pcard card-back"></div><?php endfor; ?>
                             </div>
                             <div class="board-grid-wrap">
                                 <div class="board-grid">
                                     <?php for ($cell = 0; $cell < 9; $cell++): ?>
-                                        <div class="card-drop-container <?= $cell === 4 ? 'center' : '' ?>">
-                                            <?php if ($cell === 4): ?>
-                                                <?= $render_card(['type' => 'paladin', 'paladin' => 'paul', 'attacks' => [4, 4, 4, 4], 'owner' => 'npc']) ?>
-                                            <?php endif; ?>
-                                        </div>
+                                        <div class="card-drop-container <?= $cell === 4 ? 'center' : '' ?>"></div>
                                     <?php endfor; ?>
                                 </div>
                             </div>
@@ -397,8 +470,12 @@ $render_card = function ($card, $faceUp = true, $extra_class = '') use ($card_la
                     <div class="board-stage">
                         <div class="board-bg">
                             <div class="board-overlay">
+                                <div class="loss-tokens" aria-hidden="true">
+                                    <?php for ($i = 0; $i < 9; $i++): ?><span class="loss-token<?= $i < $lossTokens ? ' filled' : '' ?>"></span><?php endfor; ?>
+                                </div>
+                                <?php $rounds_total = max(1, (int) ($game['rounds_total'] ?? 4)); ?>
                                 <div class="countdown-round">
-                                    <?= sprintf(__('screens.event_paladin.round', 'Ronda %d de %d'), (int) ($game['round'] ?? 0) + 1, 4) ?>
+                                    <?= sprintf(__('screens.event_paladin.round', 'Ronda %d de %d'), min($rounds_total, (int) ($game['round'] ?? 0) + 1), $rounds_total) ?>
                                     &middot; <?= __('screens.event_paladin.hint', 'Escolhe uma carta da mão e clica numa casa livre do tabuleiro.') ?>
                                 </div>
 
@@ -497,7 +574,7 @@ $render_card = function ($card, $faceUp = true, $extra_class = '') use ($card_la
                 </div>
                 <div class="pass-milestones">
                     <?php foreach ($milestones as $m): ?>
-                        <div class="pass-row <?= $m['claimed'] ? 'done' : ($m['reached'] ? '' : 'locked') ?>">
+                        <div class="pass-row <?= $m['claimed'] ? 'is-claimed' : ($m['reached'] ? '' : 'is-locked') ?>">
                             <img src="<?= $asset ?><?= $m['need'] >= 20 ? 'silver-3.webp' : 'silver-4.webp' ?>" alt="">
                             <div class="pass-info">
                                 <div><strong><?= (int) $m['need'] ?> <?= __('screens.event_paladin.points', 'pontos') ?></strong></div>

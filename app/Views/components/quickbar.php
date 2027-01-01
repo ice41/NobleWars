@@ -11,7 +11,10 @@ $village_id = $village['id'] ?? 0;
 // Get user's custom quickbar selection
 $quickbar_buildings = [];
 if (!empty($user['quickbar_buildings'])) {
-    $decoded = json_decode($user['quickbar_buildings'], true);
+    // O View::render escapa as strings com htmlspecialchars (as aspas do JSON
+    // viram &quot;), por isso e preciso descodificar antes do json_decode.
+    $quickbar_raw = html_entity_decode((string) $user['quickbar_buildings'], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $decoded = json_decode($quickbar_raw, true);
     if (is_array($decoded) && !empty($decoded)) {
         $quickbar_buildings = $decoded;
     }

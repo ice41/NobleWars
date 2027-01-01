@@ -32,7 +32,7 @@ $chicken_buttons = [
 ];
 ?>
 <style>
-    .wheel-page { width: 888px; max-width: 100%; margin: 0 auto; color: #3a2a12; font-family: Verdana, Arial, sans-serif; }
+    .wheel-page { width: 100%; max-width: 888px; margin: 0 auto; color: #3a2a12; font-family: Verdana, Arial, sans-serif; }
     .wheel-page a { color: #6b3f00; }
     .wheel-head { display: flex; justify-content: space-between; align-items: center; margin: 0 0 8px; }
     .wheel-head h2 { margin: 0; font-size: 20px; color: #3a2a12; font-weight: bold; }
@@ -42,8 +42,13 @@ $chicken_buttons = [
     .wheel-msg.err { background: #fbe3e1; border-color: #a3362c; color: #5a1a15; }
 
     .wheel-top { position: relative; background: #000 url('<?= $asset ?>background.webp') center / cover no-repeat; border: 2px solid #8c5f0d; border-radius: 4px; padding: 0 0 50px; overflow: hidden; box-sizing: border-box; }
-    .wheel-widget-head { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0; padding: 6px 10px; background: linear-gradient(to bottom, #e8d3a6, #cdb078); border-bottom: 1px solid #8c5f0d; font-size: 12px; font-weight: bold; color: #3a2a12; }
-    .wheel-widget-head .right { font-style: italic; font-weight: bold; white-space: nowrap; }
+    /* Os temas (modern/newgen) pintam .vis com fundo opaco; manter a imagem do evento */
+    .wheel-page .vis.wheel-top { background: #000 url('<?= $asset ?>background.webp') center / cover no-repeat !important; }
+    .wheel-widget-head { position: relative; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 0; padding: 6px 10px; background: linear-gradient(to bottom, #e8d3a6, #cdb078); border-bottom: 1px solid #8c5f0d; font-size: 12px; font-weight: bold; color: #3a2a12; }
+    .wheel-widget-head > span { min-width: 0; }
+    /* O .right global do jogo é position:absolute; aqui fica dentro do cabeçalho */
+    /* #main_layout .right do jogo base dá width:25px; aqui o texto precisa da largura toda */
+    .wheel-widget-head .right { position: static !important; right: auto !important; float: none !important; width: auto !important; min-width: 0 !important; flex: 0 0 auto; margin-left: auto; text-align: right; font-style: italic; font-weight: bold; white-space: nowrap; }
     .wheel-widget-head .js-wheel-timer { font-style: normal; }
 
     .wheel-container { width: 410px; max-width: 100%; height: 410px; position: relative; margin: 18px auto 0; user-select: none; }

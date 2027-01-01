@@ -3,6 +3,7 @@
  * TEMA CLÁSSICO - Noblewars
  * Design original fiel ao jogo.
  */
+$nw_footer_discord = $nw_discord ?? 'https://discord.gg/CxTTt5F6Gj';
 ?>
 <!DOCTYPE html>
 <html>
@@ -177,9 +178,15 @@
                                     <?php if (!empty($user_worlds)): ?>
                                         <?php foreach ($user_worlds as $world): ?>
                                             <div style="margin-bottom:10px;">
-                                                <a href="<?= htmlspecialchars(get_world_url($world, 'index.php?action=select_world&csrf_token=' . ($_SESSION['csrf_token'] ?? ''))) ?>" class="medieval-button">
-                                                    <?= __('public.index.world') ?>: <?= htmlspecialchars($world) ?>
-                                                </a>
+                                                <?php if (!empty($world_status[(string)$world])): ?>
+                                                    <span class="medieval-button" style="opacity:.55; cursor:not-allowed; display:inline-block;">
+                                                        <?= __('public.index.world') ?>: <?= htmlspecialchars($world) ?> - <?= htmlspecialchars(__('public.index.closed')) ?>
+                                                    </span>
+                                                <?php else: ?>
+                                                    <a href="<?= htmlspecialchars(get_world_url($world, 'index.php?action=select_world&csrf_token=' . ($_SESSION['csrf_token'] ?? ''))) ?>" class="medieval-button">
+                                                        <?= __('public.index.world') ?>: <?= htmlspecialchars($world) ?>
+                                                    </a>
+                                                <?php endif; ?>
                                             </div>
                                         <?php endforeach; ?>
                                     <?php endif; ?>
@@ -188,6 +195,9 @@
                                     $active_worlds_clean = array_map('strval', $active_worlds);
                                     $user_worlds_clean = array_map('strval', $user_worlds);
                                     $available_worlds = array_diff($active_worlds_clean, $user_worlds_clean);
+                                    $available_worlds = array_values(array_filter($available_worlds, function ($w) use ($world_status) {
+                                        return empty($world_status[(string)$w]);
+                                    }));
                                     if (!empty($available_worlds)):
                                     ?>
                                         <p style="font-size: 14px; margin-bottom: 5px; margin-top: 15px; color: #5d4037; text-align: left; font-family: 'MedievalSharp', cursive;"><strong>Novos Mundos:</strong></p>
@@ -216,7 +226,7 @@
                         <div>
                             <?php foreach ($news as $og): ?>
                                 <div class="news-separator"></div>
-                                <strong><?= htmlspecialchars($og['nazwa']) ?></strong>
+                                <strong><?= htmlspecialchars($og['name']) ?></strong>
                                 <div class="-bottom" style="width: 80%">
                                     <p><?= $og['data'] ?></p>
                                     <p><?= $og['text'] ?></p>
@@ -227,13 +237,7 @@
                     <div class="footer-bottom"></div>
                 </div>
             <?php endif; ?>
-
-            <div class="closure">
-                &copy; <?= date('Y') ?> by Ice41 - Nobles Wars
-                <div style="margin-top: 8px; font-size: 12px;">
-                    <a href="privacy.php" style="color: #7d510f; font-weight: bold; text-decoration: none;">Política de Privacidade</a>
-                </div>
-            </div>
+            <?php include __DIR__ . '/components/footer_classic.php'; ?>
         </div>
     </div>
 

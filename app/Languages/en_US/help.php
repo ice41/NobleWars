@@ -27,6 +27,8 @@ return [
             'iron' => 'Iron',
             'population' => 'Population',
         ],
+        'special_intro' => 'Some buildings have specific mechanics and purposes in the game:',
+        'special_title' => 'Special Buildings',
     ],
     'units' => [
         'title' => 'Units',

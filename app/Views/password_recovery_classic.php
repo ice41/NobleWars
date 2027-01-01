@@ -136,6 +136,9 @@
 
         <a href="index.php" class="back-link"><?= __('public.password_recovery.back_to_login') ?></a>
     </div>
+    <div style="width: 702px; margin: 20px auto 0;">
+        <?php include __DIR__ . '/components/footer_classic.php'; ?>
+    </div>
 </body>
 
 </html>

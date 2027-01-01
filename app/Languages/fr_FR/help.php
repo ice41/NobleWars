@@ -27,6 +27,8 @@ return [
             'iron' => 'Fer',
             'population' => 'Population',
         ],
+        'special_intro' => 'Certains bâtiments ont des mécanismes et des objectifs spécifiques dans le jeu :',
+        'special_title' => 'Bâtiments spéciaux',
     ],
     'units' => [
         'title' => 'Unités',

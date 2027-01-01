@@ -14,7 +14,7 @@
                 <?php foreach ($continent_rangs as $allyinfo): ?>
                     <tr class="<?= ($allyinfo['id'] === $ally) ? 'lit' : '' ?>">
                         <td class="lit-item">
-                            <?= $allyinfo['rang'] ?>
+                            <?= $allyinfo['rank'] ?>
                         </td>
                         <td class="lit-item">
                             <?php

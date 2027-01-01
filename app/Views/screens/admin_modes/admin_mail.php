@@ -56,10 +56,32 @@
         <?php
         // Find the ticket being viewed
         $viewTicket = null;
+        $viewId = (int)($_GET['view'] ?? 0);
         foreach ($tickets as $t) {
-            if ($t['id'] === $_GET['view']) {
+            if ((int)$t['id'] === $viewId) {
                 $viewTicket = $t;
                 break;
+            }
+        }
+        // Se o ticket não estiver na lista filtrada actual, procurar directamente na BD.
+        if (!$viewTicket && $viewId > 0) {
+            try {
+                $supportModelView = new \App\Models\SupportModel();
+                $supportDbView = $supportModelView->getDb();
+                $rowView = $supportDbView->fetch(
+                    "SELECT *, uid AS user_id, date AS created_at FROM support WHERE id = ?",
+                    [$viewId]
+                );
+                if ($rowView) {
+                    $rowView['responses'] = $supportDbView->query(
+                        "SELECT * FROM support_post WHERE id_ticket = ? ORDER BY id ASC",
+                        [$viewId]
+                    )->fetchAll(\PDO::FETCH_ASSOC);
+                    $rowView['response_count'] = count($rowView['responses']);
+                    $viewTicket = $rowView;
+                }
+            } catch (\Throwable $e) {
+                $viewTicket = null;
             }
         }
         ?>
@@ -74,7 +96,7 @@
 
             <h3><i class="fas fa-comments"></i> <?= htmlspecialchars($viewTicket['subject']) ?></h3>
 
-            <div style="background: #f9f9f9; border: 1px solid #ddd; border-radius: 4px; padding: 15px; margin-bottom: 15px;">
+            <div class="am-light" style="background: #f9f9f9; border: 1px solid #ddd; border-radius: 4px; padding: 15px; margin-bottom: 15px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                     <div>
                         <strong><?= __('admin.mail.player') ?></strong>
@@ -100,16 +122,16 @@
             </div>
 
             <!-- Chat Messages -->
-            <div
+            <div class="am-light"
                 style="background: #fff; border: 1px solid #ddd; border-radius: 4px; max-height: 500px; overflow-y: auto; margin-bottom: 15px;">
                 <!-- Original Message -->
-                <div style="padding: 15px; border-bottom: 1px solid #eee;">
+                <div class="am-msg" style="padding: 15px; border-bottom: 1px solid #eee;">
                     <div style="margin-bottom: 5px;">
                         <strong style="color: #2196f3;"><?= htmlspecialchars($viewTicket['username']) ?></strong>
                         <small
                             style="color: #999; margin-left: 10px;"><?= date('d/m/Y H:i', strtotime($viewTicket['created_at'])) ?></small>
                     </div>
-                    <div style="background: #e3f2fd; padding: 10px; border-radius: 4px; border-left: 3px solid #2196f3;">
+                    <div class="am-bubble am-bubble-user" style="background: #e3f2fd; padding: 10px; border-radius: 4px; border-left: 3px solid #2196f3;">
                         <?= \App\Helpers\BBCodeHelper::process($viewTicket['message'], $village['id']) ?>
                     </div>
                 </div>
@@ -117,16 +139,16 @@
                 <!-- Responses -->
                 <?php if (!empty($viewTicket['responses'])): ?>
                     <?php foreach ($viewTicket['responses'] as $response): ?>
-                        <div style="padding: 15px; border-bottom: 1px solid #eee;">
+                        <div class="am-msg" style="padding: 15px; border-bottom: 1px solid #eee;">
                             <div style="margin-bottom: 5px;">
-                                <strong style="color: <?= $response['uid'] === 0 ? '#f44336' : '#2196f3' ?>;">
-                                    <?= $response['uid'] === 0 ? '<i class="fas fa-user-shield"></i> ' : '' ?>
+                                <strong style="color: <?= (int)($response['uid'] ?? 0) === 0 ? '#f44336' : '#2196f3' ?>;">
+                                    <?= (int)($response['uid'] ?? 0) === 0 ? '<i class="fas fa-user-shield"></i> ' : '' ?>
                                     <?= htmlspecialchars($response['username']) ?>
                                 </strong>
                                 <small style="color: #999; margin-left: 10px;"><?= $response['date'] ?></small>
                             </div>
-                            <div
-                                style="background: <?= $response['uid'] === 0 ? '#fff3e0' : '#e3f2fd' ?>; padding: 10px; border-radius: 4px; border-left: 3px solid <?= $response['uid'] === 0 ? '#ff9800' : '#2196f3' ?>;">
+                            <div class="am-bubble <?= (int)($response['uid'] ?? 0) === 0 ? 'am-bubble-admin' : 'am-bubble-user' ?>"
+                                style="background: <?= (int)($response['uid'] ?? 0) === 0 ? '#fff3e0' : '#e3f2fd' ?>; padding: 10px; border-radius: 4px; border-left: 3px solid <?= (int)($response['uid'] ?? 0) === 0 ? '#ff9800' : '#2196f3' ?>;">
                                 <?= \App\Helpers\BBCodeHelper::process($response['message'], $village['id']) ?>
                             </div>
                         </div>
@@ -139,7 +161,7 @@
                 <form method="post"
                     action="<?= $adminBaseUrl ?>&mode=mail&filter=<?= $filter ?>&view=<?= $viewTicket['id'] ?>">
                     <input type="hidden" name="ticket_id" value="<?= $viewTicket['id'] ?>">
-                    <div style="background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 15px; margin-bottom: 15px;">
+                    <div class="am-light" style="background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 15px; margin-bottom: 15px;">
                         <h4><i class="fas fa-reply"></i> <?= __('admin.mail.reply_title') ?></h4>
                         <?php
                         $textareaId = 'reply_ticket_view';
@@ -161,7 +183,7 @@
                     </div>
                 </form>
             <?php else: ?>
-                <div style="background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; padding: 15px; text-align: center;">
+                <div class="am-light" style="background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; padding: 15px; text-align: center;">
                     <p style="color: #666; margin: 0;"><i class="fas fa-lock"></i> <?= __('admin.mail.ticket_is_closed') ?></p>
                     <a href="<?= $adminBaseUrl ?>&mode=mail&action=reopen&id=<?= $viewTicket['id'] ?>&filter=<?= $filter ?>"
                         class="btn" style="padding: 8px 15px; background: #ff9800; margin-top: 10px;">
@@ -179,9 +201,9 @@
 
         <?php if (!empty($tickets)): ?>
             <?php foreach ($tickets as $ticket): ?>
-                <div class="<?= ($ticket['new_admin'] === '1') ? 'admin-card' : '' ?>"
-                    style="border: 1px solid #ddd; margin-bottom: 15px; border-radius: 4px; background: #f9f9f9; <?= ($ticket['new_admin'] === '1') ? 'border-left: 5px solid #d32f2f;' : '' ?>">
-                    <div style="padding: 15px; background: #fff; border-bottom: 1px solid #ddd;">
+                <div class="am-light <?= ((int)($ticket['new_admin'] ?? 0) === 1) ? 'admin-card' : '' ?>"
+                    style="border: 1px solid #ddd; margin-bottom: 15px; border-radius: 4px; background: #f9f9f9; <?= ((int)($ticket['new_admin'] ?? 0) === 1) ? 'border-left: 5px solid #d32f2f;' : '' ?>">
+                    <div class="am-card-head" style="padding: 15px; background: #fff; border-bottom: 1px solid #ddd;">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <div>
                                 <a href="<?= $adminBaseUrl ?>&mode=mail&filter=<?= $filter ?>&view=<?= $ticket['id'] ?>"
@@ -224,12 +246,12 @@
                         </div>
                     </div>
 
-                    <div style="padding: 15px; background: #fff;">
+                    <div class="am-light am-body" style="padding: 15px; background: #fff;">
                         <p style="margin: 0; white-space: pre-wrap;"><?= \App\Helpers\BBCodeHelper::process($ticket['message'], $village['id']) ?></p>
                     </div>
 
                     <?php if (!empty($ticket['admin_reply'])): ?>
-                        <div style="padding: 15px; background: #e3f2fd; border-top: 1px solid #ddd;">
+                        <div class="am-light am-admin-reply" style="padding: 15px; background: #e3f2fd; border-top: 1px solid #ddd;">
                             <strong style="color: #1976d2;"><i class="fas fa-user-shield"></i> <?= __('admin.mail.admin_reply') ?></strong>
                             <p style="margin: 10px 0 0 0; white-space: pre-wrap;"><?= \App\Helpers\BBCodeHelper::process($ticket['admin_reply'], $village['id']) ?></p>
                             <small style="color: #666;">
@@ -239,7 +261,7 @@
                         </div>
                     <?php endif; ?>
 
-                    <div style="padding: 10px 15px; background: #f5f5f5; border-top: 1px solid #ddd;">
+                    <div class="am-light am-foot" style="padding: 10px 15px; background: #f5f5f5; border-top: 1px solid #ddd;">
                         <a href="<?= $adminBaseUrl ?>&mode=mail&filter=<?= $filter ?>&view=<?= $ticket['id'] ?>"
                             class="btn"
                             style="padding: 5px 10px; font-size: 12px; margin-right: 5px; background: #2196f3; color: white;">
@@ -262,7 +284,7 @@
                         <?php endif; ?>
                     </div>
 
-                    <div id="reply-<?= $ticket['id'] ?>"
+                    <div id="reply-<?= $ticket['id'] ?>" class="am-light"
                         style="display: none; padding: 15px; background: #fff; border-top: 1px solid #ddd;">
                         <form method="post"
                             action="<?= $adminBaseUrl ?>&mode=mail&filter=<?= $filter ?>">
@@ -330,4 +352,47 @@
         background: #1976d2 !important;
         color: white !important;
     }
+
+    /* Tema newgen: blocos e mensagens dos tickets no estilo escuro do painel */
+    body.nf-admin .am-light,
+    body.nf-admin .am-card-head,
+    body.nf-admin .am-body,
+    body.nf-admin .am-foot,
+    body.nf-admin .am-admin-reply { color: #f3e6cf !important; }
+    body.nf-admin .am-light,
+    body.nf-admin .am-card-head {
+        background: #17130f !important;
+        border-color: #3b2f22 !important;
+    }
+    body.nf-admin .am-body { background: #17130f !important; }
+    body.nf-admin .am-admin-reply {
+        background: rgba(255, 152, 0, 0.08) !important;
+        border-color: #3b2f22 !important;
+    }
+    body.nf-admin .am-foot {
+        background: #1d1813 !important;
+        border-color: #3b2f22 !important;
+    }
+    body.nf-admin .am-light *:not(.btn):not(button):not(textarea):not(input):not(select):not([style*="color"]) {
+        color: #f3e6cf !important;
+    }
+    body.nf-admin .am-light small { color: #b9a98b !important; }
+    body.nf-admin .am-light small span[style*="color"] { color: #cbb286 !important; }
+    body.nf-admin .am-light a:not([style*="color"]) { color: #edc680 !important; }
+    body.nf-admin .am-msg { border-color: #2c241a !important; }
+    body.nf-admin .am-bubble { border-radius: 4px; }
+    body.nf-admin .am-bubble-user {
+        background: rgba(33, 150, 243, 0.14) !important;
+        border-left-color: #2196f3 !important;
+    }
+    body.nf-admin .am-bubble-admin {
+        background: rgba(255, 152, 0, 0.12) !important;
+        border-left-color: #ff9800 !important;
+    }
+    body.nf-admin .am-light textarea,
+    body.nf-admin .am-light input { color: #f3e6cf !important; }
+    /* Textos escuros fixos do separador (descrição e rótulos das estatísticas) */
+    body.nf-admin .admin-card p[style*="#5c3a1e"],
+    body.nf-admin .admin-card [style*="color: #666"],
+    body.nf-admin .admin-card [style*="color:#666"] { color: #cbb286 !important; }
 </style>

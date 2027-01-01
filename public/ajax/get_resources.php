@@ -51,7 +51,7 @@ try {
 
     // Fetch current village data (including userid to verify ownership)
     $village = $db->fetch(
-        "SELECT id, userid, r_wood, r_stone, r_iron, r_bh, storage, farm, last_prod_aktu, wood, stone, iron, bonus FROM villages WHERE id = ?",
+        "SELECT id, userid, r_wood, r_stone, r_iron, r_bh, storage, farm, last_prod_time, wood, stone, iron, bonus FROM villages WHERE id = ?",
         [$villageId]
     );
 
@@ -88,7 +88,7 @@ try {
 
     // Calculate time difference
     $now = time();
-    $last_update = (int) $village['last_prod_aktu'];
+    $last_update = (int) $village['last_prod_time'];
     $time_diff = $now - $last_update;
 
     // Initial values from DB

@@ -1,10 +1,5 @@
 <?php
 
-/**
- * Polish (Poland) - Units Translation
- * 
- * All 13 unit names and descriptions in Polish (original language)
- */
 return [
     'spear' => [
         'name' => 'Pikinier',
@@ -61,5 +56,19 @@ return [
     'militia' => [
         'name' => 'Milicja',
         'description' => 'Obywatele, którzy uzbrajają się, aby bronić wioski. Zmniejsza produkcję zasobów o 50%.',
+    ],
+    'popup' => [
+        'att' => 'Siła ataku',
+        'costs' => 'Koszty',
+        'def' => 'Siła obrony',
+        'def_archer' => 'Siła obrony przed łucznikami',
+        'def_cav' => 'Obrona przed kawalerią',
+        'level' => 'Poziom',
+        'loot' => 'Nośność',
+        'minutes_per_field' => '{minutes} minut na pole',
+        'no_requirements' => 'Jednostka dostępna bez wymagań.',
+        'pop' => 'Populacja',
+        'requirements' => 'Poziomy budynków wymagane do rekrutacji tej jednostki',
+        'speed' => 'Prędkość',
     ],
 ];

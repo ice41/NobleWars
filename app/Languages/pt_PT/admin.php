@@ -1,4 +1,5 @@
 <?php
+
 return [
     'login' => [
         'title' => 'Painel Admin - Login',
@@ -73,7 +74,7 @@ return [
         'no_worlds' => 'Nenhum Mundo Disponível',
         'no_worlds_desc' => 'Não foram encontrados mundos para gerir.',
         'manage_world' => 'Gerir Mundo',
-        'world_prefix' => 'Mundo'
+        'world_prefix' => 'Mundo',
     ],
     'users' => [
         'manage_players' => 'Gerenciar Jogadores',
@@ -116,7 +117,7 @@ return [
         'col_actions' => 'Ações',
         'permanent' => 'Permanente',
         'action_unban' => 'Desbanir',
-        'no_bans' => 'Nenhum jogador banido.'
+        'no_bans' => 'Nenhum jogador banido.',
     ],
     'bot' => [
         'title' => 'Gerenciar Contas Bot',
@@ -140,7 +141,11 @@ return [
         'info_1' => 'Contas marcadas como "bot" são identificadas no sistema para fins de gerenciamento',
         'info_2' => 'Útil para contas de teste, contas automatizadas ou NPCs',
         'info_3' => 'Pode ser usado para excluir bots de rankings ou estatísticas',
-        'info_4' => 'O status de bot pode ser removido a qualquer momento'
+        'info_4' => 'O status de bot pode ser removido a qualquer momento',
+        'status_removed' => 'Status do bot removido.',
+        'user_already_bot' => 'O usuário já é um bot.',
+        'user_marked_bot' => 'Usuário marcado como bot.',
+        'user_not_found' => 'Usuário não encontrado.',
     ],
     'mail' => [
         'title' => 'Gerenciar Tickets de Suporte',
@@ -171,7 +176,11 @@ return [
         'answered_at' => 'Respondido em:',
         'btn_view' => 'Ver',
         'btn_cancel' => 'Cancelar',
-        'no_tickets' => 'Nenhum ticket encontrado com o filtro selecionado.'
+        'no_tickets' => 'Nenhum ticket encontrado com o filtro selecionado.',
+        'empty_reply' => 'A resposta não pode ficar vazia.',
+        'reply_sent' => 'Resposta enviada.',
+        'ticket_closed' => 'Bilhete fechado.',
+        'ticket_reopened' => 'Bilhete reaberto.',
     ],
     'map' => [
         'title' => 'Ferramentas do Mapa',
@@ -205,7 +214,13 @@ return [
         'warning_title' => 'Atenção:',
         'warning_desc' => 'Esta ação removerá TODAS as decorações do mapa (árvores, lagos, montanhas).',
         'clear_confirm' => 'Tem certeza? Isso apagará todas as decorações do mapa!',
-        'btn_clear' => 'Remover Todas as Decorações'
+        'btn_clear' => 'Remover Todas as Decorações',
+        'barbs_created' => 'Foram criadas %d aldeias bárbaras!',
+        'decos_added' => 'Adicionadas %d decorações (%s)!',
+        'decos_cleared' => 'Decorações limpas.',
+        'decos_failed' => 'Não foi possível adicionar decorações. Mapa cheio ou com muitas colisões.',
+        'forest_recalc' => '%d máscaras de bits de floresta recalculadas!',
+        'mixed_label' => 'Misto (Legado + Genérico)',
     ],
     'news' => [
         'title' => 'Notícias do Servidor',
@@ -220,7 +235,6 @@ return [
         'del_confirm' => 'Tem certeza que deseja excluir esta notícia?',
         'btn_del' => 'Excluir',
         'no_news' => 'Nenhuma notícia publicada.',
-        
         'avisos_title' => 'Avisos aos Jogadores',
         'avisos_desc' => 'Gerencie avisos que serão exibidos a todos os jogadores no jogo.',
         'add_aviso' => 'Criar Novo Aviso',
@@ -248,7 +262,7 @@ return [
         'no_avisos' => 'Nenhum aviso criado.',
         'note_title' => 'Nota',
         'note_1' => 'Os avisos ativos serão exibidos no topo da página do jogo para todos os jogadores.',
-        'note_2' => 'Use avisos para comunicar manutenções, eventos especiais, ou informações importantes.'
+        'note_2' => 'Use avisos para comunicar manutenções, eventos especiais, ou informações importantes.',
     ],
     'rules' => [
         'title' => 'Gerenciar Regras do Jogo',
@@ -272,7 +286,7 @@ return [
         'placeholder_content' => 'Conteúdo da regra...',
         'btn_add' => 'Adicionar Regra',
         'language' => 'Idioma:',
-        'save_error' => 'Não foi possível gravar o ficheiro de regras. Verifique as permissões de escrita em app/Languages/.'
+        'save_error' => 'Não foi possível gravar o ficheiro de regras. Verifique as permissões de escrita em app/Languages/.',
     ],
     'reset' => [
         'title' => 'Encerramento de Mundo',
@@ -299,7 +313,9 @@ return [
         'confirm_alert' => 'Tem certeza que deseja encerrar este mundo? Esta ação não pode ser desfeita!',
         'confirm_label' => 'Digite ENCERRAR para confirmar:',
         'confirm_placeholder' => 'ENCERRAR',
-        'btn_close' => 'Encerrar Mundo'
+        'btn_close' => 'Encerrar Mundo',
+        'error' => 'Não foi possível reiniciar o mundo.',
+        'success' => 'A redefinição mundial foi concluída com sucesso.',
     ],
     'configs' => [
         'title' => 'Configurações do Mundo',
@@ -344,7 +360,6 @@ return [
         'theater_system' => 'Sistema de Teatro:',
         'theater_desc' => 'Quando desativado, oculta o edifício animado do Teatro no mapa da aldeia',
         'night_bonus' => 'Bônus Noturno',
-
         'night_bonus_active' => 'Bônus Noturno Ativado:',
         'opt_yes' => 'Sim',
         'opt_no' => 'Não',
@@ -356,7 +371,9 @@ return [
         'snob_range' => 'Alcance do Nobre (campos):',
         'support_per_hour' => 'Apoio por Hora:',
         'btn_save' => 'Salvar Configurações',
-        'save_desc' => 'As alterações serão salvas em:'
+        'save_desc' => 'As alterações serão salvas em:',
+        'save_error' => 'Não foi possível salvar a configuração.',
+        'save_success' => 'Configuração salva com sucesso.',
     ],
     'builds' => [
         'title' => 'Gerenciar Níveis Máximos de Edifícios',
@@ -372,7 +389,7 @@ return [
         'info_1' => 'Os níveis máximos são salvos em',
         'info_2' => 'Não pode definir um nível maior que o máximo permitido pelo sistema',
         'info_3' => 'Edifícios especiais como Academia, Igreja, Estátua têm limites específicos',
-        'info_4' => 'As alterações afetam todas as aldeias do mundo'
+        'info_4' => 'As alterações afetam todas as aldeias do mundo',
     ],
     'bonus' => [
         'title' => 'Gestão de Bónus Diário',
@@ -408,7 +425,7 @@ return [
         'feat_fa' => 'Dias de Assistente de Saque:',
         'item_id' => 'ID do Item:',
         'item_qty' => 'Quantidade:',
-        'flag_level' => 'Nível da Bandeira:'
+        'flag_level' => 'Nível da Bandeira:',
     ],
     'massmail' => [
         'title' => 'Mensagem Global (Mass Mail)',
@@ -435,7 +452,7 @@ return [
         'db_host_help' => 'Geralmente localhost',
         'db_user' => 'Utilizador (DB User):',
         'db_user_help' => 'Geralmente root',
-        'db_pw' => 'Senha (DB Password):',
+        'db_pw' => 'Palavra-passe (DB Password):',
         'db_pw_placeholder' => 'Vazia por defeito',
         'db_name' => 'Nome da BD (DB Name):',
         'db_name_help' => 'A BD será criada caso não exista (ex: lan_2)',
@@ -464,5 +481,9 @@ return [
         'opt_enabled' => 'Ativado',
         'opt_disabled' => 'Desativado',
         'btn_create' => 'Criar Mundo e Ficheiro de Configuração',
+    ],
+    'odkrycia' => [
+        'error' => 'Você deve fornecer um ID da aldeia!',
+        'tutorial' => 'Quanto mais pontos uma aldeia tiver, mais alta ela aparecerá na tabela de classificação.',
     ],
 ];

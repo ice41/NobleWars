@@ -9,8 +9,6 @@ include __DIR__ . '/components/newgen_head.php';
 <?php include __DIR__ . '/components/header_newgen.php'; ?>
 
     <header class="nf-page-head">
-        <div class="nf-page-head-inner">?
-        ?
         <div class="nf-page-head-inner">
             <span class="kicker"><?= htmlspecialchars(__('privacy.last_updated')) ?> <?= date('Y-m-d') ?></span>
             <h1><?= htmlspecialchars(__('privacy.title')) ?></h1>

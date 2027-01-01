@@ -3,6 +3,9 @@
  * View for the "Ataque da Horda" event
  * Includes the selection modal for units
  */
+// Compatibilidade com core antigo: se o controlador ainda nao enviar o custo, usa 5.
+$spy_cost = isset($spy_cost) ? (int)$spy_cost : 5;
+$spy_cost = max(0, min(100000, $spy_cost));
 ?>
 <style>
     .event-horde-container {
@@ -200,21 +203,97 @@
         cursor: pointer;
     }
 
-    .result-red {
+    /* A cor do resultado apanha apenas a area da arma, nao o cartao nem o botao. */
+    .horde-unit-slot.result-red .slot-image-area {
         background: rgba(192, 57, 43, 0.6) !important;
         border: 2px solid #c0392b !important;
     }
-    .result-yellow {
+    .horde-unit-slot.result-yellow .slot-image-area {
         background: rgba(241, 196, 15, 0.6) !important;
         border: 2px solid #f1c40f !important;
     }
-    .result-green {
+    .horde-unit-slot.result-green .slot-image-area {
         background: rgba(39, 174, 96, 0.6) !important;
         border: 2px solid #27ae60 !important;
     }
+    .horde-unit-slot.result-spied .slot-image-area {
+        background: rgba(52, 152, 219, 0.6) !important;
+        border: 2px solid #2980b9 !important;
+    }
+    .horde-unit-slot.result-red > div:first-child { color: #c0392b; }
+    .horde-unit-slot.result-yellow > div:first-child { color: #8a6d00; }
+    .horde-unit-slot.result-green > div:first-child { color: #1e8449; }
+    .horde-unit-slot.result-spied > div:first-child { color: #1f618d; }
 
     .horde-unit-slot.locked {
         pointer-events: none;
+    }
+
+    #horde-spy-confirm-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 10001;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #horde-spy-confirm {
+        background: #f4e4bc;
+        border: 4px solid #7d510f;
+        width: 420px;
+        max-width: 92%;
+        padding: 20px;
+        text-align: center;
+        color: #402a0a;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+        font-family: Verdana, Arial, Helvetica, sans-serif;
+    }
+
+    #horde-spy-confirm h3 {
+        margin: 0 0 12px 0;
+        font-size: 18px;
+        color: #402a0a;
+    }
+
+    #horde-spy-confirm p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    #horde-spy-confirm .horde-confirm-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 18px;
+    }
+
+    #horde-spy-confirm .horde-btn-confirm,
+    #horde-spy-confirm .horde-btn-cancel {
+        display: inline-block;
+        padding: 8px 22px;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size: 13px;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid #000;
+    }
+
+    #horde-spy-confirm .horde-btn-confirm {
+        background: linear-gradient(to bottom, #2ecc71, #27ae60);
+        border-color: #1e8449;
+        color: #fff;
+    }
+
+    #horde-spy-confirm .horde-btn-cancel {
+        background: linear-gradient(to bottom, #9d6c3c, #7d510f);
+        color: #fff;
     }
 </style>
 
@@ -246,6 +325,7 @@
                 <?php 
                     if ($_GET['success'] === 'attack_sent') echo __('screens.event_horde.success_attack_sent'); 
                     elseif ($_GET['success'] === 'event_solved') echo __('screens.event_horde.success_solved');
+                    elseif ($_GET['success'] === 'spy_revealed') echo __('screens.event_horde.success_spy');
                 ?>
             </div>
         <?php endif; ?>
@@ -255,6 +335,9 @@
                 <?php 
                     if ($_GET['error'] === 'no_energy') echo __('screens.event_horde.error_no_energy'); 
                     elseif ($_GET['error'] === 'event_ended_shop_only') echo __('screens.event_horde.error_shop_only');
+                    elseif ($_GET['error'] === 'no_premium') echo __('screens.event_horde.error_no_premium');
+                    elseif ($_GET['error'] === 'invalid_slot') echo __('screens.event_horde.error_invalid_slot');
+                    elseif ($_GET['error'] === 'generic') echo __('screens.event_horde.error_generic');
                 ?>
             </div>
         <?php endif; ?>
@@ -294,29 +377,55 @@
                             $is_locked = isset($locked_slots[$i]) && $locked_slots[$i] !== '0';
                             $locked_unit = $is_locked ? $locked_slots[$i] : null;
                             $last_unit = isset($last_attempt['guess'][$i]) ? $last_attempt['guess'][$i] : null;
+                            $hint_unit = null;
+                            if (!$is_locked && isset($last_attempt['spy'][$i]) && isset($event_units_map[$last_attempt['spy'][$i]])) {
+                                $hint_unit = $last_attempt['spy'][$i];
+                            }
                             $result_color = '';
-                            if (isset($last_attempt['results'][$i])) {
+                            if (!empty($last_unit) && isset($last_attempt['results'][$i])) {
                                 if ($last_attempt['results'][$i] === 2) $result_color = 'result-green';
                                 elseif ($last_attempt['results'][$i] === 1) $result_color = 'result-yellow';
                                 else $result_color = 'result-red';
                             }
-                            // Priority to locked unit display
+                            // Prioridade: casa resolvida (verde) > ultima tentativa. A pista nao substitui a arma escolhida.
+                            $slot_class = $is_locked ? 'locked result-green' : $result_color;
                             $display_unit = $is_locked ? $locked_unit : ($last_unit ?: 'unknown');
                             $display_img = $display_unit === 'unknown' ? 'unit_unknown.png' : 'unit_' . $display_unit . '.webp';
                         ?>
-                            <td class="horde-unit-slot <?= $is_locked ? 'locked result-green' : $result_color ?>" id="slot-<?= $i ?>">
-                                <div style="font-weight: bold; font-size: 13px; margin-bottom: 5px; color: <?= !empty($result_color) || $is_locked ? 'white' : 'inherit' ?>;">
+                            <td class="horde-unit-slot <?= $slot_class ?>" id="slot-<?= $i ?>">
+                                <div style="font-weight: bold; font-size: 13px; margin-bottom: <?= $hint_unit !== null ? '2px' : '5px' ?>; color: #402a0a;">
                                     <?= $is_locked ? __('screens.event_horde.slot_success') : ($display_unit === 'unknown' ? __('screens.event_horde.slot_select') : htmlspecialchars($event_units_map[$display_unit]['name'] ?? $display_unit)) ?>
                                 </div>
+                                <?php if ($hint_unit !== null): ?>
+                                    <div class="horde-hint-line" style="font-size: 11px; font-weight: bold; color: #1f618d; margin: 0 0 4px 0;">
+                                        <?= htmlspecialchars(str_replace('%s', $event_units_map[$hint_unit]['name'] ?? $hint_unit, __('screens.event_horde.hint_not', 'Não é %s'))) ?>
+                                    </div>
+                                <?php endif; ?>
                                 <div class="slot-image-area" onclick="<?= ($is_shop_only || $is_locked) ? 'return false;' : 'openHordeModal(' . $i . ')' ?>" style="<?= ($is_shop_only || $is_locked) ? 'cursor: default;' : '' ?>">
                                     <img src="/graphic/events/ataque_horda/<?= $display_img ?>" class="slot-unit-img" alt="" style="<?= $display_unit === 'unknown' ? 'opacity: 0.5;' : 'opacity: 1;' ?>">
                                 </div>
                                 <input type="hidden" name="units[<?= $i ?>]" id="input-slot-<?= $i ?>" value="<?= $display_unit !== 'unknown' ? $display_unit : '' ?>">
                                 
-                                <a href="#" class="btn-espiar-horde" style="<?= ($is_shop_only || $is_locked) ? 'pointer-events: none; opacity: 0.5;' : '' ?>">
-                                    <img src="/ds_/graphic/unit/spy.png" style="height: 16px; vertical-align: middle; margin-right: 5px;" alt="">
-                                    <?= __('screens.event_horde.spy') ?>
-                                </a>
+                                <?php if ($hint_unit !== null): ?>
+                                    <span class="btn-espiar-horde" style="pointer-events: none; opacity: 0.75; text-align: center;">
+                                        <img src="/ds_/graphic/unit/spy.png" style="height: 16px; vertical-align: middle; margin-right: 5px;" alt="">
+                                        <?= __('screens.event_horde.slot_spied') ?>
+                                    </span>
+                                <?php elseif ($is_shop_only || $is_locked): ?>
+                                    <span class="btn-espiar-horde" style="pointer-events: none; opacity: 0.5; text-align: center;">
+                                        <img src="/ds_/graphic/unit/spy.png" style="height: 16px; vertical-align: middle; margin-right: 5px;" alt="">
+                                        <?= __('screens.event_horde.spy') ?>
+                                    </span>
+                                <?php else: ?>
+                                    <a href="game.php?village=<?= $village['id'] ?>&screen=event_horde&action=spy&slot=<?= $i ?>" class="btn-espiar-horde" style="text-align: center;" onclick="return openHordeSpyConfirm(this);">
+                                        <img src="/ds_/graphic/unit/spy.png" style="height: 16px; vertical-align: middle; margin-right: 5px;" alt="">
+                                        <?php if ((int)$spy_cost > 0): ?>
+                                            <?= str_replace('%d', '<img src="graphic/new/premium/coinbag_15x15.png" alt="" style="height: 14px; vertical-align: -2px; margin: 0 1px;">' . (int)$spy_cost, htmlspecialchars(__('screens.event_horde.spy_cost', 'Espiar (%d)'))) ?>
+                                        <?php else: ?>
+                                            <?= __('screens.event_horde.spy') ?>
+                                        <?php endif; ?>
+                                    </a>
+                                <?php endif; ?>
                             </td>
                         <?php endfor; ?>
                     </tr>
@@ -334,6 +443,24 @@
             </div>
         </div>
     </form>
+</div>
+
+<!-- Spy Confirmation Modal -->
+<div id="horde-spy-confirm-overlay" onclick="closeHordeSpyConfirm()">
+    <div id="horde-spy-confirm" onclick="event.stopPropagation()">
+        <h3><?= __('screens.event_horde.spy') ?></h3>
+        <p>
+            <?php if ((int)$spy_cost > 0): ?>
+                <?= str_replace('%d', '<img src="graphic/new/premium/coinbag_15x15.png" alt="" style="height: 14px; vertical-align: -2px; margin: 0 1px;"><strong>' . (int)$spy_cost . '</strong>', htmlspecialchars(__('screens.event_horde.confirm_spy', 'Queres revelar a arma desta casa por %d pontos premium?'))) ?>
+            <?php else: ?>
+                <?= __('screens.event_horde.confirm_spy_free', 'Queres revelar a arma desta casa?') ?>
+            <?php endif; ?>
+        </p>
+        <div class="horde-confirm-actions">
+            <a href="#" id="horde-spy-confirm-btn" class="horde-btn-confirm"><?= __('screens.event_horde.btn_confirm') ?></a>
+            <a href="#" class="horde-btn-cancel" onclick="closeHordeSpyConfirm(); return false;"><?= __('screens.event_horde.btn_cancel') ?></a>
+        </div>
+    </div>
 </div>
 
 <!-- Unit Selection Modal -->
@@ -365,12 +492,39 @@
         document.getElementById('horde-modal-overlay').style.display = 'none';
     }
 
+    function openHordeSpyConfirm(link) {
+        const btn = document.getElementById('horde-spy-confirm-btn');
+        const overlay = document.getElementById('horde-spy-confirm-overlay');
+        if (btn && link) {
+            btn.setAttribute('href', link.getAttribute('href'));
+        }
+        if (overlay) {
+            overlay.style.display = 'flex';
+        }
+        return false;
+    }
+
+    function closeHordeSpyConfirm() {
+        const overlay = document.getElementById('horde-spy-confirm-overlay');
+        if (overlay) {
+            overlay.style.display = 'none';
+        }
+    }
+
     function selectHordeUnit(icon, id, name) {
         if (activeSlot !== null) {
             const slot = document.getElementById('slot-' + activeSlot);
             const img = slot.querySelector('.slot-unit-img');
             const input = document.getElementById('input-slot-' + activeSlot);
             const title = slot.querySelector('div[style*="font-size: 13px"]');
+
+            // A marca amarela/vermelha pertence à arma que estava na casa.
+            // Se o jogador escolher outra arma, a cor sai logo dessa casa.
+            const previousId = input.value;
+            if (previousId !== id) {
+                slot.classList.remove('result-yellow', 'result-red', 'result-green', 'result-spied');
+                if (title) title.style.color = '#402a0a';
+            }
 
             img.src = '/graphic/events/ataque_horda/' + icon;
             img.style.opacity = '1';

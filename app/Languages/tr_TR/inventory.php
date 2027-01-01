@@ -35,4 +35,5 @@ return [
     'building_upgraded_free' => 'Bina ücretsiz olarak {levels} seviye geliştirildi!',
     'noble_added_instantly' => 'Köye anında bir Soylu eklendi!',
     'flags_package_opened' => 'Paketi açtınız ve 3 bayrak kazandınız! Bayraklar ekranında görebilirsiniz.',
+    'cosmetic_no_art' => 'Bu köy tasarımının oyunda henüz çizimi yok.',
 ];

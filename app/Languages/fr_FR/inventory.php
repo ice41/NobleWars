@@ -35,4 +35,5 @@ return [
     'building_upgraded_free' => 'Le bâtiment a été amélioré de {levels} niveaux gratuitement !',
     'noble_added_instantly' => 'Un noble a été ajouté instantanément au village !',
     'flags_package_opened' => 'Vous avez ouvert le paquet et reçu 3 drapeaux ! À voir sur l\'écran des drapeaux.',
+    'cosmetic_no_art' => 'Ce design de village n\'a pas encore d\'illustration dans le jeu.',
 ];

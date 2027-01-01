@@ -27,6 +27,8 @@ return [
             'iron' => 'Hierro',
             'population' => 'Población',
         ],
+        'special_intro' => 'Algunos edificios tienen mecánicas y propósitos específicos en el juego:',
+        'special_title' => 'Edificios especiales',
     ],
     'units' => [
         'title' => 'Unidades',

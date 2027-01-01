@@ -10,7 +10,7 @@ $links = $links ?? [
     'world_info.php' => __('public.world_info.title'),
     'help.php' => __('public.help.title'),
 ];
-$mp_username = (string)($user['nazwa'] ?? '');
+$mp_username = (string)($user['name'] ?? '');
 $mp_initial = $mp_username !== '' ? strtoupper(mb_substr($mp_username, 0, 1)) : '?';
 $mp_gold = (int)($user['premium_p'] ?? 0);
 $mp_active = ((string)($user['activated'] ?? '') === '1');

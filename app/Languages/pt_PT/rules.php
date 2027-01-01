@@ -22,7 +22,7 @@ A noblewars não assume nenhuma responsabilidade pelas ações ou comentários f
 Se houver dúvidas sobre qualquer parte das regras, regulamentos e limitações, conforme mencionado nestes parágrafos, por favor, contate a equipe de suporte previamente.
 Estas regras são incapazes de cobrir todas as eventualidades. A Equipe de Suporte pode optar por impor punições em casos não cobertos por essas regras.
 Por favor, leve em consideração que, além das regras, nossos Termos e Condições também se aplicam aos nossos serviços e devem ser cumpridos em todos os momentos.
-A equipe de suporte, a equipe de gerenciamento da comunidade ou os funcionários da noblewarsnunca solicitarão senhas de conta.',
+A equipe de suporte, a equipe de gerenciamento da comunidade ou os funcionários da noblewarsnunca solicitarão palavra-passes de conta.',
       'order_num' => 1,
     ),
     1 => 
@@ -65,7 +65,7 @@ Se um jogador decidir, por qualquer motivo, jogar com outra conta no mesmo mundo
 As contas de jogadores geralmente são removidas de um mundo após 14 dias de inatividade.
 É proibido criar e/ou usar uma ou mais contas para o benefício principal de outra conta ("pushing"), bem como lucrar com tal comportamento.
 Não é permitido ganhar ou tentar obter acesso não autorizado à conta de outro usuário. Até a tentativa é punível.
-É proibido compartilhar senhas ou outras credenciais de login com outros jogadores. Não há obrigação da Equipe de Suporte ajudar nesses casos.
+É proibido compartilhar palavra-passes ou outras credenciais de login com outros jogadores. Não há obrigação da Equipe de Suporte ajudar nesses casos.
 Se um jogador não conseguir acessar sua conta e/ou achar que a conta foi comprometida, a equipe de suporte precisará ser contatada dentro de sete dias para contestar a propriedade da conta. Após esse período, é improvável que a Equipe de Suporte possa conceder acesso de volta à conta.
 Se o recurso "Modo de férias" for usado, o proprietário da conta é o único responsável pela seleção do assistente e presume-se que o participante está agindo com o seu consentimento. Isso se aplica a qualquer alteração feita na conta enquanto a sessão da conta estiver ativa. Qualquer dano causado pelo assistente não pode ser revertido e não será compensado. O uso indevido individual ou repetitivo da sessão pode levar a punições a todas as contas envolvidas. Fica a critério da Equipe de Suporte definir o uso indevido, caso a caso.
 Os usuários que jogam no mesmo dispositivo ou rede (por exemplo, no mesmo domicílio, escola, local de trabalho) precisam declarar isso nas configurações da conta, em "Compartilhamento de conexão".
@@ -123,7 +123,7 @@ A equipe do Tribal Wars pode desaprovar os scripts a seu próprio critério, mes
       'section' => 'Adicional',
       'title' => 'Regras adicionais de conta',
       'content' => 'Contas que compartilham uma conexão comum (ou compartilharam em algum momento) não podem noblar uma a outra.
-Ao mudar de uma conta para outra, a senha da conta deve ser alterada. O jogador só pode mudar para a nova conta 24 horas após essa alteração. A conta antiga deve permanecer ativa no mundo e a nova conta não pode ser noblada. Por favor, reveja todos os regulamentos sobre este processo, conforme listado aqui, antes de tomar qualquer ação.
+Ao mudar de uma conta para outra, a palavra-passe da conta deve ser alterada. O jogador só pode mudar para a nova conta 24 horas após essa alteração. A conta antiga deve permanecer ativa no mundo e a nova conta não pode ser noblada. Por favor, reveja todos os regulamentos sobre este processo, conforme listado aqui, antes de tomar qualquer ação.
 Não é permitido ter substitutos permanentes - as contas com mais de 60 dias consecutivos serão bloqueadas.',
       'order_num' => 9,
     ),

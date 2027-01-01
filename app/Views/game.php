@@ -269,7 +269,7 @@ $iron_s = $iron_s ?? 0;
                 "ally_id": "<?= $user['ally'] ?? 0 ?>",
                 "villages": "<?= $user['villages'] ?? 0 ?>",
                 "points": "<?= $user['points'] ?? 0 ?>",
-                "rank": "<?= $user['rang'] ?? 0 ?>",
+                "rank": "<?= $user['rank'] ?? 0 ?>",
                 "incomings": "<?= $user['attacks'] ?? 0 ?>",
                 "sitter_id": "0",
                 "quest_progress": "0",
@@ -721,7 +721,7 @@ $iron_s = $iron_s ?? 0;
                                                     <?= __('common.menu.ranking') ?>
                                                 </a>
                                                 <div class="rank">
-                                                    (<?= $user['rang'] ?? 0 ?>.|<?= format_number($user['points'] ?? 0) ?>
+                                                    (<?= $user['rank'] ?? 0 ?>.|<?= format_number($user['points'] ?? 0) ?>
                                                     <?= __('common.menu.points') ?>)
                                                 </div>
                                             </div>

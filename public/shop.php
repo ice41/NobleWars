@@ -15,7 +15,7 @@ mysqli_set_charset($conn, 'utf8');
 $uid = (int)($_SESSION['user_id'] ?? 0);
 $user = null;
 if ($uid > 0) {
-    $res = mysqli_query($conn, "SELECT id, nazwa, premium_p, banned, activated FROM conta WHERE id = $uid LIMIT 1");
+    $res = mysqli_query($conn, "SELECT id, name, premium_p, banned, activated FROM conta WHERE id = $uid LIMIT 1");
     $row = $res ? mysqli_fetch_assoc($res) : null;
     if ($row && (int)($row['banned'] ?? 0) === 0 && (string)($row['activated'] ?? '') === '1') {
         $user = $row;
@@ -68,7 +68,7 @@ if (in_array($shopAction, ['paypal_config', 'paypal_create_order', 'paypal_captu
         }
 
         // Base de dados do mundo para registar a ordem e o histórico
-        $shopWorlds = array_values(array_filter(array_map('trim', explode(';', (string)($user['serwery_gry'] ?? '')))));
+        $shopWorlds = array_values(array_filter(array_map('trim', explode(';', (string)($user['game_servers'] ?? '')))));
         $shopWorld = '';
         if (!empty($_SESSION['world'])) {
             $shopWorld = preg_replace('/[^a-zA-Z0-9_\-]/', '', (string)$_SESSION['world']);
@@ -150,7 +150,7 @@ if (in_array($shopAction, ['paypal_config', 'paypal_create_order', 'paypal_captu
                     'custom_id'    => json_encode([
                         'package'  => $packageIndex,
                         'user_id'  => (int)$user['id'],
-                        'username' => (string)$user['nazwa'],
+                        'username' => (string)$user['name'],
                     ]),
                 ]],
             ]);
@@ -247,6 +247,8 @@ mysqli_close($conn);
 
 if ($current_theme === 'modern') {
     include __DIR__ . '/../app/Views/shop_modern.php';
+} elseif ($current_theme === 'classic') {
+    include __DIR__ . '/../app/Views/shop_classic.php';
 } else {
     include __DIR__ . '/../app/Views/shop_newgen.php';
 }

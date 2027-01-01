@@ -334,6 +334,19 @@
         </form>
     </div>
 
+    <div class="form-container" style="margin-top: 24px;">
+        <h2>E-mail "Sentimos a sua falta"</h2>
+        <p style="margin-bottom: 12px; font-size: 13px;">
+            Envia um e-mail às contas activas que não entram há 30 dias ou mais. Cada conta recebe só uma vez até voltar a entrar.
+            O e-mail é enviado no idioma da conta, mostra os mundos disponíveis para novos jogadores e tem link de Unsubscribe.
+            Contas com Unsubscribe ficam excluídas. Para envio automático, agende <code>php public/cron_inactive_mail.php</code> no cron do host.
+        </p>
+        <form method="post" action="admin.php?action=send_inactive_mail" onsubmit="return confirm('Enviar o e-mail \"Sentimos a sua falta\" às contas inactivas há 30 dias?');">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['admin_csrf_token'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+            <button type="submit" class="btn-save">Enviar e-mail às contas inactivas (30 dias)</button>
+        </form>
+    </div>
+
     <script>
         function updateCards(input) {
             input.closest('.theme-options').querySelectorAll('.theme-card').forEach(card => card.classList.remove('active'));

@@ -80,7 +80,7 @@ if (!function_exists('format_number')) {
             <table class="vis" width="100%">
                 <tr><th colspan="2"><?php echo htmlspecialchars((string) $info_user['username'], ENT_QUOTES, 'UTF-8'); ?></th></tr>
                 <tr><td width="80"><?= __('screens.ally.points') ?: 'Pontos:' ?></td><td><?php echo format_number($info_user['points']); ?></td></tr>
-                <tr><td><?= __('screens.ally.ranking') ?: 'Ranking:' ?></td><td><?php echo format_number($info_user['rang']); ?></td></tr>
+                <tr><td><?= __('screens.ally.ranking') ?: 'Ranking:' ?></td><td><?php echo format_number($info_user['rank']); ?></td></tr>
                 <tr>
                     <td><?= __('screens.ally.enemies_defeated') ?: 'Oponentes derrotados:' ?></td>
                     <td id="kill_info" class="tooltip" title='<?= sprintf(__('screens.ally.killed_as_att_def'), format_number($info_user['killed_units_att']), $info_user['killed_units_att_rank'], format_number($info_user['killed_units_def']), $info_user['killed_units_def_rank']) ?>'>

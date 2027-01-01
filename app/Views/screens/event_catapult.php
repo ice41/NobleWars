@@ -77,7 +77,7 @@ $zoom = 50 + (10 * (int) $map_size);
     .catapult-map-wrap * { box-sizing: border-box; }
     .catapult-map { display: grid; grid-template-columns: repeat(10, 1fr); width: 100%; margin: 0 auto; transition: width .2s; background: #36521f; }
     .catapult-map.energy-spent .camp-tile { cursor: default; }
-    .camp-tile { position: relative; width: 100%; aspect-ratio: 1 / 1; border: 0; padding: 0; margin: 0; background-size: 100% 100%; background-position: center; background-repeat: no-repeat; cursor: crosshair; overflow: hidden; }
+    .camp-tile { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; border: 0; padding: 0; margin: 0; background-size: 100% 100%; background-position: center; background-repeat: no-repeat; cursor: crosshair; overflow: hidden; appearance: none; -webkit-appearance: none; text-decoration: none; }
     .camp-tile.shot { cursor: default; }
     .camp-tile.shot-miss { background-image: url('<?= $map_asset ?>tile_crater_01.webp'); }
     .camp-tile.shot-hit { cursor: default; }
@@ -116,6 +116,25 @@ $zoom = 50 + (10 * (int) $map_size);
     .catapult-dialog p { margin: 6px 0; font-size: 12px; line-height: 1.45; }
     .catapult-help-text { text-align: left; }
     .catapult-help-text p { font-size: 12px; }
+
+    /* Texto legivel no dialogo claro com o tema modern */
+    .catapult-dialog h3,
+    .catapult-dialog p { color: #3a2a12 !important; }
+    /* Botoes legiveis no dialogo claro com o tema dark */
+    .theme-dark .catapult-dialog button,
+    .theme-dark .catapult-dialog .btn,
+    .theme-dark #catapult-shop-modal .btn {
+        background: linear-gradient(to bottom, #724c32 0%, #4b301f 50%, #352115 100%) !important;
+        border-color: #352115 !important;
+        color: #f5e1bc !important;
+        text-shadow: none !important;
+    }
+    .theme-dark .catapult-dialog button:hover,
+    .theme-dark .catapult-dialog .btn:hover,
+    .theme-dark #catapult-shop-modal .btn:hover {
+        background: linear-gradient(to bottom, #875b3c 0%, #5d3d28 50%, #462c1d 100%) !important;
+        color: #fff !important;
+    }
 </style>
 
 <div id="catapult-app">
@@ -206,10 +225,10 @@ $zoom = 50 + (10 * (int) $map_size);
                         <?php if ($shop_only): ?>
                             <div class="camp-tile" style="background-image: url('<?= $bg ?>');"></div>
                         <?php else: ?>
-                            <button type="button" class="camp-tile"
+                            <a href="#" role="button" tabindex="0" class="camp-tile"
                                     data-x="<?= $x ?>" data-y="<?= $y ?>"
                                     style="background-image: url('<?= $bg ?>');"
-                                    title="<?= htmlspecialchars(sprintf(__('screens.event_catapult.tile_title', 'Disparar sobre a casa (%d, %d)'), $x + 1, $y + 1)) ?>"></button>
+                                    title="<?= htmlspecialchars(sprintf(__('screens.event_catapult.tile_title', 'Disparar sobre a casa (%d, %d)'), $x + 1, $y + 1)) ?>"></a>
                         <?php endif; ?>
                     <?php endif; ?>
                 <?php endfor; ?>
@@ -379,7 +398,13 @@ $zoom = 50 + (10 * (int) $map_size);
         });
     }
 
-    $(document).on('click', '#catapult-app button.camp-tile', function (e) {
+    $(document).on('keydown', '#catapult-app .camp-tile[data-x]', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            $(this).trigger('click');
+        }
+    });
+    $(document).on('click', '#catapult-app .camp-tile[data-x]', function (e) {
         e.preventDefault();
         if (catapultBusy) { return false; }
         var $tile = $(this);

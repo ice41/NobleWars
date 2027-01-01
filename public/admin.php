@@ -5,11 +5,6 @@ require_once(__DIR__ . '/modelo/lib/world_constants.php');
 require_once(__DIR__ . '/modelo/lib/config.php');
 require_once(__DIR__ . '/modelo/lib/functions.php');
 
-// Handle language change for standalone admin
-if (isset($_GET['lang'])) {
-    set_locale($_GET['lang']);
-}
-
 use App\Controllers\AdminController;
 
 try {
@@ -47,6 +42,9 @@ try {
             break;
         case 'create_voted_world':
             $controller->createVotedWorld();
+            break;
+        case 'send_inactive_mail':
+            $controller->sendInactiveMail();
             break;
         case 'client_update':
             $controller->clientUpdate();

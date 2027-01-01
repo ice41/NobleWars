@@ -35,7 +35,7 @@ $units = $cl_units->get_array('name'); // Order: unit_spear => Lanceiro, ...
             $image_file = 'catapult.png';
         if ($unit_key === 'unit_snob')
             $image_file = 'snob.png';
-        if ($unit_key === 'unit_mnich')
+        if ($unit_key === 'unit_monk')
             $image_file = 'mnich.png'; // Explicit mapping
         // unit_archer stays as unit_archer.png per request
         ?>
@@ -76,7 +76,7 @@ $units = $cl_units->get_array('name'); // Order: unit_spear => Lanceiro, ...
         $image_file = 'catapult.png';
     if ($unit_key === 'unit_snob')
         $image_file = 'snob.png';
-    if ($unit_key === 'unit_mnich')
+    if ($unit_key === 'unit_monk')
         $image_file = 'mnich.png'; // Explicit mapping
     ?>
     <a name="<?= $unit_key ?>"></a>

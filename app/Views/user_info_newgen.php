@@ -3,7 +3,7 @@
  * TEMA NEWGEN — Info do usuário (user_info.php)
  */
 $nw_discord = 'https://discord.gg/CxTTt5F6Gj';
-$nw_username = (string)($user['nazwa'] ?? '');
+$nw_username = (string)($user['name'] ?? '');
 $nw_initial = $nw_username !== '' ? strtoupper(mb_substr($nw_username, 0, 1)) : '?';
 $nw_gold = (int)($user['premium_p'] ?? 0);
 $nw_active = ((string)($user['activated'] ?? '') === '1');

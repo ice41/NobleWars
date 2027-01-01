@@ -1,4 +1,5 @@
 <?php
+
 return [
     'public_reports' => 'Herkese açık raporlar',
     'desc' => 'Burada yayınlanan raporları yönetebilir ve bağlantıları diğer oyunculara iletebilirsiniz. Yayınlanan raporlar, bağlantıyı bilen herkes tarafından görüntülenebilir.',
@@ -33,15 +34,13 @@ return [
     'publish_success' => 'Rapor başarıyla yayınlandı!',
     'share_bbcode' => 'Raporu paylaşmak için bu BB kodunu kullanın:',
     'direct_link' => 'Doğrudan bağlantı:',
-
-    // Dinamik raporlar
     'support_title' => '{from}, {to} köyünü destekliyor',
     'attack_title' => '{from}, {to} köyüne saldırıyor',
     'support_attack_title' => '{from} tarafından {to} köyüne gönderdiğiniz destek saldırıya uğradı',
     'trade_title' => '{from}, {to} köyünü tedarik ediyor',
     'offer_accepted' => '{from} teklifi kabul edildi',
     'offer_accepted_yours' => '{to} teklifinizi kabul etti',
-    'ally_invite' => "{from} sizi '{ally}' kabilesine davet etti",
+    'ally_invite' => '{from} sizi \'{ally}\' kabilesine davet etti',
     'ally_cancel_invite' => '{ally} için davet geri çekildi',
     'ally_closed' => '{from} kabilesini dağıttı',
     'sitter_accepted' => '{from} hesabınıza bakmayı kabul etti',
@@ -78,4 +77,13 @@ return [
     'bonus_7_desc' => '%s% ahırda daha hızlı asker yetiştirme',
     'bonus_8_desc' => '%s% atölyede daha hızlı üretim',
     'bonus_9_desc' => '%s% çiftlik alanı',
+    'attacker' => 'Saldırgan',
+    'attacker_won' => 'Saldırgan kazandı',
+    'buildings' => 'Binalar',
+    'defender' => 'Defans',
+    'defender_won' => 'Defans kazandı',
+    'espionage' => 'Casusluk',
+    'loot' => 'Yağma',
+    'loyalty_decreased' => 'Sadakat {from}\'dan {to}\'a düştü',
+    'morale' => 'Moral',
 ];

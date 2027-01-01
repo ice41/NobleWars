@@ -1,4 +1,5 @@
 <?php
+
 return [
     'login' => [
         'title' => 'Admin Panel - Login',
@@ -73,7 +74,7 @@ return [
         'no_worlds' => 'No Worlds Available',
         'no_worlds_desc' => 'No worlds were found to manage.',
         'manage_world' => 'Manage World',
-        'world_prefix' => 'World'
+        'world_prefix' => 'World',
     ],
     'users' => [
         'manage_players' => 'Manage Players',
@@ -116,7 +117,7 @@ return [
         'col_actions' => 'Actions',
         'permanent' => 'Permanent',
         'action_unban' => 'Unban',
-        'no_bans' => 'No banned players.'
+        'no_bans' => 'No banned players.',
     ],
     'bot' => [
         'title' => 'Manage Bot Accounts',
@@ -140,7 +141,11 @@ return [
         'info_1' => 'Accounts marked as "bot" are identified in the system for management purposes',
         'info_2' => 'Useful for test accounts, automated accounts, or NPCs',
         'info_3' => 'Can be used to exclude bots from rankings or statistics',
-        'info_4' => 'Bot status can be removed at any time'
+        'info_4' => 'Bot status can be removed at any time',
+        'status_removed' => 'Bot status removed.',
+        'user_already_bot' => 'User is already a bot.',
+        'user_marked_bot' => 'User marked as bot.',
+        'user_not_found' => 'User not found.',
     ],
     'mail' => [
         'title' => 'Manage Support Tickets',
@@ -171,7 +176,11 @@ return [
         'answered_at' => 'Answered at:',
         'btn_view' => 'View',
         'btn_cancel' => 'Cancel',
-        'no_tickets' => 'No ticket found with the selected filter.'
+        'no_tickets' => 'No ticket found with the selected filter.',
+        'empty_reply' => 'Reply cannot be empty.',
+        'reply_sent' => 'Reply sent.',
+        'ticket_closed' => 'Ticket closed.',
+        'ticket_reopened' => 'Ticket reopened.',
     ],
     'map' => [
         'title' => 'Map Tools',
@@ -205,7 +214,13 @@ return [
         'warning_title' => 'Warning:',
         'warning_desc' => 'This action will remove ALL decorations from the map (trees, lakes, mountains).',
         'clear_confirm' => 'Are you sure? This will delete all map decorations!',
-        'btn_clear' => 'Remove All Decorations'
+        'btn_clear' => 'Remove All Decorations',
+        'barbs_created' => 'Created %d barbarian villages!',
+        'decos_added' => 'Added %d decorations (%s)!',
+        'decos_cleared' => 'Decorations cleared.',
+        'decos_failed' => 'Could not add decorations. Map full or too many collisions.',
+        'forest_recalc' => 'Recalculated %d forest bitmasks!',
+        'mixed_label' => 'Mixed (Legacy + Generic)',
     ],
     'news' => [
         'title' => 'Server News',
@@ -220,7 +235,6 @@ return [
         'del_confirm' => 'Are you sure you want to delete this news?',
         'btn_del' => 'Delete',
         'no_news' => 'No published news.',
-        
         'avisos_title' => 'Player Warnings',
         'avisos_desc' => 'Manage warnings that will be displayed to all players in the game.',
         'add_aviso' => 'Create New Warning',
@@ -248,7 +262,7 @@ return [
         'no_avisos' => 'No warnings created.',
         'note_title' => 'Note',
         'note_1' => 'Active warnings will be displayed at the top of the game page for all players.',
-        'note_2' => 'Use warnings to communicate maintenance, special events, or important information.'
+        'note_2' => 'Use warnings to communicate maintenance, special events, or important information.',
     ],
     'rules' => [
         'title' => 'Manage Game Rules',
@@ -272,7 +286,7 @@ return [
         'placeholder_content' => 'Rule content...',
         'btn_add' => 'Add Rule',
         'language' => 'Language:',
-        'save_error' => 'Could not save the rules file. Check write permissions on app/Languages/.'
+        'save_error' => 'Could not save the rules file. Check write permissions on app/Languages/.',
     ],
     'reset' => [
         'title' => 'World Closure',
@@ -299,7 +313,9 @@ return [
         'confirm_alert' => 'Are you sure you want to close this world? This action cannot be undone!',
         'confirm_label' => 'Type CLOSE to confirm:',
         'confirm_placeholder' => 'CLOSE',
-        'btn_close' => 'Close World'
+        'btn_close' => 'Close World',
+        'error' => 'Could not reset the world.',
+        'success' => 'World reset completed successfully.',
     ],
     'configs' => [
         'title' => 'World Settings',
@@ -344,7 +360,6 @@ return [
         'theater_system' => 'Theater System:',
         'theater_desc' => 'When disabled, hides the animated Theater building on the village map',
         'night_bonus' => 'Night Bonus',
-
         'night_bonus_active' => 'Night Bonus Active:',
         'opt_yes' => 'Yes',
         'opt_no' => 'No',
@@ -356,7 +371,9 @@ return [
         'snob_range' => 'Noble Range (fields):',
         'support_per_hour' => 'Support per Hour:',
         'btn_save' => 'Save Settings',
-        'save_desc' => 'Changes will be saved in:'
+        'save_desc' => 'Changes will be saved in:',
+        'save_error' => 'Could not save configuration.',
+        'save_success' => 'Configuration saved successfully.',
     ],
     'builds' => [
         'title' => 'Manage Maximum Building Levels',
@@ -372,7 +389,7 @@ return [
         'info_1' => 'Maximum levels are saved in',
         'info_2' => 'Cannot set a level higher than the system allowed maximum',
         'info_3' => 'Special buildings like Academy, Church, Statue have specific limits',
-        'info_4' => 'Changes affect all villages in the world'
+        'info_4' => 'Changes affect all villages in the world',
     ],
     'bonus' => [
         'title' => 'Daily Bonus Management',
@@ -408,7 +425,7 @@ return [
         'feat_fa' => 'Farm Assistant Days:',
         'item_id' => 'Item ID:',
         'item_qty' => 'Quantity:',
-        'flag_level' => 'Flag Level:'
+        'flag_level' => 'Flag Level:',
     ],
     'massmail' => [
         'title' => 'Global Message (Mass Mail)',
@@ -464,5 +481,9 @@ return [
         'opt_enabled' => 'Enabled',
         'opt_disabled' => 'Disabled',
         'btn_create' => 'Create World and Configuration File',
+    ],
+    'odkrycia' => [
+        'error' => 'You must provide a village ID!',
+        'tutorial' => 'The more points a village has, the higher it appears in the ranking table.',
     ],
 ];

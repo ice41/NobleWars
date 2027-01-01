@@ -27,6 +27,8 @@ return [
             'iron' => 'Ferro',
             'population' => 'População',
         ],
+        'special_intro' => 'Alguns edifícios possuem mecânicas e propósitos específicos no jogo:',
+        'special_title' => 'Edifícios Especiais',
     ],
     'units' => [
         'title' => 'Unidades',

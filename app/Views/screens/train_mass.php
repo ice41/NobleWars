@@ -178,7 +178,7 @@ $rt_per_page = (int) ($per_page ?? 20);
                         <?php foreach ($mr_units as $key => $unit): ?>
                             <?php
                             $tech_level = (int) ($wioska['tech_' . $key] ?? 0);
-                            $has_building = ($wioska['budynki'][$unit['rekrutuj_w']] ?? 0) > 0;
+                            $has_building = ($wioska['buildings'][$unit['rekrutuj_w']] ?? 0) > 0;
                             $max_units = 0;
                             if ($tech_level > 0 && $has_building) {
                                 $max_by_wood = $unit['koszt_wood'] > 0 ? floor($wioska['r_wood'] / $unit['koszt_wood']) : 999999;

@@ -1,4 +1,5 @@
 <?php
+
 return [
     'public_reports' => 'Public reports',
     'desc' => 'Here you can manage your published reports and forward the URLs to other players. Published reports can be viewed by anyone who knows the URL.',
@@ -33,8 +34,6 @@ return [
     'publish_success' => 'Report successfully published!',
     'share_bbcode' => 'Use this BB-code to share the report:',
     'direct_link' => 'Direct link:',
-
-    // Dynamic Reports
     'support_title' => '{from} supports {to}',
     'attack_title' => '{from} attacks {to}',
     'support_attack_title' => 'Your support from {from} in {to} was attacked',
@@ -78,4 +77,13 @@ return [
     'bonus_7_desc' => '%s% faster training in stables',
     'bonus_8_desc' => '%s% faster production in workshop',
     'bonus_9_desc' => '%s% additional space in farm',
+    'attacker' => 'Attacker',
+    'attacker_won' => 'Attacker won',
+    'buildings' => 'Buildings',
+    'defender' => 'Defender',
+    'defender_won' => 'Defender won',
+    'espionage' => 'Espionage',
+    'loot' => 'Loot',
+    'loyalty_decreased' => 'Loyalty decreased from {from} to {to}',
+    'morale' => 'Morale',
 ];

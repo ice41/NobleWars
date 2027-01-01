@@ -92,7 +92,7 @@ function renderInfoTable($title, $headers, $data)
     </tr>
     <tr>
         <td>Sistema de academias:</td>
-        <td><?= $config['noble_style'] === 0 ? 'Por pacotes' : ($config['noble_style'] === 1 ? 'Cunhagem de Moedas' : 'Níveis (1-3)') ?>
+        <td><?= $config['noble_style'] === 0 ? 'Academias' : ($config['noble_style'] === 1 ? 'Cunhagem de Moedas' : 'Níveis (1-3)') ?>
         </td>
     </tr>
     <tr>

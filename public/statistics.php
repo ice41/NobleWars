@@ -15,7 +15,7 @@ mysqli_set_charset($conn, 'utf8');
 $uid = (int)($_SESSION['user_id'] ?? 0);
 $user = null;
 if ($uid > 0) {
-    $res = mysqli_query($conn, "SELECT id, nazwa, banned, activated FROM conta WHERE id = $uid LIMIT 1");
+    $res = mysqli_query($conn, "SELECT id, name, banned, activated FROM conta WHERE id = $uid LIMIT 1");
     $row = $res ? mysqli_fetch_assoc($res) : null;
     if ($row && (int)($row['banned'] ?? 0) === 0 && (string)($row['activated'] ?? '') === '1') {
         $user = $row;
@@ -68,7 +68,7 @@ $unitCols = [
     'archer' => 'all_unit_archer',
     'spy' => 'all_unit_spy',
     'light' => 'all_unit_light',
-    'marcher' => 'all_unit_mnich',
+    'marcher' => 'all_unit_monk',
     'heavy' => 'all_unit_heavy',
     'ram' => 'all_unit_ram',
     'catapult' => 'all_unit_catapult',
@@ -139,6 +139,8 @@ if ($wdb) {
 $current_theme = $conf['index_theme'] ?? 'classic';
 if ($current_theme === 'modern') {
     include __DIR__ . '/../app/Views/statistics_modern.php';
+} elseif ($current_theme === 'classic') {
+    include __DIR__ . '/../app/Views/statistics_classic.php';
 } else {
     include __DIR__ . '/../app/Views/statistics_newgen.php';
 }

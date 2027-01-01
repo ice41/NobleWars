@@ -1,12 +1,6 @@
 <?php
 
-/**
- * Polish (Poland) - Public Pages Translations
- * 
- * Translations for public-facing pages (index, rules, team, help)
- */
 return [
-    // Index Page
     'index' => [
         'title' => 'Strona główna',
         'meta_description' => 'Noblewars to gra przeglądarkowa osadzona w średniowieczu. Każdy gracz jest panem małej wioski, której musi pomóc zdobyć władzę i chwałę.',
@@ -27,20 +21,21 @@ return [
         'enter' => 'Wejdź',
         'recover_password' => 'Odzyskaj moje hasło',
         'select_world' => 'Do którego świata chcesz wejść?',
+        'closed' => 'Zamknięty',
         'world' => 'Świat',
         'enter_as_admin' => 'Wyloguj',
         'admin_panel' => 'Panel Admina',
         'footer' => 'Przetłumaczone i sprawdzone przez ice41 | Silnik Plemion PL-Lan Wersja 8.4 ©',
         'news' => 'Wiadomości',
         'error_password' => 'Nieprawidłowe hasło',
+        'error_too_many_attempts' => 'Zbyt wiele nieudanych prób. Spróbuj ponownie za {minutes} minut(y).',
         'error_user_not_found' => 'Użytkownik nie znaleziony',
         'error_world_connection' => 'Błąd podczas łączenia ze światem {world}',
         'error_world_db_not_found' => 'Błąd podczas łączenia ze światem {world} (Baza danych {db} nie znaleziona)',
         'error_account_banned' => 'Twoje konto jest zbanowane.',
         'error_account_not_activated' => 'Twoje konto nie zostało jeszcze aktywowane.',
+        'recovery_sent' => 'Jeśli adres e-mail jest zarejestrowany, wkrótce otrzymasz wiadomość.',
     ],
-
-    // Rules Page
     'rules' => [
         'title' => 'Zasady',
         'heading' => 'Globalne Zasady Gry',
@@ -50,8 +45,6 @@ return [
         'back_to_home' => 'Powrót do strony głównej',
         'reign_rules' => 'Zasady Królestwa',
     ],
-
-    // Team Page
     'team' => [
         'title' => 'Zespół',
         'heading' => 'Zespół',
@@ -72,30 +65,27 @@ return [
         'footer_note' => '<strong>Uwaga:</strong> W przypadku pytań związanych z grą użyj systemu wsparcia w grze.<br />Bezpośrednie wiadomości do członków zespołu nie będą odpowiadane.',
         'guardians' => 'Strażnicy Królestwa',
         'global_admin' => 'Globalny Administrator',
-        'game_mod' => 'Moderacja Gry',
+        'game_mod' => 'Moderator gry',
         'tech_dev' => 'Deweloper Tech',
         'member' => 'Członek',
         'role' => 'Stanowisko',
         'back_to_home' => 'Powrót do Strony Głównej',
-		'co_admin' => 'Administrator',
-		'sys_admin' => 'Administrator systemu',
-		'ui_ux_designer' => 'Projektant interfejsu użytkownika',
-		'qa_tester' => 'Tester QA',
-		'senior_mod' => 'Starszy moderator',
-		'game_mod' => 'Moderator gry',
-		'anti_cheat' => 'Moderator anty-cheat',
-		'community_manager' => 'Moderator społeczności',
-		'event_organizer' => 'Organizator wydarzenia',
-		'tournament_admin' => 'Administrator turnieju',
-		'content_creator' => 'Twórca treści',
-		'streamer' => 'Streamer',
-		'mídia_social' => 'Media społecznościowe',
-		'translator' => 'Tłumacz',
-		'support_helper' => 'Asystent wsparcia',
-		'customer_support' => 'Obsługa klienta',
+        'co_admin' => 'Administrator',
+        'sys_admin' => 'Administrator systemu',
+        'ui_ux_designer' => 'Projektant interfejsu użytkownika',
+        'qa_tester' => 'Tester QA',
+        'senior_mod' => 'Starszy moderator',
+        'anti_cheat' => 'Moderator anty-cheat',
+        'community_manager' => 'Moderator społeczności',
+        'event_organizer' => 'Organizator wydarzenia',
+        'tournament_admin' => 'Administrator turnieju',
+        'content_creator' => 'Twórca treści',
+        'streamer' => 'Streamer',
+        'social_media' => 'Media społecznościowe',
+        'translator' => 'Tłumacz',
+        'support_helper' => 'Asystent wsparcia',
+        'customer_support' => 'Obsługa klienta',
     ],
-
-    // Help Page
     'help' => [
         'title' => 'Pomoc',
         'heading' => 'Centrum Pomocy',
@@ -120,13 +110,9 @@ return [
             'not_found' => 'Strona nie znaleziona.',
         ],
     ],
-
-    // Hall of Fame
     'hall_of_fame' => [
         'title' => 'Sala Sławy',
     ],
-
-    // World Information
     'world_info' => [
         'title' => 'Informacje o Świecie',
         'heading' => 'Informacje o Świecie',
@@ -164,6 +150,7 @@ return [
         'fields' => '{count} pól',
         'noble_system' => 'System szlachty',
         'noble_packages' => 'Pakiety',
+        'noble_academies' => 'Akademie',
         'noble_coins' => 'Bicie monet',
         'noble_levels' => 'Poziomy',
         'loyalty_drop' => 'Lojalność tracona za atak',
@@ -179,8 +166,6 @@ return [
         'leave_ally' => 'Opuść plemię',
         'close_ally' => 'Rozwiązuj plemiona',
     ],
-
-    // Registration Page
     'register' => [
         'page_title' => 'Rejestracja',
         'title' => 'Rejestracja',
@@ -212,6 +197,7 @@ return [
             'username_label' => 'Nazwa użytkownika:',
             'activation_code_label' => 'Kod aktywacyjny:',
             'manual_activation' => 'Lub aktywuj ręcznie na:',
+            'email_sent' => 'Wysłaliśmy e-mail aktywacyjny. Sprawdź skrzynkę odbiorczą (i spam).',
         ],
         'nav' => [
             'home' => 'Strona Główna',
@@ -228,14 +214,14 @@ return [
             'name_too_long' => 'Nazwa może zawierać do {max} znaków',
             'name_invalid' => 'Nazwa może zawierać tylko litery, cyfry i podkreślenia.',
             'name_taken' => 'Gracz o tej nazwie już istnieje. Wybierz inną nazwę.',
+            'name_taken_short' => 'Konto o tej nazwie już istnieje.',
             'email_taken' => 'E-mail jest już w użyciu!',
+            'email_taken_user' => 'Ten e-mail jest już przypisany do konta: {username}.',
             'email_invalid' => 'Adres e-mail jest niepoprawny',
             'email_host_invalid' => 'Host e-mail jest nieprawidłowy (np. gmail, hotmail, itp. są prawidłowe)',
             'create_error' => 'Błąd podczas tworzenia konta: {error}',
         ],
     ],
-
-    // Activation Page
     'activation' => [
         'page_title' => 'Aktywacja konta',
         'title' => 'Aktywacja',
@@ -248,12 +234,29 @@ return [
         'invalid_code' => 'Nieprawidłowy lub wygasły kod aktywacyjny.',
         'user_not_found' => 'Nie znaleziono konta o tej nazwie użytkownika.',
         'technical_error' => 'Błąd techniczny podczas aktywacji konta.',
+        'resend_title' => 'Nie otrzymałeś kodu?',
+        'resend_hint' => 'Podaj e-mail nieaktywnego konta, a wyślemy nowy kod aktywacyjny.',
+        'resend_label' => 'E-mail konta:',
+        'resend_placeholder' => 'twoj@email.com',
+        'resend_btn' => 'Wyślij kod ponownie',
+        'resend_sent' => 'Jeśli e-mail należy do nieaktywnego konta, wysłaliśmy nowy kod aktywacyjny.',
+        'resend_invalid_email' => 'Podaj prawidłowy e-mail.',
+        'resend_wait' => 'Poczekaj minutę przed ponownym żądaniem kodu.',
+        'resend_mail_subject' => 'Nowy kod aktywacyjny — Noblewars',
+        'resend_mail_title' => 'Kod aktywacyjny',
+        'resend_mail_greeting' => 'Cześć',
+        'resend_mail_body' => 'Otrzymaliśmy prośbę o ponowne wysłanie kodu aktywacyjnego Twojego konta. Użyj kodu poniżej na ativar.php:',
         'login_now' => 'Zaloguj się teraz',
+        'register_mail_subject' => 'Aktywuj swoje konto — NobleWars',
+        'register_mail_title' => 'Witamy w NobleWars',
+        'register_mail_greeting' => 'Cześć',
+        'register_mail_intro' => 'Twoje konto zostało utworzone. Aby rozpocząć grę, aktywuj je kodem poniżej:',
+        'register_mail_button' => 'Aktywuj konto',
+        'register_mail_link_hint' => 'Jeśli przycisk nie działa, skopiuj ten link do przeglądarki:',
+        'register_mail_ignore' => 'Jeśli nie utworzyłeś tego konta, zignoruj tę wiadomość.',
         'instructions' => 'Wprowadź nazwę użytkownika i kod aktywacyjny, aby aktywować konto.',
         'activate_now' => 'Aktywuj teraz',
     ],
-
-    // Password Recovery
     'password_recovery' => [
         'page_title' => 'Odzyskiwanie hasła',
         'title' => 'Odzyskaj hasło',
@@ -267,8 +270,6 @@ return [
         'success_sent' => 'E-mail z linkiem do odzyskiwania hasła został wysłany pomyślnie. Sprawdź swoją skrzynkę odbiorczą.',
         'dev_link_label' => 'Link do odzyskiwania (tylko deweloperski):',
     ],
-
-    // Reset Password
     'reset_password' => [
         'page_title' => 'Resetowanie hasła',
         'heading' => 'Resetowanie hasła',
@@ -289,5 +290,61 @@ return [
         'error_update_failed' => 'Błąd podczas aktualizacji hasła. Spróbuj ponownie.',
         'success_message' => 'Hasło zostało zmienione pomyślnie! Możesz się teraz zalogować.',
         'invalid_link' => 'Nieprawidłowy lub wygasły link.',
+    ],
+    'world_announce' => [
+        'subject' => 'Nowy Świat dostępny: {world} — NobleWars',
+        'title' => 'Nowy Świat Otwarty!',
+        'greeting' => 'Witaj',
+        'intro' => 'Na NobleWars otworzył się nowy świat: {world}. Dołącz teraz i wybierz swoją wioskę.',
+        'button' => 'Wejdź do Nowego Świata',
+        'link_hint' => 'Jeśli przycisk nie działa, skopiuj ten link do przeglądarki:',
+        'ignore' => 'Otrzymujesz tę wiadomość, ponieważ masz zarejestrowane konto na NobleWars.',
+    ],
+    'inactive_mail' => [
+        'subject' => 'Tęsknimy za Tobą, wojowniku — NobleWars',
+        'title' => 'Tęsknimy za Tobą, wojowniku!',
+        'greeting' => 'Witaj',
+        'intro' => 'Minął ponad miesiąc od Twojej ostatniej wizyty na NobleWars. Pole bitwy za Tobą tęskni.',
+        'worlds_title' => 'Światy dostępne do rejestracji:',
+        'world_button' => 'Wejdź',
+        'unsubscribe' => 'Wypisz się (Unsubscribe)',
+        'ignore' => 'Otrzymujesz tę wiadomość, ponieważ masz konto na NobleWars.',
+    ],
+    'unsubscribe' => [
+        'heading' => 'Wypisz się',
+        'ok_title' => 'Wypisano z listy',
+        'ok_message' => 'Nie będziesz już otrzymywać powiadomień e-mail od NobleWars. Nadal możesz normalnie logować się do gry.',
+        'invalid_title' => 'Nieprawidłowy link',
+        'invalid_message' => 'Ten link do wypisania jest nieprawidłowy lub został już użyty.',
+        'back' => 'Powrót do strony głównej',
+    ],
+    'mail' => [
+        'unsubscribe' => 'Wypisz się (Unsubscribe)',
+        'attack_subject' => '[NobleWars] Alert ataku: Twoja wioska {village} jest atakowana!',
+        'attack_greeting' => 'Witaj',
+        'attack_body' => 'Twoja wioska {village} ({x}|{y}) jest atakowana przez {attacker}, z wioski {origin} ({ox}|{oy})!',
+        'attack_eta' => 'Atak dotrze o {time} (czas serwera).',
+        'attack_cta' => 'Wejdź teraz do gry, aby zorganizować obronę i wsparcie!',
+        'attack_ignore' => 'Otrzymujesz ten alert, ponieważ alerty ataków e-mail są włączone. Możesz je wyłączyć w ustawieniach gry.',
+    ],
+    'recovery_mail' => [
+        'subject' => 'Odzyskiwanie hasła — NobleWars',
+        'title' => 'Odzyskiwanie Hasła',
+        'greeting' => 'Witaj',
+        'intro' => 'Otrzymaliśmy prośbę o zresetowanie hasła Twojego konta NobleWars.',
+        'intro2' => 'Kliknij przycisk poniżej, aby wybrać nowe hasło (link jest ważny przez 1 godzinę):',
+        'button' => 'Zresetuj Hasło',
+        'link_hint' => 'Jeśli przycisk nie działa, skopiuj ten link do przeglądarki:',
+        'ignore' => 'Jeśli nie prosiłeś o to odzyskanie, zignoruj tę wiadomość. Twoje konto pozostaje bezpieczne.',
+    ],
+    'friend_invite_mail' => [
+        'subject' => 'Zaproszenie do gry od {inviter} — NobleWars',
+        'title' => 'Jesteś zaproszony do bitwy!',
+        'greeting' => 'Witaj',
+        'intro' => 'Twój znajomy {inviter} wyzwał Cię do wspólnej walki na polu bitwy NobleWars!',
+        'intro2' => 'Zbuduj swoje imperium, wznieś niezdobyte mury, dowodź armiami i walcz ramię w ramię z sojusznikami o podbój świata. Kliknij złoty przycisk poniżej, aby przyjąć zaproszenie i założyć konto:',
+        'button' => 'Przyjmij Zaproszenie i Graj',
+        'link_hint' => 'Jeśli masz problem z przyciskiem powyżej, skopiuj i wklej ten link do przeglądarki:',
+        'ignore' => 'Otrzymujesz to zaproszenie, ponieważ znajomy podał Twój e-mail na NobleWars.',
     ],
 ];

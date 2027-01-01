@@ -41,8 +41,8 @@
                 </tr>
 
                 <?php foreach ($ally_rangs as $allyinfo): ?>
-                    <tr <?= ($allyinfo['id'] === ($user['ally'] ?? -1)) ? 'class="lit"' : (($allyinfo['rang'] === $from) ? 'class="lit2"' : '') ?>>
-                        <td class="lit-item"><?= $allyinfo['rang'] ?></td>
+                    <tr <?= ($allyinfo['id'] === ($user['ally'] ?? -1)) ? 'class="lit"' : (($allyinfo['rank'] === $from) ? 'class="lit2"' : '') ?>>
+                        <td class="lit-item"><?= $allyinfo['rank'] ?></td>
                         <td class="lit-item">
                             <?php
                             // Display small ally logo thumbnail (always show, use default if none)

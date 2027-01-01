@@ -1,10 +1,5 @@
 <?php
 
-/**
- * Spanish (Spain) - Units Translation
- * 
- * All 13 unit names and descriptions
- */
 return [
     'spear' => [
         'name' => 'Lancero',
@@ -61,5 +56,19 @@ return [
     'militia' => [
         'name' => 'Milicia',
         'description' => 'Ciudadanos que se arman para defender la aldea. Reduce la producción de recursos en un 50%.',
+    ],
+    'popup' => [
+        'att' => 'Poder de ataque',
+        'costs' => 'Costos',
+        'def' => 'poder de defensa',
+        'def_archer' => 'Poder de defensa contra arqueros.',
+        'def_cav' => 'Defensa contra la caballería',
+        'level' => 'Nivel',
+        'loot' => 'Capacidad de carga',
+        'minutes_per_field' => '{minutes} Minutos por campo',
+        'no_requirements' => 'Unidad disponible sin requisitos.',
+        'pop' => 'Población',
+        'requirements' => 'Niveles de construcción necesarios para reclutar esta unidad',
+        'speed' => 'Velocidad',
     ],
 ];

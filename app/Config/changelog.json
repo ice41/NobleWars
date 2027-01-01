@@ -1,7 +1,33 @@
 [
     {
-        "version": "Versão Alpha 1.9.1 \/ Alpha Version 1.9.1",
+        "version": "Versão Alpha 1.9.3 \/ Alpha Version 1.9.3",
         "open": true,
+        "sections": [
+            {
+                "title": "Updates PT:",
+                "items": [
+                    "Ajuste de temas das paginas index.",
+                    "Ajustes nas paginas e seus temas.",
+                    "Ajustes em configurações.",
+                    "Ajustes de correções.",
+                    "Novas funcionalidades de conta no tema Newgen."
+                ]
+            },
+            {
+                "title": "Updates EN:",
+                "items": [
+                    "Adjustment of index page themes.",
+                    "Adjustments to pages and their themes.",
+                    "Adjustments to settings.",
+                    "Corrections and fixes.",
+                    "New account features in the Newgen theme."
+                ]
+            }
+        ]
+    },
+    {
+        "version": "Versão Alpha 1.9.1 \/ Alpha Version 1.9.1",
+        "open": false,
         "sections": [
             {
                 "title": "Updates PT:",

@@ -30,8 +30,11 @@ return array(
   'db_user' => 'root', // deve colocar o usuário correto do banco de dados ex:if0_42444796
   'db_pw' => '', // deve colocar a senha correta do banco de dados
   'db_name' => 'lan_2', // deve colocar o nome do banco de dados correto para cada mundo ex:if0_42444796_m1
-  'is_closed' => false, // true = servidor fechado, false = servidor aberto 
-
+  'is_closed' => false,
+  'new_players' => true, // true = podem entrar novos jogadores, false = não podem
+  'world_age_days' => 180, // tempo do mundo em dias (ex: 15 para um mundo de 15 dias; 0 = sem limite)
+  'new_players_close_days' => 0, // últimos X dias em que não entram novos jogadores; 0 = automático (1/6 da idade)
+  'start_date' => 0, // timestamp de início do mundo; 0 = usar a data da primeira aldeia
   // ============================================
   // VELOCIDADE DO JOGO
   // ============================================
@@ -300,7 +303,12 @@ return array(
     "27" => "215219",
     "28" => "264611",
     "29" => "325337",
-    "30" => "400000"
+    "30" => "400000", // defult limit 400000
+    "31" => "474663",
+    "32" => "549329",
+    "33" => "623992",
+    "34" => "698655",
+    "35" => "773318"
   ),
 
   // ============================================
@@ -355,7 +363,9 @@ return array(
     "30" => "24000",
     "31" => "24642",
     "32" => "26472",
-    "33" => "47000"
+    "33" => "28272",
+    "34" => "30072",
+    "35" => "31872"
   ),
 
   // ============================================

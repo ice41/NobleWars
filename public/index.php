@@ -361,7 +361,7 @@ $loginTurnstileRequired = $turnstileEnabled && in_array($login_theme, ['classic'
 
 // Processar logout
 if (isset($_GET['action']) && $_GET['action'] === 'logout') {
-    if (!isset($_GET['csrf_token']) || $_GET['csrf_token'] !== ($_SESSION['csrf_token'] ?? '')) {
+    if (!isset($_GET['csrf_token']) || !is_string($_GET['csrf_token']) || !hash_equals((string) ($_SESSION['csrf_token'] ?? ''), $_GET['csrf_token'])) {
         die("Token CSRF inválido.");
     }
     $ip = GetClientIP();
@@ -399,7 +399,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'logout') {
 // RECUPERAÇÃO DE SENHA — passo 1: enviar token por email
 // ============================
 if (isset($_GET['action']) && $_GET['action'] === 'forgot_password' && $_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== ($_SESSION['csrf_token'] ?? '')) {
+    if (!isset($_POST['csrf_token']) || !is_string($_POST['csrf_token']) || !hash_equals((string) ($_SESSION['csrf_token'] ?? ''), $_POST['csrf_token'])) {
         die("Token CSRF inválido.");
     }
     // Rate limiting: max 3 recovery requests per 15 minutes per IP
@@ -435,24 +435,18 @@ if (isset($_GET['action']) && $_GET['action'] === 'forgot_password' && $_SERVER[
             $baseUrl   = ((!empty($conf['is_https']) && $conf['is_https']) ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . strtok($_SERVER['REQUEST_URI'] ?? '/index.php', '?');
             $resetLink = $baseUrl . "?action=reset_password_form&token=" . urlencode($token);
 
-            $emailBody = "
-<html><body style='font-family:Arial,sans-serif;background:#1a0a00;color:#d4a445;padding:30px;'>
-<div style='max-width:500px;margin:0 auto;background:#2a1a00;border:1px solid #8B6914;border-radius:8px;padding:30px;'>
-<h2 style='color:#FFD700;'>⚔️ NobleWars — Recuperação de Senha</h2>
-<p>Olá, <b>" . htmlspecialchars($foundUser['nazwa']) . "</b>!</p>
-<p>Recebemos um pedido de recuperação de senha para a sua conta.</p>
-<p>Clique no botão abaixo para redefinir a sua senha <strong>(válido por 15 minutos)</strong>:</p>
-<div style='text-align:center;margin:25px 0;'>
-<a href='" . htmlspecialchars($resetLink) . "' style='background:#8B6914;color:#FFD700;padding:12px 28px;border-radius:5px;text-decoration:none;font-weight:bold;font-size:16px;'>Redefinir Senha</a>
-</div>
-<p style='font-size:12px;color:#999;'>Se não pediu a recuperação da senha, ignore este email.<br>O link expira em 15 minutos.</p>
-</div></body></html>";
+            // E-mail de recuperação no idioma da conta + link Unsubscribe
+            $prevLocale = \App\Helpers\AccountMailHelper::applyLocaleForEmail($recoveryEmail);
+            $templateFunc = require __DIR__ . '/../app/Views/emails/password_recovery.php';
+            $unsubUrl = \App\Helpers\AccountMailHelper::emailUnsubscribeUrl($recoveryEmail);
+            $emailBody = $templateFunc((string)($foundUser['name'] ?? ''), $resetLink, '', ($conf['index_theme'] ?? 'classic'), $unsubUrl);
 
             \App\Helpers\MailHelper::send(
                 $recoveryEmail,
-                'NobleWars — Recuperação de Senha',
+                __('public.recovery_mail.subject'),
                 $emailBody
             );
+            \App\Core\LanguageManager::getInstance()->setLocale($prevLocale);
         }
     }
     } // close else rate limit
@@ -464,7 +458,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'forgot_password' && $_SERVER[
 // RECUPERAÇÃO DE SENHA — passo 2: validar token e redefinir
 // ============================
 if (isset($_GET['action']) && $_GET['action'] === 'do_reset_password' && $_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== ($_SESSION['csrf_token'] ?? '')) {
+    if (!isset($_POST['csrf_token']) || !is_string($_POST['csrf_token']) || !hash_equals((string) ($_SESSION['csrf_token'] ?? ''), $_POST['csrf_token'])) {
         die("Token CSRF inválido.");
     }
     $token         = trim($_POST['reset_token'] ?? '');
@@ -483,7 +477,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'do_reset_password' && $_SERVE
     } else {
         $newHash   = \App\Helpers\SecurityHelper::hashPassword($newPassword);
         $userId    = (int)$storedRecovery['user_id'];
-        sql_prepare($conn, "UPDATE conta SET haslo = ? WHERE id = ?", [$newHash, $userId]);
+        sql_prepare($conn, "UPDATE conta SET password = ? WHERE id = ?", [$newHash, $userId]);
         unset($_SESSION['pw_recovery']); // invalidar token após uso
         $resetSuccess = true;
     }
@@ -491,7 +485,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'do_reset_password' && $_SERVE
 
 // Processar seleção de mundo
 if (isset($_GET['action']) && $_GET['action'] === 'select_world') {
-    if (!isset($_GET['csrf_token']) || $_GET['csrf_token'] !== ($_SESSION['csrf_token'] ?? '')) {
+    if (!isset($_GET['csrf_token']) || !is_string($_GET['csrf_token']) || !hash_equals((string) ($_SESSION['csrf_token'] ?? ''), $_GET['csrf_token'])) {
         die("Token CSRF inválido.");
     }
     $userid = (int) ($_SESSION['user_id'] ?? 0);
@@ -503,6 +497,13 @@ if (isset($_GET['action']) && $_GET['action'] === 'select_world') {
         $world = $_GET['world'] ?? get_active_world();
         if (!preg_match('/^[a-zA-Z0-9_-]+$/', $world)) {
             die("Nome de mundo inválido.");
+        }
+        // Mundo fechado: não permitir seleccionar
+        $worldCfgFile = __DIR__ . '/../app/Config/Worlds/' . $world . '.php';
+        $worldCfg = is_file($worldCfgFile) ? include $worldCfgFile : [];
+        if (is_array($worldCfg) && !empty($worldCfg['is_closed'])) {
+            header('Location: index.php');
+            exit;
         }
         $world = mysqli_real_escape_string($conn, $world);
 
@@ -570,7 +571,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'select_world') {
 }
 
 if (isset($_GET['action']) && $_GET['action'] === 'login' && isset($_POST['user'])) {
-    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== ($_SESSION['csrf_token'] ?? '')) {
+    if (!isset($_POST['csrf_token']) || !is_string($_POST['csrf_token']) || !hash_equals((string) ($_SESSION['csrf_token'] ?? ''), $_POST['csrf_token'])) {
         $error = "Token CSRF inválido.";
     } elseif ($loginTurnstileRequired && !\App\Helpers\TurnstileHelper::verify(
         (string) ($_POST['cf-turnstile-response'] ?? ''),
@@ -590,8 +591,8 @@ if (isset($_GET['action']) && $_GET['action'] === 'login' && isset($_POST['user'
         $username = trim($_POST['user']);
         $password = $_POST['password'] ?? '';
 
-        $user = sql_prepare($conn, "SELECT * FROM conta WHERE nazwa = ? LIMIT 1", [$username], 'assoc');
-        $passwordOk = $user && \App\Helpers\SecurityHelper::verifyPassword($password, $user['haslo']);
+        $user = sql_prepare($conn, "SELECT * FROM conta WHERE name = ? LIMIT 1", [$username], 'assoc');
+        $passwordOk = $user && \App\Helpers\SecurityHelper::verifyPassword($password, $user['password']);
         $loginBlockedReason = '';
 
         if ($passwordOk) {
@@ -606,22 +607,39 @@ if (isset($_GET['action']) && $_GET['action'] === 'login' && isset($_POST['user'
             // Login com sucesso — limpar tentativas falhadas por IP
             clearFailedLogins($conn, $clientIp);
 
-            if (substr($user['haslo'], 0, 4) !== '$2y$') {
+            if (substr($user['password'], 0, 4) !== '$2y$') {
                 $newHash = \App\Helpers\SecurityHelper::hashPassword($password);
                 $userIdHash = (int)$user['id'];
-                sql_prepare($conn, "UPDATE conta SET haslo = ? WHERE id = ?", [$newHash, $userIdHash]);
-                $user['haslo'] = $newHash;
+                sql_prepare($conn, "UPDATE conta SET password = ? WHERE id = ?", [$newHash, $userIdHash]);
+                $user['password'] = $newHash;
             }
 
             $_SESSION['user_id'] = $user['id'];
+            try {
+                \App\Helpers\AccountMailHelper::touchLastSeen((int)$user['id']);
+            } catch (\Throwable $e) {
+                error_log('[ACCOUNT MAIL] login: ' . $e->getMessage());
+            }
             session_regenerate_id(true);
             $userIdVal = (int)$user['id'];
+            $conHasLastSeen = false;
+            $conCol = @mysqli_query($conn, "SHOW COLUMNS FROM conecoes LIKE 'last_seen'");
+            if ($conCol && mysqli_num_rows($conCol) > 0) {
+                $conHasLastSeen = true;
+            } elseif (@mysqli_query($conn, "ALTER TABLE conecoes ADD COLUMN last_seen INT NULL DEFAULT NULL")) {
+                $conCol2 = @mysqli_query($conn, "SHOW COLUMNS FROM conecoes LIKE 'last_seen'");
+                $conHasLastSeen = $conCol2 && mysqli_num_rows($conCol2) > 0;
+            }
             sql_prepare($conn, "DELETE FROM conecoes WHERE client_ip = ? AND client_id = ?", [$clientIp, $userIdVal]);
-            sql_prepare($conn, "INSERT INTO conecoes (client_ip, client_id) VALUES (?, ?)", [$clientIp, $userIdVal]);
+            if ($conHasLastSeen) {
+                sql_prepare($conn, "INSERT INTO conecoes (client_ip, client_id, last_seen) VALUES (?, ?, ?)", [$clientIp, $userIdVal, time()]);
+            } else {
+                sql_prepare($conn, "INSERT INTO conecoes (client_ip, client_id) VALUES (?, ?)", [$clientIp, $userIdVal]);
+            }
 
             $login_time = time();
 
-            $worlds = array_filter(explode(';', $user['serwery_gry']));
+            $worlds = array_filter(explode(';', $user['game_servers']));
             foreach ($worlds as $world) {
                 $cleanWorld = trim($world);
                 
@@ -638,7 +656,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'login' && isset($_POST['user'
                 if ($worldConn) {
                     mysqli_query($worldConn, "SET SESSION sql_mode = ''");
                     $userIdValWorld = (int)$user['id'];
-                    $usernameWorld = $user['nazwa'];
+                    $usernameWorld = $user['name'];
                     sql_prepare($worldConn, "INSERT INTO logins (userid, username, time, ip) VALUES (?, ?, ?, ?)", [$userIdValWorld, $usernameWorld, $login_time, $clientIp]);
                     mysqli_close($worldConn);
                 }
@@ -648,7 +666,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'login' && isset($_POST['user'
             $can_log = false;
             $selectWorld = true;
             $user_info = $user;
-            $user_info['serwery_gry'] = $worlds;
+            $user_info['game_servers'] = $worlds;
         } else {
             // Login falhado ou conta bloqueada — registar tentativa por IP
             recordFailedLogin($conn, $clientIp);
@@ -681,8 +699,8 @@ if (!$speedlogin && !empty($_SESSION['user_id'])) {
     $user_info = sql_prepare($conn, "SELECT * FROM conta WHERE id = ? LIMIT 1", [$sessionUserId], 'assoc');
     if (is_array($user_info) && (int)($user_info['banned'] ?? 0) === 0 && (string)($user_info['activated'] ?? '') === '1') {
         $can_log = false;
-        $val = isset($user_info['serwery_gry']) ? $user_info['serwery_gry'] : '';
-        $user_info['serwery_gry'] = array_filter(explode(';', (string) $val));
+        $val = isset($user_info['game_servers']) ? $user_info['game_servers'] : '';
+        $user_info['game_servers'] = array_filter(explode(';', (string) $val));
         $selectWorld = true;
     } else {
         unset($_SESSION['user_id']);
@@ -702,7 +720,7 @@ if ($query) {
 
         $news[] = array(
             'text' => urldecode($newsItem['text']),
-            'nazwa' => urldecode($newsItem['nazwa']),
+            'name' => urldecode($newsItem['name']),
             'data' => date("d.m.Y", $timestamp)
         );
     }
@@ -723,11 +741,14 @@ $current_theme = $conf['index_theme'] ?? 'classic';
 mysqli_close($conn);
 
 $active_worlds = [];
+$world_status = [];
 $world_files = glob(__DIR__ . '/../app/Config/Worlds/*.php');
 sort($world_files);
 foreach ($world_files as $file) {
     $worldId = basename($file, '.php');
     if (!empty($worldId)) {
+        $cfgFile = @include $file;
+        $world_status[$worldId] = is_array($cfgFile) && !empty($cfgFile['is_closed']);
         if (\App\Core\Database::getLicenseType() === 'free' && !empty($active_worlds)) {
             continue;
         }
@@ -736,8 +757,8 @@ foreach ($world_files as $file) {
 }
 
 $user_worlds = [];
-if (isset($user_info) && !empty($user_info['serwery_gry'])) {
-    foreach ($user_info['serwery_gry'] as $w) {
+if (isset($user_info) && !empty($user_info['game_servers'])) {
+    foreach ($user_info['game_servers'] as $w) {
         if (!empty(trim($w))) { $user_worlds[] = trim($w); }
     }
 }

@@ -3,6 +3,10 @@
  * View for the "Spring Festival" event
  * Grid of 20 locked boxes - player opens one per day with their daily point
  */
+if (!isset($reset_cost)) {
+    $reset_cost = $GLOBALS['config']['event_spring_reset_cost'] ?? 100;
+}
+$reset_cost = max(0, min(100000, (int) $reset_cost));
 ?>
 <style>
     .spring-event-wrapper {
@@ -315,17 +319,18 @@
         padding: 25px 30px;
         min-width: 320px;
         text-align: center;
+        color: #402a0a !important;
         box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
     }
 
     #spring-confirm-modal h3 {
         margin: 0 0 10px 0;
-        color: #402a0a;
+        color: #402a0a !important;
         font-size: 18px;
     }
 
     #spring-confirm-modal p {
-        color: #5a3a10;
+        color: #5a3a10 !important;
         margin-bottom: 20px;
     }
 
@@ -354,6 +359,25 @@
         border-radius: 5px;
         cursor: pointer;
         font-size: 14px;
+    }
+
+    /* Botoes legiveis no modal claro com o tema dark */
+    .theme-dark #spring-confirm-modal .spring-btn-confirm {
+        background: linear-gradient(to bottom, #27ae60, #1e8449) !important;
+        border-color: #145a32 !important;
+        color: #fff !important;
+        text-shadow: none !important;
+    }
+    .theme-dark #spring-confirm-modal .spring-btn-cancel {
+        background: linear-gradient(to bottom, #7f8c8d, #636e72) !important;
+        border-color: #454d4f !important;
+        color: #fff !important;
+        text-shadow: none !important;
+    }
+    .theme-dark #spring-confirm-modal .spring-btn-confirm:hover,
+    .theme-dark #spring-confirm-modal .spring-btn-cancel:hover {
+        background: linear-gradient(to bottom, #3cc06f, #258a4e) !important;
+        color: #fff !important;
     }
 </style>
 
@@ -463,7 +487,7 @@
             <div class="spring-reset-container">
                 <form method="POST" action="game.php?village=<?= $village['id'] ?>&screen=event_spring">
                     <button type="submit" name="reset_board" class="spring-btn-reset">
-                        <?= __('screens.event_spring.reset_btn') ?> <img src="graphic/events/festival_de_primavera/coinbag_18x18.webp" alt="PP"
+                        <?= __('screens.event_spring.reset_btn') ?><?= (int) $reset_cost ?> <img src="graphic/events/festival_de_primavera/coinbag_18x18.webp" alt="PP"
                              style="height:14px;">)
                     </button>
                 </form>

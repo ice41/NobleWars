@@ -75,12 +75,12 @@ if ($max_stage > 3) {
                 <?php else: ?>
                     <p><?= __('screens.statue.all_items_found') ?></p>
                 <?php endif; ?>
-                <?php if (!empty($user['pala_aktu_item'])): ?>
+                <?php if (!empty($user['paladin_current_item'])): ?>
                     <br>
                     <div  class="mt-15 text-center p-10" style="border: 1px solid #804000; background-color: #f7eed3; border-radius: 4px; box-shadow: inset 0 0 5px rgba(0,0,0,0.1);">
                         <b><?= __('screens.statue.your_paladin_equipped_with') ?></b><br>
-                        <span  class="bold" style="color: #804000;"><?= $pala_bonuses[$user['pala_aktu_item']][2] ?></span><br><br>
-                        <img src="graphic/inventory/<?= $user['pala_aktu_item'] ?>_rep.png" alt="<?= $pala_bonuses[$user['pala_aktu_item']][2] ?>" style="max-width: 170px; border: 1px solid #7d510f; box-shadow: 0 0 5px rgba(0,0,0,0.2); border-radius: 3px;" />
+                        <span  class="bold" style="color: #804000;"><?= $pala_bonuses[$user['paladin_current_item']][2] ?></span><br><br>
+                        <img src="graphic/inventory/<?= $user['paladin_current_item'] ?>_rep.png" alt="<?= $pala_bonuses[$user['paladin_current_item']][2] ?>" style="max-width: 170px; border: 1px solid #7d510f; box-shadow: 0 0 5px rgba(0,0,0,0.2); border-radius: 3px;" />
                     </div>
                 <?php endif; ?>
             </div>
@@ -159,7 +159,7 @@ if ($max_stage > 3) {
                                 <td><?= format_time($value['countdown']) ?></td>
                             <?php endif; ?>
                         <?php else: ?>
-                            <td><?= format_time($value['trwanie']) ?></td>
+                            <td><?= format_time($value['duration']) ?></td>
                         <?php endif; ?>
                         <td><?= format_date($value['time_finished']) ?></td>
                         <td><a
@@ -214,7 +214,7 @@ if ($max_stage > 3) {
                                     <?php if ($user['paladins'] > 0): ?>
                                         <span class="inactive"><?= __('screens.statue.only_one_paladin') ?></span>
                                     <?php else: ?>
-                                        <?php if ($user['pala_train'] > 0): ?>
+                                        <?php if ($user['paladin_train'] > 0): ?>
                                             <span class="inactive"><?= __('screens.statue.paladin_in_training') ?></span>
                                         <?php else: ?>
                                             <a
@@ -244,7 +244,7 @@ if ($max_stage > 3) {
                         </tr>
                         <tr>
                             <td>
-                                <?= __('screens.statue.name') ?>: <input type="text" value="<?= $pala_name ?>" name="nazwa" />
+                                <?= __('screens.statue.name') ?>: <input type="text" value="<?= $pala_name ?>" name="name" />
                             </td>
                             <td>
                                 <input type="submit" value="<?= __('screens.statue.rename') ?>" class="btn btn-submit" name="tbutton" />
@@ -254,16 +254,16 @@ if ($max_stage > 3) {
                 </form>
 
                 <!-- Equipped Weapon Info -->
-                <?php if (!empty($user['pala_aktu_item'])): ?>
+                <?php if (!empty($user['paladin_current_item'])): ?>
                     <table class="vis"  style="width: 320px; flex-shrink: 0;">
                         <tr>
                             <th><?= __('screens.profile.item_equipped') ?></th>
                         </tr>
                         <tr>
                             <td align="center"  style="background-color: #f7eed3; padding: 15px; border: 1px solid #7d510f;">
-                                <span  class="bold" style="color: #804000; font-size: 11pt;"><?= $pala_bonuses[$user['pala_aktu_item']][2] ?></span><br><br>
-                                <img src="graphic/inventory/<?= $user['pala_aktu_item'] ?>_rep.png" 
-                                     alt="<?= $pala_bonuses[$user['pala_aktu_item']][2] ?>" 
+                                <span  class="bold" style="color: #804000; font-size: 11pt;"><?= $pala_bonuses[$user['paladin_current_item']][2] ?></span><br><br>
+                                <img src="graphic/inventory/<?= $user['paladin_current_item'] ?>_rep.png" 
+                                     alt="<?= $pala_bonuses[$user['paladin_current_item']][2] ?>" 
                                      style="max-width: 280px; border: 1px solid #7d510f; box-shadow: 0 0 5px rgba(0,0,0,0.2); border-radius: 3px;" />
                             </td>
                         </tr>
@@ -352,7 +352,7 @@ if ($max_stage > 3) {
 
                 var imgOverrides = {
                     'unit_cav_archer': 'marcher',
-                    'unit_mnich': 'monge'
+                    'unit_monk': 'monge'
                 };
                 var imgBase = imgOverrides[unit] || unit.replace('unit_', '');
 

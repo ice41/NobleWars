@@ -3,7 +3,7 @@
  * TEMA NEWGEN — Página de Votações (vote.php)
  */
 $nw_discord = 'https://discord.gg/CxTTt5F6Gj';
-$nw_username = (string)($user_info['nazwa'] ?? '');
+$nw_username = (string)($user_info['name'] ?? '');
 $nw_initial = $nw_username !== '' ? strtoupper(mb_substr($nw_username, 0, 1)) : '?';
 include __DIR__ . '/components/newgen_context.php';
 ?>

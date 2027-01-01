@@ -35,4 +35,5 @@ return [
     'building_upgraded_free' => 'The building has been expanded by {levels} levels for free!',
     'noble_added_instantly' => 'A Noble has been instantly added to the village!',
     'flags_package_opened' => 'You opened the package and received 3 flags! View on flags screen.',
+    'cosmetic_no_art' => 'This village design does not have artwork in the game yet.',
 ];

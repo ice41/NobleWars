@@ -63,6 +63,25 @@
 
                     <button class="medieval-button" type="submit"><?= __('public.activation.activate_button') ?></button>
                 </form>
+
+                <div class="activation-resend" style="margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(194, 178, 128, 0.25);">
+                    <h3 style="margin: 0 0 8px; color: var(--medieval-gold); font-size: 18px;"><?= htmlspecialchars(__('public.activation.resend_title')) ?></h3>
+                    <p class="instructions" style="margin-bottom: 14px;"><?= htmlspecialchars(__('public.activation.resend_hint')) ?></p>
+                    <?php if (!empty($resendSuccess)): ?>
+                        <div class="success-box"><i class="fas fa-check-circle"></i> <?= htmlspecialchars($resendSuccess) ?></div>
+                    <?php endif; ?>
+                    <form action="ativar.php" method="post">
+                        <input type="hidden" name="action" value="resend_activation">
+                        <div class="form-group">
+                            <label for="resend_email"><?= htmlspecialchars(__('public.activation.resend_label')) ?></label>
+                            <div class="input-container">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="resend_email" name="email" required placeholder="<?= htmlspecialchars(__('public.activation.resend_placeholder')) ?>" value="<?= htmlspecialchars((string)($_POST['email'] ?? '')) ?>">
+                            </div>
+                        </div>
+                        <button class="medieval-button" type="submit"><?= htmlspecialchars(__('public.activation.resend_btn')) ?></button>
+                    </form>
+                </div>
             <?php else: ?>
                 <h2 style="color: #2e7d32; border-bottom-color: #2e7d32;"><?= __('public.activation.heading') ?></h2>
 

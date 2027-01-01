@@ -10,11 +10,11 @@
 return array(
     'event_horse_race_active' => false,
     'event_horse_race_duration' => 12,
-    'event_horse_race_start' => '15.12.2026 23:48',
+    'event_horse_race_start' => '29.12.2026 00:10',
     'event_horse_race_end' => '31.12.2026 00:24',
     'event_spring_active' => false,
     'event_spring_end' => '31.12.2026 23:54',
-    'event_winter_active' => true,
+    'event_winter_active' => false,
     'event_winter_end' => '31.12.2026 23:59',
     'event_winter_point_minutes' => 20,
     'event_winter_reset_cost' => 50,
@@ -38,7 +38,7 @@ return array(
     'event_catapult_end' => '31.12.2026 23:59',
     'event_catapult_energy_max' => 10,
     'event_catapult_energy_minutes' => 30,
-    'event_wheel_active' => true,
+    'event_wheel_active' => false,
     'event_wheel_end' => '31.12.2026 23:59',
     'event_wheel_spin_minutes' => 240,
     'event_wheel_activity_minutes' => 60,
@@ -55,8 +55,11 @@ return array(
   'db_user' => 'root', // deve colocar o usuário correto do banco de dados ex:if0_42444796
   'db_pw' => '', // deve colocar a senha correta do banco de dados
   'db_name' => 'lan_1',
-  'is_closed' => false, // true = servidor fechado, false = servidor aberto 
-
+  'is_closed' => false,
+  'new_players' => true, // true = podem entrar novos jogadores, false = não podem
+  'world_age_days' => 180, // tempo do mundo em dias (ex: 15 para um mundo de 15 dias; 0 = sem limite)
+  'new_players_close_days' => 0, // últimos X dias em que não entram novos jogadores; 0 = automático (1/6 da idade)
+  'start_date' => 0, // timestamp de início do mundo; 0 = usar a data da primeira aldeia
   // ============================================
   // VELOCIDADE DO JOGO
   // ============================================
@@ -325,7 +328,12 @@ return array(
     "27" => "215219",
     "28" => "264611",
     "29" => "325337",
-    "30" => "400000"
+    "30" => "400000", // defult limit 400000
+    "31" => "474663",
+    "32" => "549329",
+    "33" => "623992",
+    "34" => "698655",
+    "35" => "773318"
   ),
 
   // ============================================
@@ -377,10 +385,12 @@ return array(
     "27" => "14904",
     "28" => "17469",
     "29" => "20476",
-    "30" => "24000",
+    "30" => "24000", // defult limit 240000
     "31" => "24642",
     "32" => "26472",
-    "33" => "47000"
+    "33" => "28272",
+    "34" => "30072",
+    "35" => "31872"
   ),
 
   // ============================================

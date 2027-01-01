@@ -35,4 +35,5 @@ return [
     'building_upgraded_free' => 'Budynek został rozbudowany o {levels} poziomów za darmo!',
     'noble_added_instantly' => 'Szlachcic został natychmiastowo dodany do wioski!',
     'flags_package_opened' => 'Otworzyłeś pakiet i otrzymałeś 3 flagi! Zobacz na ekranie flag.',
+    'cosmetic_no_art' => 'Projekt tej wioski nie ma jeszcze grafiki w grze.',
 ];

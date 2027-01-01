@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = __('public.password_recovery.error_empty_email');
     } else {
         // Check if email exists (prepared statement)
-        $stmt = mysqli_prepare($conn, "SELECT id, nazwa FROM conta WHERE email = ? LIMIT 1");
+        $stmt = mysqli_prepare($conn, "SELECT id, name FROM conta WHERE email = ? LIMIT 1");
         mysqli_stmt_bind_param($stmt, 's', $email);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
@@ -56,16 +56,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             mysqli_stmt_execute($stmt);
             mysqli_stmt_close($stmt);
 
-            // Send recovery email
-            $resetLink = "http://" . $_SERVER['HTTP_HOST'] . "/reset_password.php?token=$token";
-            
-            $subject = "NobleWars - Recuperação de Senha";
-            
+            // Send recovery email (idioma da conta + link Unsubscribe)
+            $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'http://';
+            $baseUrl = \App\Helpers\AccountMailHelper::buildBaseUrl();
+            $resetLink = $scheme . ($_SERVER['HTTP_HOST'] ?? 'localhost') . "/reset_password.php?token=$token";
+
+            $prevLocale = \App\Helpers\AccountMailHelper::applyLocaleForEmail($email);
+            $subject = __('public.recovery_mail.subject');
+
             // Load secure HTML email template
             $templateFunc = require(__DIR__ . '/../app/Views/emails/password_recovery.php');
-            $emailMessage = $templateFunc($user['nazwa'], $resetLink);
+            $unsubUrl = \App\Helpers\AccountMailHelper::emailUnsubscribeUrl($email, $baseUrl);
+            $emailMessage = $templateFunc($user['name'], $resetLink, '', ($conf['index_theme'] ?? 'classic'), $unsubUrl);
 
             \App\Helpers\MailHelper::send($email, $subject, $emailMessage);
+            \App\Core\LanguageManager::getInstance()->setLocale($prevLocale);
 
             $message = __('public.password_recovery.success_sent');
         } else {

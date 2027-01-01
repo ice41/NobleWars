@@ -36,8 +36,8 @@ $modes = [
                 if ($is_spy_only) {
                     // Spy report - check if spy mission succeeded (got information)
                     // Success = has building or resource data
-                    $has_spy_data = (!empty($report['budynki']) && is_array($report['budynki']) && array_sum(array_map('intval', $report['budynki'])) > 0) ||
-                        (!empty($report['sorowce_poz']) && is_array($report['sorowce_poz']) && array_sum(array_map('intval', $report['sorowce_poz'])) > 0);
+                    $has_spy_data = (!empty($report['buildings']) && is_array($report['buildings']) && array_sum(array_map('intval', $report['buildings'])) > 0) ||
+                        (!empty($report['resources']) && is_array($report['resources']) && array_sum(array_map('intval', $report['resources'])) > 0);
 
                     if ($has_spy_data) {
                         // Got spy information = SUCCESS
@@ -234,9 +234,9 @@ $modes = [
                                                                     $loot_stone = 0;
                                                                     $loot_iron = 0;
                                                                 } else {
-                                                                    $loot_wood = isset($report['sorowce_poz'][0]) ? (int) $report['sorowce_poz'][0] : 0;
-                                                                    $loot_stone = isset($report['sorowce_poz'][1]) ? (int) $report['sorowce_poz'][1] : 0;
-                                                                    $loot_iron = isset($report['sorowce_poz'][2]) ? (int) $report['sorowce_poz'][2] : 0;
+                                                                    $loot_wood = isset($report['resources'][0]) ? (int) $report['resources'][0] : 0;
+                                                                    $loot_stone = isset($report['resources'][1]) ? (int) $report['resources'][1] : 0;
+                                                                    $loot_iron = isset($report['resources'][2]) ? (int) $report['resources'][2] : 0;
                                                                 }
                                                                 $loot_total = $loot_wood + $loot_stone + $loot_iron;
                                                                 $max_loot_val = isset($max_loot) ? $max_loot : 0;
@@ -258,21 +258,21 @@ $modes = [
                                                     <!-- <h3>Reconhecimento</h3> -->
 
                                                     <!-- Resources -->
-                                                    <?php if (!empty($report['sorowce_poz']) && is_array($report['sorowce_poz']) && count($report['sorowce_poz']) >= 3): ?>
+                                                    <?php if (!empty($report['resources']) && is_array($report['resources']) && count($report['resources']) >= 3): ?>
                                                         <!-- <h4>Recursos detetados:</h4> -->
                                                         <table class="vis" width="100%" cellspacing="0">
                                                             <tr>
                                                                 <td style="text-align: center; padding: 5px;">
                                                                     <img src="graphic/icons/wood.png">
-                                                                    <?= number_format($report['sorowce_poz'][0] ?? 0) ?>
+                                                                    <?= number_format($report['resources'][0] ?? 0) ?>
                                                                 </td>
                                                                 <td style="text-align: center; padding: 5px;">
                                                                     <img src="graphic/icons/stone.png">
-                                                                    <?= number_format($report['sorowce_poz'][1] ?? 0) ?>
+                                                                    <?= number_format($report['resources'][1] ?? 0) ?>
                                                                 </td>
                                                                 <td style="text-align: center; padding: 5px;">
                                                                     <img src="graphic/icons/iron.png">
-                                                                    <?= number_format($report['sorowce_poz'][2] ?? 0) ?>
+                                                                    <?= number_format($report['resources'][2] ?? 0) ?>
                                                                 </td>
                                                             </tr>
                                                         </table>
@@ -280,12 +280,12 @@ $modes = [
                                                     <?php endif; ?>
 
                                                     <!-- Buildings in Two Columns -->
-                                                    <?php if (!empty($report['budynki']) && is_array($report['budynki'])): ?>
+                                                    <?php if (!empty($report['buildings']) && is_array($report['buildings'])): ?>
                                                         <?php
                                                         $buildings_with_levels = array();
                                                         $building_index = 0;
                                                         foreach ($buildings as $bname => $label) {
-                                                            $level = $report['budynki'][$building_index] ?? 0;
+                                                            $level = $report['buildings'][$building_index] ?? 0;
                                                             if ($level > 0) {
                                                                 $buildings_with_levels[] = array('name' => $bname, 'label' => $label, 'level' => $level);
                                                             }
@@ -766,7 +766,7 @@ $modes = [
                                                 <tr>
                                                     <th><?= __('screens.report.building_damage') ?></th>
                                                     <td>
-                                                        <?php if (!empty($report['budynki'])): ?>
+                                                        <?php if (!empty($report['buildings'])): ?>
                                                             <?= __('screens.report.building_damage_msg', ['from' => $catapult_parts[0], 'to' => $catapult_parts[1]]) ?>
                                                         <?php else: ?>
                                                             <?= __('screens.report.building_damage_msg', ['from' => $catapult_parts[0], 'to' => $catapult_parts[1]]) ?>
@@ -782,7 +782,7 @@ $modes = [
                                     <?php
                                     // Use visibility flags from controller (matching old engine logic)
                                     $show_spy_section = ($def_out_units_see ?? false) ||
-                                        (isset($report['budynki']) && is_array($report['budynki']) && count($report['budynki']) > 1) ||
+                                        (isset($report['buildings']) && is_array($report['buildings']) && count($report['buildings']) > 1) ||
                                         ($def_out_res_see ?? false);
                                     ?>
 
@@ -795,28 +795,28 @@ $modes = [
                                                 <tr>
                                                     <th><?= __('screens.report.resources_spied') ?></th>
                                                     <td>
-                                                        <?php if (($report['sorowce_poz'][0] ?? 0) > 0): ?>
+                                                        <?php if (($report['resources'][0] ?? 0) > 0): ?>
                                                             <img src="graphic/icons/wood.png" title="<?= __('screens.report.wood') ?>" />
-                                                            <?= number_format($report['sorowce_poz'][0]) ?>
+                                                            <?= number_format($report['resources'][0]) ?>
                                                         <?php endif; ?>
-                                                        <?php if (($report['sorowce_poz'][1] ?? 0) > 0): ?>
+                                                        <?php if (($report['resources'][1] ?? 0) > 0): ?>
                                                             <img src="graphic/icons/stone.png" title="<?= __('screens.report.clay') ?>" />
-                                                            <?= number_format($report['sorowce_poz'][1]) ?>
+                                                            <?= number_format($report['resources'][1]) ?>
                                                         <?php endif; ?>
-                                                        <?php if (($report['sorowce_poz'][2] ?? 0) > 0): ?>
+                                                        <?php if (($report['resources'][2] ?? 0) > 0): ?>
                                                             <img src="graphic/icons/iron.png" title="<?= __('screens.report.iron') ?>" />
-                                                            <?= number_format($report['sorowce_poz'][2]) ?>
+                                                            <?= number_format($report['resources'][2]) ?>
                                                         <?php endif; ?>
                                                     </td>
                                                 </tr>
                                             <?php endif; ?>
 
                                             <!-- Buildings -->
-                                            <?php if (isset($report['budynki']) && is_array($report['budynki']) && count($report['budynki']) > 1): ?>
+                                            <?php if (isset($report['buildings']) && is_array($report['buildings']) && count($report['buildings']) > 1): ?>
                                                 <?php
                                                 // Check if there are any buildings with level > 0
                                                 $has_buildings = false;
-                                                foreach ($report['budynki'] as $level) {
+                                                foreach ($report['buildings'] as $level) {
                                                     if ($level > 0) {
                                                         $has_buildings = true;
                                                         break;
@@ -830,7 +830,7 @@ $modes = [
                                                             <?php
                                                             $building_index = 0;
                                                             foreach ($buildings as $bname => $blabel):
-                                                                $level = isset($report['budynki'][$building_index]) ? $report['budynki'][$building_index] : 0;
+                                                                $level = isset($report['buildings'][$building_index]) ? $report['buildings'][$building_index] : 0;
                                                                 if ($level > 0):
                                                                     ?>
                                                                     <?= $blabel ?> <b>(<?= __('screens.common.level') ?>                             <?= $level ?>)</b><br>
@@ -1159,7 +1159,7 @@ $modes = [
                         </div>
                     </div>
 
-                <?php elseif ($report['type'] === 'pala_find_item'): ?>
+                <?php elseif ($report['type'] === 'paladin_find_item'): ?>
                     <?php
                     // Get item details
                     $itemKey = $report['hives'];
@@ -1371,9 +1371,9 @@ $modes = [
 
                                     // Check if spy mission succeeded (got information)
                                     $spy_success = false;
-                                    if (isset($r['budynki']) || isset($r['sorowce_poz'])) {
-                                        $buildings = is_string($r['budynki']) ? explode(';', $r['budynki']) : ($r['budynki'] ?? []);
-                                        $resources = is_string($r['sorowce_poz']) ? explode(';', $r['sorowce_poz']) : ($r['sorowce_poz'] ?? []);
+                                    if (isset($r['buildings']) || isset($r['resources'])) {
+                                        $buildings = is_string($r['buildings']) ? explode(';', $r['buildings']) : ($r['buildings'] ?? []);
+                                        $resources = is_string($r['resources']) ? explode(';', $r['resources']) : ($r['resources'] ?? []);
                                         $spy_success = (is_array($buildings) && array_sum(array_map('intval', $buildings)) > 0) ||
                                             (is_array($resources) && array_sum(array_map('intval', $resources)) > 0);
                                     }

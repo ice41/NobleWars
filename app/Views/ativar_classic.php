@@ -243,6 +243,26 @@
                                 <button type="submit"
                                     class="medieval-button"><?= __('public.activation.activate_button') ?></button>
                             </form>
+
+                            <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid #d7c9b2; text-align: left;">
+                                <h3 style="margin: 0 0 8px; color: #5d4037;"><?= htmlspecialchars(__('public.activation.resend_title')) ?></h3>
+                                <p style="margin: 0 0 12px; color: #5d4037; font-size: 13px;"><?= htmlspecialchars(__('public.activation.resend_hint')) ?></p>
+                                <?php if (!empty($resendSuccess)): ?>
+                                    <div style="color:#006400; background:#dfd; border:1px solid #060; padding:8px; margin-bottom:12px; font-weight:bold; text-align:center; border-radius:5px;"><?= htmlspecialchars($resendSuccess) ?></div>
+                                <?php endif; ?>
+                                <form action="ativar.php" method="post">
+                                    <input type="hidden" name="action" value="resend_activation">
+                                    <div style="margin-bottom:12px;">
+                                        <label>
+                                            <strong><?= htmlspecialchars(__('public.activation.resend_label')) ?></strong>
+                                            <span>
+                                                <input name="email" type="email" required placeholder="<?= htmlspecialchars(__('public.activation.resend_placeholder')) ?>" value="<?= htmlspecialchars((string)($_POST['email'] ?? '')) ?>" />
+                                            </span>
+                                        </label>
+                                    </div>
+                                    <button type="submit" class="medieval-button"><?= htmlspecialchars(__('public.activation.resend_btn')) ?></button>
+                                </form>
+                            </div>
                         <?php else: ?>
                             <!-- MENSAGEM DE SUCESSO NO BLOCO DIREITO -->
                             <h2 style="color:green !important; border-bottom-color:green;">
@@ -262,9 +282,7 @@
                 </div>
             </div>
 
-            <div class="closure">
-                &copy; <?= date('Y') ?> by Ice41 - Nobles Wars
-            </div>
+            <?php include __DIR__ . '/components/footer_classic.php'; ?>
         </div>
     </div>
 </body>

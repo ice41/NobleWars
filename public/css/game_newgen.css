@@ -481,7 +481,10 @@ body.theme-newgen {
   font-size: 13px !important;
 }
 .theme-newgen #storage { color: var(--accent-gold) !important; }
-.theme-newgen .warn {
+.theme-newgen .warn,
+.theme-newgen #wood.warn,
+.theme-newgen #stone.warn,
+.theme-newgen #iron.warn {
   color: var(--accent-danger) !important;
   text-shadow: 0 0 10px rgba(200, 90, 70, 0.4) !important;
 }
@@ -792,9 +795,9 @@ body.theme-newgen {
 .theme-newgen .report-view b,
 .theme-newgen .report-view span:not(.link),
 .theme-newgen .report-view .report_transparent_overlay,
-.theme-newgen .report-view .report_transparent_overlay td,
-.theme-newgen .report-view .report_transparent_overlay b,
-.theme-newgen .report-view .report_transparent_overlay h4 {
+.theme-newgen .report-view .report_image .report_transparent_overlay td,
+.theme-newgen .report-view .report_image .report_transparent_overlay b,
+.theme-newgen .report-view .report_image .report_transparent_overlay h4 {
   color: var(--text-primary) !important;
 }
 .theme-newgen .report-view a { color: var(--accent-secondary) !important; }
@@ -3240,6 +3243,22 @@ body.theme-newgen { padding-bottom: 60px !important; }
     font-weight: bold !important;
     display: inline-block !important;
 }
+.theme-newgen .vis td a.btn-overview-event.btn-event-winter,
+.theme-newgen .vis td a.btn-overview-event.btn-event-barricade,
+.theme-newgen .vis td a.btn-overview-event.btn-event-cave,
+.theme-newgen .vis td a.btn-overview-event.btn-event-paladin,
+.theme-newgen .vis td a.btn-overview-event.btn-event-monster,
+.theme-newgen .vis td a.btn-overview-event.btn-event-catapult,
+.theme-newgen .vis td a.btn-overview-event.btn-event-wheel {
+    padding: 10px 15px !important;
+    background: linear-gradient(to bottom, #a36f26, #5c3a1e) !important;
+    color: #ffffff !important;
+    border-radius: 4px !important;
+    text-decoration: none !important;
+    font-weight: bold !important;
+    display: inline-block !important;
+}
+
 .mr-5px {
     margin-right: 5px !important;
 }
@@ -4565,4 +4584,308 @@ body.theme-newgen #map-static table.padding2 {
     background: linear-gradient(to bottom, #19a903 0%, #159002 44%, #0f6e00 100%) !important;
     color: #fff !important;
     text-shadow: 1px 1px 1px #000000 !important;
+}
+
+/* ============================================
+   Luck area inside report image — match classic theme
+   ============================================ */
+.theme-newgen .report-view .report_image .report_transparent_overlay {
+    padding: 15px !important;
+}
+.theme-newgen .report-view .report_image .report_transparent_overlay h4 {
+    color: #000 !important;
+    font-family: Verdana, Arial, sans-serif !important;
+    font-size: 10pt !important;
+    font-style: italic !important;
+    font-weight: 700 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    text-shadow: none !important;
+    line-height: normal !important;
+    background: none !important;
+    margin: 2px 4px !important;
+    padding: 0 !important;
+    border: none !important;
+}
+.theme-newgen .report-view .report_image .report_transparent_overlay table#attack_luck {
+    margin: 0 !important;
+    width: auto !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.theme-newgen .report-view .report_image .report_transparent_overlay table#attack_luck td {
+    padding: 2px 3px !important;
+    height: auto !important;
+    color: #000 !important;
+    font-size: 11px !important;
+    font-family: Verdana, Arial, sans-serif !important;
+    line-height: normal !important;
+}
+.theme-newgen .report-view .report_image .report_transparent_overlay table#attack_luck td[style*="padding: 0pt"] {
+    padding: 0 !important;
+}
+.theme-newgen .report-view .report_image .report_transparent_overlay table#attack_luck table.luck td {
+    padding: 0 !important;
+}
+table#attack_luck table.luck td.luck-item {
+    height: 12px !important;
+}
+table#attack_luck table.luck {
+    border: 1px solid #000 !important;
+}
+.theme-newgen .report-view .report_image .report_transparent_overlay table#attack_luck b {
+    color: #000 !important;
+}
+
+/* ============================================================
+   BOTÕES — manter o estilo original ao clicar/focar
+   Remove o rebordo vermelho (#920707) do :focus base.
+============================================================ */
+.theme-newgen .btn:focus,
+.theme-newgen .btn-default:focus,
+.theme-newgen .btn-defult:focus,
+.theme-newgen .btn-build:focus,
+.theme-newgen .btn-bcr:focus,
+.theme-newgen .btn-btr:focus,
+.theme-newgen .btn-cancel:focus,
+.theme-newgen .btn-attack:focus,
+.theme-newgen .btn-support:focus,
+.theme-newgen .btn-research:focus,
+.theme-newgen .btn-instant:focus {
+    outline: none !important;
+    border-color: #000 !important;
+}
+.theme-newgen .btn-confirm-yes:focus,
+.theme-newgen .btn-premium-build:focus {
+    outline: none !important;
+    border-color: #006712 !important;
+}
+.theme-newgen .btn-confirm-no:focus {
+    outline: none !important;
+    border-color: #670900 !important;
+}
+.theme-newgen .screen-welcome .btn-green:focus {
+    outline: none !important;
+    border-color: #1c6b2e !important;
+}
+
+/* ============================================================
+   SETTINGS — texto claro no tema escuro
+   O <style> inline de settings.php forca texto escuro
+   (.settings-page ... { color: #2b1d0e !important; }), que fica
+   invisivel sobre o fundo escuro do newgen.
+============================================================ */
+body.theme-newgen .settings-page,
+body.theme-newgen .settings-page h2,
+body.theme-newgen .settings-page h3,
+body.theme-newgen .settings-page h4,
+body.theme-newgen .settings-page p,
+body.theme-newgen .settings-page li,
+body.theme-newgen .settings-page ul,
+body.theme-newgen .settings-page ol,
+body.theme-newgen .settings-page label,
+body.theme-newgen .settings-page legend,
+body.theme-newgen .settings-page small,
+body.theme-newgen .settings-page b,
+body.theme-newgen .settings-page strong,
+body.theme-newgen .settings-page span:not([class]) {
+    color: var(--text-primary) !important;
+}
+
+/* ============================================================
+   SETTINGS > TOOLBAR — cartoes da ordem actual da quickbar
+   A view usa estilo inline claro (#f9f9f9); no tema escuro
+   passa a cartao escuro e com tamanho igual para todos.
+============================================================ */
+body.theme-newgen .quickbar-order-item {
+    width: 80px !important;
+    height: 80px !important;
+    box-sizing: border-box !important;
+    padding: 6px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    background: var(--bg-panel-hover) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text-primary) !important;
+}
+body.theme-newgen .quickbar-order-item img {
+    width: 32px !important;
+    height: 32px !important;
+    margin: 0 !important;
+    flex: 0 0 auto !important;
+}
+body.theme-newgen .quickbar-order-item small {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    color: var(--text-secondary) !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+/* ============================================================
+   ADMIN IN-GAME (screen=admin) — override do css/admin.css
+   O css/admin.css e medieval (pergaminho claro) e so tinha
+   regras para o tema modern. Aqui passa a paleta newgen.
+============================================================ */
+body.theme-newgen #admin_panel {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif !important;
+    min-height: 0 !important;
+    border-radius: var(--radius-sm) !important;
+    overflow: hidden !important;
+}
+body.theme-newgen #admin_sidebar {
+    background: rgba(11, 10, 9, 0.92) !important;
+    border-right: 1px solid var(--border-subtle) !important;
+    box-shadow: none !important;
+    min-height: 0 !important;
+    width: 240px !important;
+}
+body.theme-newgen #admin_sidebar h2 {
+    color: var(--accent-gold) !important;
+    font-family: 'Cinzel', Georgia, serif !important;
+    border-bottom: 1px solid var(--border-accent) !important;
+    text-shadow: none !important;
+}
+body.theme-newgen #admin_sidebar .admin-nav-item {
+    color: var(--text-secondary) !important;
+    background: rgba(24, 20, 16, 0.7) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-sm) !important;
+    box-shadow: none !important;
+    font-weight: 500 !important;
+}
+body.theme-newgen #admin_sidebar .admin-nav-item:hover,
+body.theme-newgen #admin_sidebar .admin-nav-item.active {
+    color: #1a140d !important;
+    background: linear-gradient(135deg, var(--accent-primary), #9a6631) !important;
+    border-color: var(--accent-primary) !important;
+    box-shadow: none !important;
+}
+body.theme-newgen #admin_content {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--text-primary) !important;
+    padding: 10px 0 10px 24px !important;
+    min-width: 0 !important;
+}
+body.theme-newgen #admin_content h2,
+body.theme-newgen #admin_content h3,
+body.theme-newgen #admin_content h4 {
+    color: var(--accent-gold) !important;
+    font-family: 'Cinzel', Georgia, serif !important;
+    text-shadow: none !important;
+    border-color: var(--border-subtle) !important;
+}
+body.theme-newgen #admin_content p,
+body.theme-newgen #admin_content li,
+body.theme-newgen #admin_content label,
+body.theme-newgen #admin_content span,
+body.theme-newgen #admin_content small,
+body.theme-newgen #admin_content strong,
+body.theme-newgen #admin_content b,
+body.theme-newgen #admin_content td,
+body.theme-newgen #admin_content th {
+    color: var(--text-primary) !important;
+}
+body.theme-newgen #admin_content .admin-alert.info {
+    background-color: rgba(56, 130, 190, 0.15) !important;
+    border-color: #5aa7d8 !important;
+    color: #bfe2f7 !important;
+}
+body.theme-newgen #admin_content .admin-alert.error {
+    background-color: rgba(220, 70, 70, 0.15) !important;
+    border-color: #e07070 !important;
+    color: #f7c2c2 !important;
+}
+body.theme-newgen #admin_content .admin-alert.info *,
+body.theme-newgen #admin_content .admin-alert.error * {
+    color: inherit !important;
+}
+body.theme-newgen #admin_panel .admin-card {
+    background: var(--bg-panel-hover) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-sm) !important;
+    box-shadow: none !important;
+    color: var(--text-primary) !important;
+}
+body.theme-newgen #admin_panel .stat-box {
+    background: var(--bg-panel-hover) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text-secondary) !important;
+    box-shadow: none !important;
+}
+body.theme-newgen #admin_panel .stat-box .count {
+    color: var(--accent-gold) !important;
+    text-shadow: none !important;
+}
+body.theme-newgen #admin_panel .vis {
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-sm) !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+body.theme-newgen #admin_panel .vis th {
+    background: rgba(24, 20, 16, 0.95) !important;
+    color: var(--accent-gold) !important;
+    border-bottom: 1px solid var(--border-accent) !important;
+}
+body.theme-newgen #admin_panel .vis td {
+    background: rgba(18, 16, 13, 0.65) !important;
+    color: var(--text-primary) !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+}
+body.theme-newgen #admin_panel .vis tr:nth-child(even) td {
+    background: rgba(24, 20, 16, 0.85) !important;
+}
+body.theme-newgen #admin_panel input[type="text"],
+body.theme-newgen #admin_panel input[type="password"],
+body.theme-newgen #admin_panel input[type="number"],
+body.theme-newgen #admin_panel input[type="email"],
+body.theme-newgen #admin_panel textarea,
+body.theme-newgen #admin_panel select {
+    background: var(--bg-input) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-sm) !important;
+}
+body.theme-newgen #admin_panel input[type="submit"],
+body.theme-newgen #admin_panel .btn {
+    background: linear-gradient(135deg, var(--accent-primary), #9a6631) !important;
+    color: #1a140d !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--radius-sm) !important;
+    box-shadow: none !important;
+    font-weight: 700 !important;
+}
+body.theme-newgen #admin_panel input[type="submit"]:hover,
+body.theme-newgen #admin_panel .btn:hover {
+    background: linear-gradient(135deg, #c98d4b, #a5703a) !important;
+    box-shadow: none !important;
+}
+
+/* ============================================================
+   SETTINGS > TOOLBAR — caixa da dica no tema escuro
+   A view usa fundo inline claro (#e7f3ff); no newgen o texto
+   claro ficava invisivel.
+============================================================ */
+body.theme-newgen .settings-page .settings-tip {
+    background: rgba(56, 130, 190, 0.15) !important;
+    border-left: 4px solid #5aa7d8 !important;
+    color: var(--text-primary) !important;
+}
+body.theme-newgen .settings-page .settings-tip strong {
+    color: var(--text-primary) !important;
 }

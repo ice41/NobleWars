@@ -170,7 +170,13 @@ if (!$user || (int) ($user['banned'] ?? 0) !== 0 || (string) ($user['activated']
         // Prosseguir caso a tabela users ainda não esteja pronta ou ocorra erro
     }
 
-    (new \App\Services\RadialMapPlacer($db))->ensureVillageTable();
+    // Mundo fechado ou no fim de vida: não permite criar novas aldeias (quem já tem aldeia foi redirecionado acima)
+    $cvWorldClosed = !empty($config['is_closed']);
+    $cvNewPlayersClosed = !$cvWorldClosed && !\App\Helpers\WorldConfig::allowsNewPlayers($server, $config);
+    $cvEntryBlocked = $cvWorldClosed || $cvNewPlayersClosed;
+    if (!$cvEntryBlocked) {
+        (new \App\Services\RadialMapPlacer($db))->ensureVillageTable();
+    }
 
 // Helper functions ported from original functions.php
 
@@ -235,7 +241,7 @@ function create_villages($db, $player_id, $count, $direction, $username_override
             }
 
             $db->query(
-                "INSERT INTO villages (x, y, name, continent, userid, create_time, last_prod_aktu, bonus, points, r_wood, r_stone, r_iron,
+                "INSERT INTO villages (x, y, name, continent, userid, create_time, last_prod_time, bonus, points, r_wood, r_stone, r_iron,
                                       main, barracks, stable, garage, church, snob, smith, place, statue, market, wood, stone, iron, farm, storage, hide, wall) 
                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, 26, 1000, 1000, 1000,
                          1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0)",
@@ -261,7 +267,7 @@ function create_villages($db, $player_id, $count, $direction, $username_override
 }
 
 // Check if they registered via an invite with a pending coordinate, and if so, auto-create the village directly without showing the selection screen
-if (isset($_SESSION['invite_code'])) {
+if (!$cvEntryBlocked && isset($_SESSION['invite_code'])) {
     try {
         $inviteModel = new \App\Models\InviteModel($worldDb);
         $inviteRow = $inviteModel->getInviteByCode($_SESSION['invite_code']);
@@ -279,7 +285,7 @@ if (isset($_SESSION['invite_code'])) {
 }
 
 // Process direction selection
-if (isset($_GET['action']) && $_GET['action'] === 'create' && isset($_POST['direction'])) {
+if (!$cvEntryBlocked && isset($_GET['action']) && $_GET['action'] === 'create' && isset($_POST['direction'])) {
     $direction = $_POST['direction']; // OW, OZ, PW, PZ, R
 
     $forceX = null;
@@ -318,8 +324,8 @@ if (isset($_GET['action']) && $_GET['action'] === 'create' && isset($_POST['dire
         // Using explicit ID to match global ID (conta.id)
         // Default values for new player
 
-        // FIX: Use 'nazwa' column from global user data (AuthModel)
-        $username_esc = $user['nazwa'];
+        // FIX: Use 'name' column from global user data (AuthModel)
+        $username_esc = $user['name'];
 
         // SECURITY FIX: Check admin status from index_tw.conta
         // Only set admin=1 if user is actually admin in global database
@@ -338,7 +344,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'create' && isset($_POST['dire
         // Better to use prepare/execute.
 
         $now = time();
-        $stmt = $db->prepare("INSERT INTO users (id, tw_id, username, points, villages, ally, rang, admin, start_gaming, last_activity) VALUES (?, ?, ?, 0, 0, -1, 0, ?, ?, ?)");
+        $stmt = $db->prepare("INSERT INTO users (id, tw_id, username, points, villages, ally, `rank`, admin, start_gaming, last_activity) VALUES (?, ?, ?, 0, 0, -1, 0, ?, ?, ?)");
         $stmt->execute([$userId, $userId, $username_esc, $adminStatus, $now, $now]);
 
         // REFERRAL INTEGRATION: Accept friend invite if active in session
@@ -364,7 +370,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'create' && isset($_POST['dire
 
     // Create Player Village
     // FIX: Pass username explicitly (using 'nazwa')
-    create_villages($db, $userId, 1, $spawn_dir, $user['nazwa'], $forceX, $forceY);
+    create_villages($db, $userId, 1, $spawn_dir, $user['name'], $forceX, $forceY);
 
     // Create Barbarian Villages (2 per player)
     create_villages($db, -1, 2, 'R');
@@ -373,7 +379,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'create' && isset($_POST['dire
     $mainConn = @mysqli_connect($conf['db_host'], $conf['db_user'], $conf['db_pass'], $conf['db_name']);
     if ($mainConn) {
         mysqli_query($mainConn, "SET SESSION sql_mode = ''");
-        $current_worlds = $user['serwery_gry'];
+        $current_worlds = $user['game_servers'];
         $worlds_array = explode(';', $current_worlds);
         if (!in_array($server, $worlds_array)) {
             if (!empty($current_worlds)) {
@@ -382,7 +388,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'create' && isset($_POST['dire
                 $new_worlds = $server;
             }
             $new_worlds_esc = mysqli_real_escape_string($mainConn, $new_worlds);
-            mysqli_query($mainConn, "UPDATE conta SET serwery_gry = '$new_worlds_esc' WHERE id = $userId");
+            mysqli_query($mainConn, "UPDATE conta SET game_servers = '$new_worlds_esc' WHERE id = $userId");
         }
         mysqli_close($mainConn);
     }
@@ -583,7 +589,7 @@ $world_info_rows[] = [__('create_village.world_info_theater'), $wi_flag($config[
                             </div>
                         <?php endif; ?>
 
-                        <?php if (($_GET['step'] ?? '') !== 'place'): ?>
+                        <?php if (($_GET['step'] ?? '') !== 'place' || $cvEntryBlocked): ?>
                             <!-- Info do mundo antes de escolher o local -->
                             <p class="cv-subtitle"><?= __('create_village.world_info_title') ?></p>
 
@@ -604,8 +610,14 @@ $world_info_rows[] = [__('create_village.world_info_theater'), $wi_flag($config[
                                 </tbody>
                             </table>
 
-                            <input type="button" value="<?= __('create_village.world_info_continue') ?>" class="cv-btn"
-                                onclick="window.location.href='<?= htmlspecialchars(get_world_url($server, 'create_village.php?step=place')) ?>';" />
+                            <?php if ($cvEntryBlocked): ?>
+                                <div class="cv-info" style="margin-top:12px;">
+                                    <?= htmlspecialchars($cvWorldClosed ? __('create_village.world_closed_notice') : __('create_village.world_new_players_closed_notice')) ?>
+                                </div>
+                            <?php else: ?>
+                                <input type="button" value="<?= __('create_village.world_info_continue') ?>" class="cv-btn"
+                                    onclick="window.location.href='<?= htmlspecialchars(get_world_url($server, 'create_village.php?step=place')) ?>';" />
+                            <?php endif; ?>
                         <?php else: ?>
                         <p class="cv-subtitle"><?= __('create_village.question') ?></p>
 

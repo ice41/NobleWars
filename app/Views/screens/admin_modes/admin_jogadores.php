@@ -68,7 +68,7 @@ $adminBaseUrl = $is_standalone_admin ? 'admin.php?action=dashboard' : 'game.php?
                         </td>
                         <td align="right"><?= number_format($player['points'] ?? 0, 0, ',', '.') ?></td>
                         <td align="center"><?= $player['villages'] ?? 0 ?></td>
-                        <td align="center"><?= $player['rang'] ?? 0 ?></td>
+                        <td align="center"><?= $player['rank'] ?? 0 ?></td>
                         <td align="center">
                             <a href="<?= $adminBaseUrl ?>&mode=jogadores&tab=bans&player=<?= $player['id'] ?>"
                                 class="btn" style="padding: 2px 8px; font-size: 10px; background: #8b0000; color: white; border-color: #5c0000;">

@@ -1,4 +1,5 @@
 <?php
+
 return [
     'login' => [
         'title' => 'Panel Admina - Logowanie',
@@ -73,7 +74,7 @@ return [
         'no_worlds' => 'Brak Dostępnych Światów',
         'no_worlds_desc' => 'Nie znaleziono światów do zarządzania.',
         'manage_world' => 'Zarządzaj Światem',
-        'world_prefix' => 'Świat'
+        'world_prefix' => 'Świat',
     ],
     'users' => [
         'manage_players' => 'Zarządzaj Graczami',
@@ -116,7 +117,7 @@ return [
         'col_actions' => 'Akcje',
         'permanent' => 'Perm',
         'action_unban' => 'Odbanuj',
-        'no_bans' => 'Brak zbanowanych graczy.'
+        'no_bans' => 'Brak zbanowanych graczy.',
     ],
     'bot' => [
         'title' => 'Zarządzaj Kontami Botów',
@@ -140,7 +141,11 @@ return [
         'info_1' => 'Konta oznaczone jako "bot" są identyfikowane w systemie do celów zarządzania',
         'info_2' => 'Przydatne dla kont testowych, zautomatyzowanych lub NPC',
         'info_3' => 'Może być użyte do wykluczenia botów z rankingów lub statystyk',
-        'info_4' => 'Status bota można usunąć w dowolnym momencie'
+        'info_4' => 'Status bota można usunąć w dowolnym momencie',
+        'status_removed' => 'Status bota został usunięty.',
+        'user_already_bot' => 'Użytkownik jest już botem.',
+        'user_marked_bot' => 'Użytkownik oznaczony jako bot.',
+        'user_not_found' => 'Nie znaleziono użytkownika.',
     ],
     'mail' => [
         'title' => 'Zarządzaj Ticketami Wsparcia',
@@ -171,7 +176,11 @@ return [
         'answered_at' => 'Odpowiedziano o:',
         'btn_view' => 'Pokaż',
         'btn_cancel' => 'Anuluj',
-        'no_tickets' => 'Nie znaleziono żadnego ticketu dla wybranego filtru.'
+        'no_tickets' => 'Nie znaleziono żadnego ticketu dla wybranego filtru.',
+        'empty_reply' => 'Odpowiedź nie może być pusta.',
+        'reply_sent' => 'Odpowiedź wysłana.',
+        'ticket_closed' => 'Bilet zamknięty.',
+        'ticket_reopened' => 'Bilet ponownie otwarty.',
     ],
     'map' => [
         'title' => 'Narzędzia Mapy',
@@ -205,7 +214,13 @@ return [
         'warning_title' => 'Uwaga:',
         'warning_desc' => 'Ta akcja usunie WSZYSTKIE dekoracje z mapy (drzewa, jeziora, góry).',
         'clear_confirm' => 'Czy na pewno chcesz usunąć wszystko? Ta akcja wykasuje używane dekoracje mapy!',
-        'btn_clear' => 'Usuń Wszystkie Dekoracje'
+        'btn_clear' => 'Usuń Wszystkie Dekoracje',
+        'barbs_created' => 'Utworzono %d wiosek barbarzyńskich!',
+        'decos_added' => 'Dodano %d dekoracje (%s)!',
+        'decos_cleared' => 'Dekoracje wyczyszczone.',
+        'decos_failed' => 'Nie można dodać dekoracji. Mapa pełna lub zbyt wiele kolizji.',
+        'forest_recalc' => 'Przeliczono %d leśnych masek bitowych!',
+        'mixed_label' => 'Mieszane (starsze + ogólne)',
     ],
     'news' => [
         'title' => 'Wiadomości Serwera',
@@ -220,7 +235,6 @@ return [
         'del_confirm' => 'Czy na pewno chcesz usunąć tę wiadomość?',
         'btn_del' => 'Usuń',
         'no_news' => 'Brak opublikowanych wiadomości.',
-        
         'avisos_title' => 'Ostrzeżenia dla Graczy',
         'avisos_desc' => 'Zarządzaj ostrzeżeniami, które będą wyświetlane wszystkim graczom w grze.',
         'add_aviso' => 'Utwórz Nowe Ostrzeżenie',
@@ -248,7 +262,7 @@ return [
         'no_avisos' => 'Brak utworzonych ostrzeżeń.',
         'note_title' => 'Uwaga',
         'note_1' => 'Aktywne ostrzeżenia będą wyświetlane na górze strony gry dla wszystkich graczy.',
-        'note_2' => 'Użyj ostrzeżeń, aby komunikować konserwacje, wydarzenia specjalne lub ważne informacje.'
+        'note_2' => 'Użyj ostrzeżeń, aby komunikować konserwacje, wydarzenia specjalne lub ważne informacje.',
     ],
     'rules' => [
         'title' => 'Zarządzaj Zasadami Gry',
@@ -270,7 +284,9 @@ return [
         'placeholder_section' => 'Np: §1',
         'placeholder_title' => 'Np: Informacje Ogólne',
         'placeholder_content' => 'Treść zasady...',
-        'btn_add' => 'Dodaj Zasadę'
+        'btn_add' => 'Dodaj Zasadę',
+        'language' => 'Język:',
+        'save_error' => 'Nie można zapisać pliku reguł. Sprawdź uprawnienia do zapisu w aplikacji/Języki/.',
     ],
     'reset' => [
         'title' => 'Zamknięcie Świata',
@@ -297,7 +313,9 @@ return [
         'confirm_alert' => 'Czy na pewno chcesz zamknąć ten świat? Tej akcji nie można cofnąć!',
         'confirm_label' => 'Wpisz ZAMKNIJ, aby potwierdzić:',
         'confirm_placeholder' => 'ZAMKNIJ',
-        'btn_close' => 'Zamknij Świat'
+        'btn_close' => 'Zamknij Świat',
+        'error' => 'Nie udało się zresetować świata.',
+        'success' => 'Resetowanie świata zakończone pomyślnie.',
     ],
     'configs' => [
         'title' => 'Ustawienia Świata',
@@ -342,7 +360,6 @@ return [
         'theater_system' => 'System Teatru:',
         'theater_desc' => 'Gdy wyłączone, ukrywa animowany budynek teatru na mapie wioski',
         'night_bonus' => 'Bonus Nocny',
-
         'night_bonus_active' => 'Bonus Nocny Aktywny:',
         'opt_yes' => 'Tak',
         'opt_no' => 'Nie',
@@ -354,7 +371,9 @@ return [
         'snob_range' => 'Zasięg Szlachcica (pola):',
         'support_per_hour' => 'Poparcie na Godzinę:',
         'btn_save' => 'Zapisz Ustawienia',
-        'save_desc' => 'Zmiany zostaną zapisane w:'
+        'save_desc' => 'Zmiany zostaną zapisane w:',
+        'save_error' => 'Nie można zapisać konfiguracji.',
+        'save_success' => 'Konfiguracja została zapisana pomyślnie.',
     ],
     'builds' => [
         'title' => 'Zarządzaj Maksymalnymi Poziomami Budynków',
@@ -370,7 +389,7 @@ return [
         'info_1' => 'Maksymalne poziomy są zapisane w',
         'info_2' => 'Nie można ustawić poziomu wyższego niż maksymalny dozwolony przez system',
         'info_3' => 'Specjalne budynki takie jak Pałac, Kościół, Statua mają określone limity',
-        'info_4' => 'Zmiany wpływają na wszystkie wioski na świecie'
+        'info_4' => 'Zmiany wpływają na wszystkie wioski na świecie',
     ],
     'bonus' => [
         'title' => 'Zarządzanie Bonusem Dziennym',
@@ -406,7 +425,7 @@ return [
         'feat_fa' => 'Dni Asystenta Farmera:',
         'item_id' => 'ID Przedmiotu:',
         'item_qty' => 'Ilość:',
-        'flag_level' => 'Poziom Flagi:'
+        'flag_level' => 'Poziom Flagi:',
     ],
     'massmail' => [
         'title' => 'Wiadomość Globalna (Mass Mail)',
@@ -421,5 +440,50 @@ return [
         'success_msg' => 'Wiadomość pomyślnie wysłana do %d graczy!',
         'error_empty' => 'Temat i wiadomość nie mogą być puste.',
         'error_send' => 'Wystąpił błąd podczas wysyłania wiadomości.',
+    ],
+    'create_world' => [
+        'archer_active' => 'Aktywowane (z łucznikami i łucznikami konnymi)',
+        'archer_system' => 'System łuczników:',
+        'awards_system' => 'System podboju (nagrody/osiągnięcia):',
+        'btn_create' => 'Utwórz świat i plik konfiguracyjny',
+        'church_active' => 'Włączone (wioski potrzebują wiary/kościoła)',
+        'church_system' => 'System kościelny:',
+        'daily_bonus' => 'Bonus dzienny:',
+        'db_host' => 'Serwer (host DB):',
+        'db_host_help' => 'Zwykle host lokalny',
+        'db_name' => 'Nazwa BD (nazwa bazy danych):',
+        'db_name_help' => 'Baza danych zostanie utworzona, jeśli nie istnieje (np. lan_2)',
+        'db_pw' => 'Hasło (Hasło do bazy danych):',
+        'db_pw_placeholder' => 'Domyślnie pusty',
+        'db_user' => 'Użytkownik (użytkownik bazy danych):',
+        'db_user_help' => 'Zwykle root',
+        'desc' => 'Wypełnij poniższy formularz, aby stworzyć nowy świat. Spowoduje to automatyczne wygenerowanie odpowiedniego pliku konfiguracyjnego w app/Config/Worlds/{id}.php.<br>Baza danych i wszystkie stoły do ​​gry zostaną automatycznie zaimportowane z czystego szablonu, gdy tylko świat zostanie uzyskany po raz pierwszy.',
+        'flags_system' => 'System flag (Flagi):',
+        'inventory_system' => 'System inwentaryzacji:',
+        'new_world_id' => 'Identyfikator nowego świata:',
+        'new_world_id_help' => 'Tylko litery, cyfry i podkreślenia (np. 2, classico2, speed1)',
+        'night_bonus' => 'Bonus nocny:',
+        'night_bonus_help' => 'Aktywuje zwiększoną obronę w nocy',
+        'opt_disabled' => 'Wyłączony',
+        'opt_enabled' => 'Włączony',
+        'paladin_system' => 'System Paladyna:',
+        'premium_active' => 'Aktywowano (aktywne konto Premium)',
+        'premium_system' => 'System Premium (funkcje Premium):',
+        'questlog_disabled_help' => 'Wyłączone (zalecane)',
+        'questlog_system' => 'System dziennika zadań (misje):',
+        'sec_database' => 'Światowa baza danych',
+        'sec_features' => 'Opcje funkcji',
+        'sec_identification' => 'Identyfikacja i plik',
+        'sec_speed' => 'Ustawienia prędkości',
+        'title' => 'Stwórz nowy świat',
+        'unit_speed' => 'Prędkość jednostki:',
+        'unit_speed_help' => 'Szybkość ruchu (np. 5)',
+        'watchtower_system' => 'Wieża strażnicza:',
+        'world_speed' => 'Prędkość światowa:',
+        'world_speed_help' => 'Ogólny mnożnik (np. 10)',
+    ],
+    'odkrycia' => [
+        'error' => 'Musisz podać identyfikator wioski!',
+        'tutorial' => 'Im więcej punktów posiada wioska, tym wyżej pojawia się w tabeli rankingowej.',
     ],
 ];

@@ -102,10 +102,16 @@
                     <?php if (!empty($user_worlds)): ?>
                         <?php foreach ($user_worlds as $world): ?>
                             <div class="world-item">
-                                <a href="<?= htmlspecialchars(get_world_url($world, 'index.php?action=select_world&csrf_token=' . ($_SESSION['csrf_token'] ?? ''))) ?>"
-                                    class="medieval-button">
-                                    <?= __('public.index.world') ?>: <?= htmlspecialchars($world) ?>
-                                </a>
+                                <?php if (!empty($world_status[(string)$world])): ?>
+                                    <span class="medieval-button" style="opacity:.55; cursor:not-allowed; display:inline-block;">
+                                        <?= __('public.index.world') ?>: <?= htmlspecialchars($world) ?> - <?= htmlspecialchars(__('public.index.closed')) ?>
+                                    </span>
+                                <?php else: ?>
+                                    <a href="<?= htmlspecialchars(get_world_url($world, 'index.php?action=select_world&csrf_token=' . ($_SESSION['csrf_token'] ?? ''))) ?>"
+                                        class="medieval-button">
+                                        <?= __('public.index.world') ?>: <?= htmlspecialchars($world) ?>
+                                    </a>
+                                <?php endif; ?>
                             </div>
                         <?php endforeach; ?>
                     <?php endif; ?>
@@ -114,6 +120,9 @@
                     $active_worlds_clean = array_map('strval', $active_worlds);
                     $user_worlds_clean = array_map('strval', $user_worlds);
                     $available_worlds = array_diff($active_worlds_clean, $user_worlds_clean);
+                    $available_worlds = array_values(array_filter($available_worlds, function ($w) use ($world_status) {
+                        return empty($world_status[(string)$w]);
+                    }));
                     if (!empty($available_worlds)):
                         ?>
                         <div style="height: 1px; background: rgba(0,0,0,0.1); margin: 20px 0;"></div>
@@ -146,7 +155,7 @@
                 <?php foreach ($news as $og): ?>
                     <article class="news-card">
                         <span><i class="fas fa-calendar-day"></i> <?= $og['data'] ?></span>
-                        <h3><?= htmlspecialchars($og['nazwa']) ?></h3>
+                        <h3><?= htmlspecialchars($og['name']) ?></h3>
                         <p><?= $og['text'] ?></p>
                     </article>
                 <?php endforeach; ?>

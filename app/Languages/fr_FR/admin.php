@@ -1,4 +1,5 @@
 <?php
+
 return [
     'login' => [
         'title' => 'Panneau d\'administration - Connexion',
@@ -73,7 +74,7 @@ return [
         'no_worlds' => 'Aucun monde disponible',
         'no_worlds_desc' => 'Aucun monde n\'a été trouvé à gérer.',
         'manage_world' => 'Gérer le monde',
-        'world_prefix' => 'Monde'
+        'world_prefix' => 'Monde',
     ],
     'users' => [
         'manage_players' => 'Gérer les joueurs',
@@ -116,7 +117,7 @@ return [
         'col_actions' => 'Actions',
         'permanent' => 'Permanent',
         'action_unban' => 'Débannir',
-        'no_bans' => 'Aucun joueur banni.'
+        'no_bans' => 'Aucun joueur banni.',
     ],
     'bot' => [
         'title' => 'Gérer les comptes bots',
@@ -140,7 +141,11 @@ return [
         'info_1' => 'Les comptes marqués comme "bot" sont identifiés dans le système à des fins de gestion',
         'info_2' => 'Utile pour les comptes de test, les comptes automatisés ou les PNJ',
         'info_3' => 'Peut être utilisé pour exclure les bots des classements ou des statistiques',
-        'info_4' => 'Le statut de bot peut être retiré à tout moment'
+        'info_4' => 'Le statut de bot peut être retiré à tout moment',
+        'status_removed' => 'Statut du robot supprimé.',
+        'user_already_bot' => 'L\'utilisateur est déjà un bot.',
+        'user_marked_bot' => 'Utilisateur marqué comme bot.',
+        'user_not_found' => 'Utilisateur introuvable.',
     ],
     'mail' => [
         'title' => 'Gérer les tickets de support',
@@ -171,7 +176,11 @@ return [
         'answered_at' => 'Répondu le :',
         'btn_view' => 'Voir',
         'btn_cancel' => 'Annuler',
-        'no_tickets' => 'Aucun ticket trouvé avec le filtre sélectionné.'
+        'no_tickets' => 'Aucun ticket trouvé avec le filtre sélectionné.',
+        'empty_reply' => 'La réponse ne peut pas être vide.',
+        'reply_sent' => 'Réponse envoyée.',
+        'ticket_closed' => 'Billet fermé.',
+        'ticket_reopened' => 'Billet réouvert.',
     ],
     'map' => [
         'title' => 'Outils de la carte',
@@ -205,7 +214,13 @@ return [
         'warning_title' => 'Attention :',
         'warning_desc' => 'Cette action supprimera TOUTES les décorations de la carte (arbres, lacs, montagnes).',
         'clear_confirm' => 'Êtes-vous sûr ? Cela supprimera toutes les décorations de la carte !',
-        'btn_clear' => 'Supprimer toutes les décorations'
+        'btn_clear' => 'Supprimer toutes les décorations',
+        'barbs_created' => '%d villages barbares créés !',
+        'decos_added' => 'Ajout de %d décorations (%s) !',
+        'decos_cleared' => 'Décorations dégagées.',
+        'decos_failed' => 'Impossible d\'ajouter des décorations. Carte pleine ou trop de collisions.',
+        'forest_recalc' => '%d masques de bits de forêt recalculés !',
+        'mixed_label' => 'Mixte (Héritage + Générique)',
     ],
     'news' => [
         'title' => 'Actualités du serveur',
@@ -220,7 +235,6 @@ return [
         'del_confirm' => 'Êtes-vous sûr de vouloir supprimer cette nouvelle ?',
         'btn_del' => 'Supprimer',
         'no_news' => 'Aucune nouvelle publiée.',
-        
         'avisos_title' => 'Avertissements aux joueurs',
         'avisos_desc' => 'Gérer les avertissements qui seront affichés à tous les joueurs dans le jeu.',
         'add_aviso' => 'Créer un nouvel avertissement',
@@ -248,7 +262,7 @@ return [
         'no_avisos' => 'Aucun avertissement créé.',
         'note_title' => 'Note',
         'note_1' => 'Les avertissements actifs seront affichés en haut de la page du jeu pour tous les joueurs.',
-        'note_2' => 'Utilisez les avertissements pour communiquer les maintenances, les événements spéciaux ou les informations importantes.'
+        'note_2' => 'Utilisez les avertissements pour communiquer les maintenances, les événements spéciaux ou les informations importantes.',
     ],
     'rules' => [
         'title' => 'Gérer les règles du jeu',
@@ -270,7 +284,9 @@ return [
         'placeholder_section' => 'Ex : §1',
         'placeholder_title' => 'Ex : Informations générales',
         'placeholder_content' => 'Contenu de la règle...',
-        'btn_add' => 'Ajouter la règle'
+        'btn_add' => 'Ajouter la règle',
+        'language' => 'Langue:',
+        'save_error' => 'Impossible d\'écrire le fichier de règles. Vérifiez les autorisations d\'écriture dans app/Langues/.',
     ],
     'reset' => [
         'title' => 'Fermeture du monde',
@@ -297,7 +313,9 @@ return [
         'confirm_alert' => 'Êtes-vous sûr de vouloir fermer ce monde ? Cette action est irréversible !',
         'confirm_label' => 'Tapez FERMER pour confirmer :',
         'confirm_placeholder' => 'FERMER',
-        'btn_close' => 'Fermer le monde'
+        'btn_close' => 'Fermer le monde',
+        'error' => 'Impossible de réinitialiser le monde.',
+        'success' => 'La réinitialisation du monde s\'est terminée avec succès.',
     ],
     'configs' => [
         'title' => 'Paramètres du monde',
@@ -342,7 +360,6 @@ return [
         'theater_system' => 'Système de théâtre :',
         'theater_desc' => 'Lorsqu\'il est désactivé, masque le bâtiment du théâtre animé sur la carte du village',
         'night_bonus' => 'Bonus de nuit',
-
         'night_bonus_active' => 'Bonus de nuit actif :',
         'opt_yes' => 'Oui',
         'opt_no' => 'Non',
@@ -354,7 +371,9 @@ return [
         'snob_range' => 'Portée du noble (cases) :',
         'support_per_hour' => 'Loyauté par heure :',
         'btn_save' => 'Enregistrer les paramètres',
-        'save_desc' => 'Les modifications seront enregistrées dans :'
+        'save_desc' => 'Les modifications seront enregistrées dans :',
+        'save_error' => 'Impossible d\'enregistrer la configuration.',
+        'save_success' => 'Configuration enregistrée avec succès.',
     ],
     'builds' => [
         'title' => 'Gérer les niveaux maximums des bâtiments',
@@ -370,7 +389,7 @@ return [
         'info_1' => 'Les niveaux maximums sont enregistrés dans',
         'info_2' => 'Impossible de définir un niveau supérieur au maximum autorisé par le système',
         'info_3' => 'Les bâtiments spéciaux comme l\'académie, l\'église, la statue ont des limites spécifiques',
-        'info_4' => 'Les modifications affectent tous les villages du monde'
+        'info_4' => 'Les modifications affectent tous les villages du monde',
     ],
     'bonus' => [
         'title' => 'Gestion du bonus quotidien',
@@ -406,7 +425,7 @@ return [
         'feat_fa' => 'Jours de l\'assistant de pillage :',
         'item_id' => 'ID de l\'objet :',
         'item_qty' => 'Quantité :',
-        'flag_level' => 'Niveau du drapeau :'
+        'flag_level' => 'Niveau du drapeau :',
     ],
     'massmail' => [
         'title' => 'Message global (Mass Mail)',
@@ -421,5 +440,50 @@ return [
         'success_msg' => 'Message envoyé avec succès à %d joueurs !',
         'error_empty' => 'Le sujet et le message ne peuvent pas être vides.',
         'error_send' => 'Une erreur s\'est produite lors de l\'envoi des messages.',
+    ],
+    'create_world' => [
+        'archer_active' => 'Activé (avec les archers et les archers à cheval)',
+        'archer_system' => 'Système Archer :',
+        'awards_system' => 'Système de conquête (récompenses/réalisations) :',
+        'btn_create' => 'Créer un monde et un fichier de configuration',
+        'church_active' => 'Activé (les villages ont besoin de foi/d\'église)',
+        'church_system' => 'Système ecclésial :',
+        'daily_bonus' => 'Bonus quotidien :',
+        'db_host' => 'Serveur (hôte de base de données) :',
+        'db_host_help' => 'Généralement localhost',
+        'db_name' => 'Nom du BD (Nom de la base de données) :',
+        'db_name_help' => 'La DB sera créée si elle n\'existe pas (ex : lan_2)',
+        'db_pw' => 'Mot de passe (mot de passe de base de données) :',
+        'db_pw_placeholder' => 'Vide par défaut',
+        'db_user' => 'Utilisateur (utilisateur de base de données) :',
+        'db_user_help' => 'Généralement racine',
+        'desc' => 'Remplissez le formulaire ci-dessous pour créer un nouveau monde. Cela générera automatiquement le fichier de configuration correspondant dans app/Config/Worlds/{id}.php.<br>La base de données et toutes les tables de jeu seront automatiquement importées à partir du modèle propre dès le premier accès au monde.',
+        'flags_system' => 'Système de drapeaux (drapeaux) :',
+        'inventory_system' => 'Système d\'inventaire :',
+        'new_world_id' => 'Identifiant du Nouveau Monde :',
+        'new_world_id_help' => 'Uniquement les lettres, chiffres et traits de soulignement (par exemple 2, classico2, speed1)',
+        'night_bonus' => 'Bonus de nuit :',
+        'night_bonus_help' => 'Active une défense accrue la nuit',
+        'opt_disabled' => 'Désactivé',
+        'opt_enabled' => 'Activé',
+        'paladin_system' => 'Système Paladin :',
+        'premium_active' => 'Activé (compte Premium actif)',
+        'premium_system' => 'Système Premium (fonctionnalités Premium) :',
+        'questlog_disabled_help' => 'Désactivé (recommandé)',
+        'questlog_system' => 'Système de journal de quêtes (missions) :',
+        'sec_database' => 'Base de données mondiale',
+        'sec_features' => 'Options de fonctionnalités',
+        'sec_identification' => 'Identification et dossier',
+        'sec_speed' => 'Paramètres de vitesse',
+        'title' => 'Créer un nouveau monde',
+        'unit_speed' => 'Vitesse de l\'unité :',
+        'unit_speed_help' => 'Vitesse de déplacement (ex : 5)',
+        'watchtower_system' => 'Tour de guet:',
+        'world_speed' => 'Vitesse mondiale :',
+        'world_speed_help' => 'Multiplicateur général (ex : 10)',
+    ],
+    'odkrycia' => [
+        'error' => 'Vous devez fournir une pièce d\'identité du village !',
+        'tutorial' => 'Plus un village possède de points, plus il apparaît haut dans le classement.',
     ],
 ];

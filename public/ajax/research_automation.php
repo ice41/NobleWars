@@ -179,7 +179,7 @@ try {
 
         // Insert research (trwanie e obrigatorio na tabela)
         $db->query(
-            "INSERT INTO research (research, villageid, end_time, trwanie) VALUES (?, ?, ?, ?)",
+            "INSERT INTO research (research, villageid, end_time, duration) VALUES (?, ?, ?, ?)",
             ['unit_' . $dbUnit, $village['id'], $endTime, $duration]
         );
 

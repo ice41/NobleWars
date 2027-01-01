@@ -1,10 +1,5 @@
 <?php
 
-/**
- * Spanish (Spain) - Buildings Translation
- * 
- * All 17 building names and descriptions
- */
 return [
     'main' => [
         'name' => 'Edificio Principal',
@@ -81,5 +76,12 @@ return [
     'watchtower' => [
         'name' => 'Torre de Vigilancia',
         'description' => 'La Torre de Vigilancia detecta ataques entrantes y proporciona información sobre su composición.',
+    ],
+    'popup' => [
+        'costs' => 'Costos',
+        'level' => 'Nivel',
+        'max_level' => 'Nivel máximo de expansión:',
+        'pop_and_total' => 'Población / Total',
+        'requirements' => 'Niveles de construcción requeridos',
     ],
 ];

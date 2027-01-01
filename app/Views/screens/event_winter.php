@@ -1,7 +1,9 @@
 <style>
-    .winter-event-wrapper { position: relative; font-family: Verdana, Arial, Helvetica, sans-serif; min-height: 810px; min-width: 1000px; padding: 0; overflow: hidden; }
-    .winter-bg-base { position: absolute; inset: 0; background: url('graphic/events/winter/background.webp') no-repeat center top; background-size: cover; z-index: 0; }
-    .winter-bg-scenery { position: absolute; inset: 0; background: url('graphic/events/winter/background_scenery.webp') no-repeat center bottom; background-size: 100% auto; z-index: 1; pointer-events: none; }
+    .winter-event-wrapper { position: relative; font-family: Verdana, Arial, Helvetica, sans-serif; min-height: 810px; min-width: 1000px; padding: 0; overflow: hidden; background: #0b1a26 url('graphic/events/winter/background.webp') no-repeat center top; background-size: cover; }
+    /* Fundo alinhado com a área de 1000x810 do conteúdo (a cena e o painel dos presentes
+       têm de ficar na mesma posição, senão aparece a zona transparente do cenário). */
+    .winter-bg-base { position: absolute; top: 0; left: 50%; width: 1000px; height: 810px; margin-left: -500px; background: url('graphic/events/winter/background.webp') no-repeat center top; background-size: 1000px 810px; z-index: 0; pointer-events: none; }
+    .winter-bg-scenery { position: absolute; top: 0; left: 50%; width: 1000px; height: 810px; margin-left: -500px; background: url('graphic/events/winter/background_scenery.webp') no-repeat center top; background-size: 1000px 810px; z-index: 1; pointer-events: none; }
     .winter-content { position: relative; z-index: 2; width: 1000px; height: 810px; margin: 0 auto; }
     .winter-cycle-time { position: absolute; top: 2px; right: 55px; color: #f5e1bc; font-size: 16px; font-weight: bold; z-index: 20; text-shadow: 1px 1px 2px #000; }
     .winter-event-help { position: absolute; top: 7px; right: 7px; width: 32px; height: 32px; z-index: 20; }
@@ -23,7 +25,7 @@
     .winter-box.opened img.box-bg { opacity: 0.4; }
     .winter-box-reveal { position: absolute; left: 8px; top: 10px; width: 108px; height: 103px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: white; font-size: 10px; font-weight: bold; padding: 4px; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8); box-sizing: border-box; }
     .winter-box-reveal img { width: 48px; height: 48px; margin-bottom: 5px; }
-    .winter-points-display { position: absolute; bottom: 10px; right: 13px; z-index: 20; background: rgba(240, 248, 255, 0.92); border: 2px solid #6fa8c8; border-radius: 5px; padding: 6px 12px; font-weight: bold; font-size: 14px; color: #17384d; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .winter-points-display { position: absolute; bottom: 10px; left: 13px; right: auto; z-index: 20; background: rgba(240, 248, 255, 0.92); border: 2px solid #6fa8c8; border-radius: 5px; padding: 6px 12px; font-weight: bold; font-size: 14px; color: #17384d; display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .winter-msg-container { position: absolute; top: 164px; left: 370px; width: 497px; z-index: 30; }
     .winter-msg { margin-bottom: 10px; padding: 8px 12px; border-radius: 4px; font-weight: bold; font-size: 13px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); }
     .winter-msg.success { background: #e0ffe0; border: 1px solid #27ae60; color: #1a7a40; }
@@ -108,7 +110,7 @@
                 <button type="button" class="winter-btn-reset" id="winter-reset-btn">
                     <?= __('screens.event_winter.reset_btn', 'Reiniciar tabuleiro') ?>
                     <?php if ((int) $reset_cost > 0): ?>
-                        <img src="graphic/events/winter/item_4004.webp" alt="PP" style="height:14px;">
+                        <img src="graphic/new/premium/coinbag_15x15.png" alt="PP" title="<?= htmlspecialchars(__('screens.event_winter.reset_text', 'Queres reiniciar o tabuleiro por {cost} pontos premium?')) ?>" style="height:14px;">
                         <span><?= (int) $reset_cost ?></span>
                     <?php endif; ?>
                 </button>

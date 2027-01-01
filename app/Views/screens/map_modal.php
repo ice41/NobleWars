@@ -186,7 +186,7 @@ if (!isset($target) || !is_array($target)) {
                                         <td><img src="graphic/unit/unit_mnich.png" style="width: 18px; height: 18px;"
                                                 title="<?= __('screens.map.unit_monk') ?: 'Monge' ?>" alt=""><input
                                                 name="unit_monk" type="text" size="5" id="unit_monk" value=""><a
-                                                onclick="document.getElementById('unit_monk').value=<?= $units['unit_mnich'] ?? 0 ?>">(<?= $units['unit_mnich'] ?? 0 ?>)</a>
+                                                onclick="document.getElementById('unit_monk').value=<?= $units['unit_monk'] ?? 0 ?>">(<?= $units['unit_monk'] ?? 0 ?>)</a>
                                         </td>
                                     </tr>
                                 <?php endif; ?>
@@ -551,7 +551,7 @@ if (!isset($target) || !is_array($target)) {
             'paladin': <?= $units['unit_knight'] ?? 0 ?>,
             'snob': <?= $units['unit_snob'] ?? 0 ?>
             <?php if (!empty($config['church'])): ?>
-            ,'monk': <?= $units['unit_mnich'] ?? 0 ?>
+            ,'monk': <?= $units['unit_monk'] ?? 0 ?>
             <?php endif; ?>
         };
 
@@ -752,7 +752,7 @@ if (!isset($target) || !is_array($target)) {
         for (var unit in units) {
             if (parseInt(units[unit]) > 0) {
                 // Handle different mapping if needed, e.g. mnich vs monk
-                var paramName = unit === 'monk' ? 'unit_mnich' : 'unit_' + unit;
+                var paramName = unit === 'monk' ? 'unit_monk' : 'unit_' + unit;
                 formData.append(paramName, units[unit]);
             }
         }

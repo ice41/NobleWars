@@ -442,7 +442,7 @@ $hkey = $hkey ?? ($session['hkey'] ?? '');
         // Define graphic mapping for exceptions
         $graphic_map = [
             'unit_cav_archer' => 'marcher_b',
-            'unit_mnich' => 'monge_b',
+            'unit_monk' => 'monge_b',
         ];
 
         // Iterate over ALL units, not just those the player has

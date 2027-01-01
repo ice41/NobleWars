@@ -1,4 +1,5 @@
 <?php
+
 return [
     'public_reports' => 'Relatórios públicos',
     'desc' => 'Aqui pode gerir os relatórios publicados e encaminhar as URLs a outros jogadores. Os relatórios publicados podem ser visualizados por qualquer pessoa que conheça a URL.',
@@ -33,8 +34,6 @@ return [
     'publish_success' => 'Relatório publicado com sucesso!',
     'share_bbcode' => 'Use este código BB para partilhar o relatório:',
     'direct_link' => 'Link direto:',
-
-    // Relatórios Dinâmicos
     'support_title' => '{from} apoia {to}',
     'attack_title' => '{from} ataca {to}',
     'support_attack_title' => 'O seu apoio de {from} em {to} foi atacado',
@@ -78,4 +77,13 @@ return [
     'bonus_7_desc' => '%s% Treinamento mais rápido em estábulos',
     'bonus_8_desc' => '%s% produção mais rápida no Oficina',
     'bonus_9_desc' => '%s% de espaço na fazenda',
+    'attacker' => 'Atacante',
+    'attacker_won' => 'Atacante venceu',
+    'buildings' => 'Edifícios',
+    'defender' => 'Defensor',
+    'defender_won' => 'Defensor venceu',
+    'espionage' => 'Espionagem',
+    'loot' => 'Saque',
+    'loyalty_decreased' => 'A lealdade diminuiu de {from} para {to}',
+    'morale' => 'Moral',
 ];

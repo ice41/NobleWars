@@ -181,7 +181,7 @@ if ($selectedWorld === null && !empty($worlds_list)) {
 
                                         $nobleStyle = (int) ($cfg['noble_style'] ?? 1);
                                         if ($nobleStyle === 0) {
-                                            $nobleSystem = __('public.world_info.noble_packages');
+                                            $nobleSystem = __('public.world_info.noble_academies');
                                         } elseif ($nobleStyle === 1) {
                                             $nobleSystem = __('public.world_info.noble_coins');
                                         } else {
@@ -236,12 +236,7 @@ if ($selectedWorld === null && !empty($worlds_list)) {
                 </div>
             </div>
 
-            <div class="closure">
-                &copy; <?= date('Y') ?> by ice41 - NobleWars
-                <div style="margin-top: 8px; font-size: 12px;">
-                    <a href="privacy.php" style="color: #7d510f; font-weight: bold; text-decoration: none;">Política de Privacidade</a>
-                </div>
-            </div>
+            <?php include __DIR__ . '/components/footer_classic.php'; ?>
         </div>
     </div>
     <?php include __DIR__ . '/components/cookie_banner.php'; ?>

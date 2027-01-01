@@ -1,3 +1,9 @@
+<?php
+if (isset($conf['index_theme']) && $conf['index_theme'] === 'newgen') {
+    require __DIR__ . '/maintenance_newgen.php';
+    return;
+}
+?>
 <!DOCTYPE html>
 <html lang="pt">
 <head>

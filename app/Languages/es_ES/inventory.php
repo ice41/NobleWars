@@ -35,4 +35,5 @@ return [
     'building_upgraded_free' => '¡El edificio se ha ampliado en {levels} niveles de forma gratuita!',
     'noble_added_instantly' => '¡Se ha añadido un noble al pueblo instantáneamente!',
     'flags_package_opened' => '¡Has abierto el paquete y recibido 3 banderas! Compruébalo en la pantalla de banderas.',
+    'cosmetic_no_art' => 'Este diseño de aldea aún no tiene ilustraciones en el juego.',
 ];

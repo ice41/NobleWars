@@ -95,7 +95,7 @@ $is_own_profile = ($user['id'] === $village['userid']);
                                                                 <tr>
                                                                     <td><strong><?= __('screens.profile.rank') ?></strong>
                                                                     </td>
-                                                                    <td align="right"><?= $user['rang'] ?></td>
+                                                                    <td align="right"><?= $user['rank'] ?></td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td><strong><?= __('screens.profile.tribe') ?></strong>

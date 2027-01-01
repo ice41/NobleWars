@@ -3,7 +3,7 @@
  * TEMA NEWGEN — Estatísticas (statistics.php)
  */
 $nw_discord = 'https://discord.gg/CxTTt5F6Gj';
-$nw_username = (string)($user['nazwa'] ?? '');
+$nw_username = (string)($user['name'] ?? '');
 $nw_initial = $nw_username !== '' ? strtoupper(mb_substr($nw_username, 0, 1)) : '?';
 
 $fmt = function ($n, $dec = 0) {

@@ -71,7 +71,7 @@ $eventProcessor->processAll(150, $session['userid'], $villageId);
 
 // Get research queue for this village
 $research_queue = $db->fetchAll(
-    "SELECT id, research, end_time, trwanie FROM research WHERE villageid = ? ORDER BY id",
+    "SELECT id, research, end_time, duration FROM research WHERE villageid = ? ORDER BY id",
     [$villageId]
 );
 

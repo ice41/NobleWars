@@ -82,12 +82,7 @@
                 </div>
             </div>
 
-            <div class="closure">
-                &copy; <?= date('Y') ?> <?= __('privacy.footer_copyright') ?>
-                <div class="main-footer-links">
-                    <a href="privacy.php"><?= __('privacy.title') ?></a>
-                </div>
-            </div>
+            <?php include __DIR__ . '/components/footer_classic.php'; ?>
         </div>
     </div>
 

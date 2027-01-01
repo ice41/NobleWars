@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $valid_token) {
     } else {
         // Update password
         $hashed = \App\Helpers\SecurityHelper::hashPassword($password);
-        $stmt = mysqli_prepare($conn, "UPDATE conta SET haslo = ? WHERE id = ?");
+        $stmt = mysqli_prepare($conn, "UPDATE conta SET password = ? WHERE id = ?");
         mysqli_stmt_bind_param($stmt, 'si', $hashed, $user_id);
         $success = mysqli_stmt_execute($stmt);
         mysqli_stmt_close($stmt);
@@ -96,7 +96,10 @@ $current_theme = $conf['index_theme'] ?? 'classic';
 mysqli_close($conn);
 
 // Carregar a vista correspondente
-if ($current_theme === 'modern') {
+if ($current_theme === 'newgen') {
+    include __DIR__ . '/../app/Views/components/newgen_context.php';
+    include __DIR__ . '/../app/Views/reset_password_newgen.php';
+} elseif ($current_theme === 'modern') {
     include __DIR__ . '/../app/Views/reset_password_modern.php';
 } else {
     include __DIR__ . '/../app/Views/reset_password_classic.php';

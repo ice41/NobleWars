@@ -19,8 +19,6 @@ include __DIR__ . '/components/newgen_head.php';
 <?php include __DIR__ . '/components/header_newgen.php'; ?>
 
     <header class="nf-page-head">
-        <div class="nf-page-head-inner">?
-        ?
         <div class="nf-page-head-inner">
             <span class="kicker"><?= htmlspecialchars(__('newgen.misc.noblewars_kicker')) ?></span>
             <h1><?= htmlspecialchars(__('newgen.hall.heading')) ?></h1>

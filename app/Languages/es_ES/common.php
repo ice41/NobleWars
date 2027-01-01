@@ -1,12 +1,8 @@
 <?php
 
-/**
- * Spanish (Spain) - Common Interface Translations
- */
 return [
     'active' => 'Activo',
     'inactive' => 'Inactivo',
-    // Common actions
     'save' => 'Guardar',
     'cancel' => 'Cancelar',
     'delete' => 'Eliminar',
@@ -25,16 +21,12 @@ return [
     'yes' => 'Sí',
     'no' => 'No',
     'recruit' => 'Reclutar',
-
-    // Resources
     'wood' => 'Madera',
     'stone' => 'Piedra',
     'iron' => 'Hierro',
     'population' => 'Población',
     'storage' => 'Almacén',
     'farm' => 'Granja',
-
-    // Time
     'seconds' => 'segundos',
     'minutes' => 'minutos',
     'hours' => 'horas',
@@ -44,8 +36,6 @@ return [
     'today' => 'hoy',
     'yesterday' => 'ayer',
     'tomorrow' => 'mañana',
-
-    // Common labels
     'name' => 'Nombre',
     'description' => 'Descripción',
     'level' => 'Nivel',
@@ -80,8 +70,6 @@ return [
     'game_close' => 'Cerrar',
     'game_inventory' => 'Inventario',
     'game_flags' => 'Banderas',
-
-    // Messages
     'loading' => 'Cargando...',
     'no_data' => 'No hay datos disponibles',
     'error' => 'Error',
@@ -91,24 +79,18 @@ return [
     'confirm_action' => '¿Está seguro de que desea continuar?',
     'action_success' => 'Acción completada con éxito',
     'action_failed' => 'Error al realizar la acción',
-
-    // Pagination
     'page' => 'Página',
     'of' => 'de',
     'showing' => 'Mostrando',
     'to' => 'a',
     'entries' => 'entradas',
     'total' => 'Total',
-
-    // Language selector
     'language' => 'Idioma',
     'select_language' => 'Seleccionar idioma',
     'commands' => 'Comandos',
     'incoming' => 'Entrantes',
     'outgoing' => 'Salientes',
     'returning' => 'Regresando',
-
-    // Footer
     'footer' => [
         'help' => 'Ayuda',
         'support_team' => 'Equipo de soporte',
@@ -123,9 +105,9 @@ return [
         'inactive' => 'Inactivas',
         'players_in_world' => 'Jugadores en el mundo',
         'world' => 'Mundo',
+        'available_worlds' => 'Mundos disponibles',
+        'show_all_worlds' => 'Mostrar todos los mundos',
     ],
-
-    // Common UI
     'ui' => [
         'confirm' => 'Confirmar',
         'cancel' => 'Cancelar',
@@ -146,33 +128,22 @@ return [
         'warning' => 'Advertencia',
         'info' => 'Información',
     ],
-
-
     'menu' => [
-        // Main menu items
         'ranking' => 'Clasificación',
         'points' => 'P',
         'tribe' => 'Tribu',
         'messages' => 'Mensajes',
         'profile' => 'Perfil',
         'settings' => 'Configuración',
-
-        // Tribe submenu
         'overview' => 'Visión general',
         'properties' => 'Propiedades',
         'members' => 'Miembros',
         'diplomacy' => 'Diplomacia',
         'forum' => 'Foro',
-
-        // Messages submenu
         'collective_messages' => 'Mensajes colectivos',
         'write_message' => 'Escribir mensaje',
-
-        // Premium/Manager
         'farm_assistant' => 'Asistente de Saqueo',
         'account_manager' => 'Gestor de cuenta',
-
-        // Profile submenu
         'medals' => 'Medallas',
         'inventory' => 'Inventario',
         'statistics' => 'Estadísticas',
@@ -180,12 +151,8 @@ return [
         'daily_bonus' => 'Bonus Diario',
         'mentor' => 'Mentor',
         'block_list' => 'Lista de bloqueados',
-
-        // Settings submenu
         'game_options' => 'Opciones del juego',
         'account' => 'Cuenta',
-
-        // Tooltips
         'new_message' => 'Nuevo mensaje',
         'new_post' => 'Tribu',
     ],

@@ -1,10 +1,5 @@
 <?php
 
-/**
- * Polish (Poland) - Buildings Translation
- * 
- * All 17 building names and descriptions in Polish
- */
 return [
     'main' => [
         'name' => 'Ratusz',
@@ -77,5 +72,12 @@ return [
     'watchtower' => [
         'name' => 'Wieża Wartownicza',
         'description' => 'Wieża Wartownicza wykrywa nadchodzące ataki i dostarcza informacji o ich składzie.',
+    ],
+    'popup' => [
+        'costs' => 'Koszty',
+        'level' => 'Poziom',
+        'max_level' => 'Maksymalny poziom rozbudowy:',
+        'pop_and_total' => 'Populacja / Razem',
+        'requirements' => 'Wymagane poziomy budynków',
     ],
 ];

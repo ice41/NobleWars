@@ -53,12 +53,12 @@ $agreement_from = $report['agreement'][0] ?? 0;
 $agreement_to = $report['agreement'][1] ?? 0;
 
 // Get paladin names and items from extra data
-$att_pala_name = $extra_data['att_pala_name'] ?? '';
-$def_pala_name = $extra_data['def_pala_name'] ?? '';
-$att_pala_item = $extra_data['att_pala_item'] ?? '';
-$def_pala_item = $extra_data['def_pala_item'] ?? '';
-$pala_find_item = $extra_data['pala_find_item'] ?? '';
-$bonus_noc = $extra_data['bonus_noc'] ?? 0;
+$att_pala_name = $extra_data['att_paladin_name'] ?? '';
+$def_pala_name = $extra_data['def_paladin_name'] ?? '';
+$att_pala_item = $extra_data['att_paladin_item'] ?? '';
+$def_pala_item = $extra_data['def_paladin_item'] ?? '';
+$pala_find_item = $extra_data['paladin_find_item'] ?? '';
+$bonus_noc = $extra_data['night_bonus'] ?? 0;
 $allyname = $extra_data['allyname'] ?? '';
 
 // BB code
@@ -367,7 +367,7 @@ $spy_success = $is_spy_report && $OR_SPY;
     </table><br />
 
     <!-- Espionage Section (Unified) -->
-    <?php if ($def_out_units_see || (isset($report['budynki']) && is_array($report['budynki']) && count($report['budynki']) > 1) || $def_out_res_see): ?>
+    <?php if ($def_out_units_see || (isset($report['buildings']) && is_array($report['buildings']) && count($report['buildings']) > 1) || $def_out_res_see): ?>
         <h4><?= __('screens.report.espionage') ?></h4>
         <table id="attack_spy"  class="w-100" style="border: 1px solid rgb(222, 211, 185); table-layout: fixed; border-collapse: collapse;">
             <!-- Resources -->
@@ -375,17 +375,17 @@ $spy_success = $is_spy_report && $OR_SPY;
                 <tr>
                     <th><?= __('screens.report.resources_spied') ?></th>
                     <td colspan="4">
-                        <?php if (($report['sorowce_poz'][0] ?? 0) > 0): ?>
+                        <?php if (($report['resources'][0] ?? 0) > 0): ?>
                             <img src="graphic/icons/wood.png" title="<?= __('screens.common.wood') ?>" />
-                            <?= number_format($report['sorowce_poz'][0]) ?>
+                            <?= number_format($report['resources'][0]) ?>
                         <?php endif; ?>
-                        <?php if (($report['sorowce_poz'][1] ?? 0) > 0): ?>
+                        <?php if (($report['resources'][1] ?? 0) > 0): ?>
                             <img src="graphic/icons/stone.png" title="<?= __('screens.common.stone') ?>" />
-                            <?= number_format($report['sorowce_poz'][1]) ?>
+                            <?= number_format($report['resources'][1]) ?>
                         <?php endif; ?>
-                        <?php if (($report['sorowce_poz'][2] ?? 0) > 0): ?>
+                        <?php if (($report['resources'][2] ?? 0) > 0): ?>
                             <img src="graphic/icons/iron.png" title="<?= __('screens.common.iron') ?>" />
-                            <?= number_format($report['sorowce_poz'][2]) ?>
+                            <?= number_format($report['resources'][2]) ?>
                         <?php endif; ?>
                     </td>
                 </tr>
@@ -397,11 +397,11 @@ $spy_success = $is_spy_report && $OR_SPY;
             </tr>
 
             <!-- Buildings (TABLE FORMAT like troops) -->
-            <?php if (isset($report['budynki']) && is_array($report['budynki']) && count($report['budynki']) > 1): ?>
+            <?php if (isset($report['buildings']) && is_array($report['buildings']) && count($report['buildings']) > 1): ?>
                 <?php
                 // Check if there are any buildings with level > 0
                 $has_buildings = false;
-                foreach ($report['budynki'] as $level) {
+                foreach ($report['buildings'] as $level) {
                     if ($level > 0) {
                         $has_buildings = true;
                         break;
@@ -420,7 +420,7 @@ $spy_success = $is_spy_report && $OR_SPY;
                     $buildings_with_levels = [];
                     $building_index = 0;
                     foreach ($buildings as $bname => $blabel):
-                        $level = isset($report['budynki'][$building_index]) ? $report['budynki'][$building_index] : 0;
+                        $level = isset($report['buildings'][$building_index]) ? $report['buildings'][$building_index] : 0;
                         if ($level > 0):
                             $buildings_with_levels[] = ['name' => $bname, 'label' => $blabel, 'level' => $level];
                         endif;

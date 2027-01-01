@@ -1,4 +1,5 @@
 <?php
+
 return [
     'login' => [
         'title' => 'Yönetici Paneli - Giriş',
@@ -73,7 +74,7 @@ return [
         'no_worlds' => 'Kullanılabilir Dünya Yok',
         'no_worlds_desc' => 'Yönetilecek dünya bulunamadı.',
         'manage_world' => 'Dünyayı Yönet',
-        'world_prefix' => 'Dünya'
+        'world_prefix' => 'Dünya',
     ],
     'users' => [
         'manage_players' => 'Oyuncuları Yönet',
@@ -116,7 +117,7 @@ return [
         'col_actions' => 'İşlemler',
         'permanent' => 'Kalıcı',
         'action_unban' => 'Yasağı kaldır',
-        'no_bans' => 'Yasaklı oyuncu yok.'
+        'no_bans' => 'Yasaklı oyuncu yok.',
     ],
     'bot' => [
         'title' => 'Bot Hesaplarını Yönet',
@@ -140,7 +141,11 @@ return [
         'info_1' => '"Bot" olarak işaretlenen hesaplar yönetim amacıyla sistemde tanımlanır',
         'info_2' => 'Test hesapları, otomatik hesaplar veya NPC\'ler için kullanışlıdır',
         'info_3' => 'Botları sıralamalardan veya istatistiklerden hariç tutmak için kullanılabilir',
-        'info_4' => 'Bot durumu her zaman kaldırılabilir'
+        'info_4' => 'Bot durumu her zaman kaldırılabilir',
+        'status_removed' => 'Bot durumu kaldırıldı.',
+        'user_already_bot' => 'Kullanıcı zaten bir bot.',
+        'user_marked_bot' => 'Kullanıcı bot olarak işaretlendi.',
+        'user_not_found' => 'Kullanıcı bulunamadı.',
     ],
     'mail' => [
         'title' => 'Destek Taleplerini Yönet',
@@ -171,7 +176,11 @@ return [
         'answered_at' => 'Yanıtlanma:',
         'btn_view' => 'Görüntüle',
         'btn_cancel' => 'İptal',
-        'no_tickets' => 'Seçilen filtreyle talep bulunamadı.'
+        'no_tickets' => 'Seçilen filtreyle talep bulunamadı.',
+        'empty_reply' => 'Yanıt boş olamaz.',
+        'reply_sent' => 'Yanıt gönderildi.',
+        'ticket_closed' => 'Bilet kapatıldı.',
+        'ticket_reopened' => 'Bilet yeniden açıldı.',
     ],
     'map' => [
         'title' => 'Harita Araçları',
@@ -205,7 +214,13 @@ return [
         'warning_title' => 'Dikkat:',
         'warning_desc' => 'Bu işlem haritadaki TÜM süslemeleri (ağaçlar, göller, dağlar) kaldıracak.',
         'clear_confirm' => 'Emin misiniz? Bu, haritadaki tüm süslemeleri silecek!',
-        'btn_clear' => 'Tüm Süslemeleri Kaldır'
+        'btn_clear' => 'Tüm Süslemeleri Kaldır',
+        'barbs_created' => '%d barbar köyü oluşturuldu!',
+        'decos_added' => '%d dekorasyon (%s) eklendi!',
+        'decos_cleared' => 'Süslemeler temizlendi.',
+        'decos_failed' => 'Dekorasyon eklenemedi. Harita dolu veya çok fazla çarpışma.',
+        'forest_recalc' => '%d orman bit maskesi yeniden hesaplandı!',
+        'mixed_label' => 'Karma (Eski + Genel)',
     ],
     'news' => [
         'title' => 'Sunucu Haberleri',
@@ -220,7 +235,6 @@ return [
         'del_confirm' => 'Bu haberi silmek istediğinize emin misiniz?',
         'btn_del' => 'Sil',
         'no_news' => 'Yayınlanmış haber yok.',
-
         'avisos_title' => 'Oyunculara Duyurular',
         'avisos_desc' => 'Oyundaki tüm oyunculara gösterilecek duyuruları yönetin.',
         'add_aviso' => 'Yeni Duyuru Oluştur',
@@ -248,7 +262,7 @@ return [
         'no_avisos' => 'Oluşturulmuş duyuru yok.',
         'note_title' => 'Not',
         'note_1' => 'Etkin duyurular tüm oyunculara oyun sayfasının üstünde gösterilir.',
-        'note_2' => 'Duyuruları bakım, özel etkinlikler veya önemli bilgiler için kullanın.'
+        'note_2' => 'Duyuruları bakım, özel etkinlikler veya önemli bilgiler için kullanın.',
     ],
     'rules' => [
         'title' => 'Oyun Kurallarını Yönet',
@@ -270,7 +284,9 @@ return [
         'placeholder_section' => 'Ör: §1',
         'placeholder_title' => 'Ör: Genel Bilgi',
         'placeholder_content' => 'Kural içeriği...',
-        'btn_add' => 'Kural Ekle'
+        'btn_add' => 'Kural Ekle',
+        'language' => 'Dil:',
+        'save_error' => 'Kural dosyası yazılamıyor. Uygulama/Diller/\'deki yazma izinlerini kontrol edin.',
     ],
     'reset' => [
         'title' => 'Dünyayı Kapatma',
@@ -297,7 +313,9 @@ return [
         'confirm_alert' => 'Bu dünyayı kapatmak istediğinize emin misiniz? Bu işlem geri alınamaz!',
         'confirm_label' => 'Onaylamak için KAPAT yazın:',
         'confirm_placeholder' => 'KAPAT',
-        'btn_close' => 'Dünyayı Kapat'
+        'btn_close' => 'Dünyayı Kapat',
+        'error' => 'Dünya sıfırlanamadı.',
+        'success' => 'Dünya sıfırlama başarıyla tamamlandı.',
     ],
     'configs' => [
         'title' => 'Dünya Ayarları',
@@ -342,7 +360,6 @@ return [
         'theater_system' => 'Tiyatro Sistemi:',
         'theater_desc' => 'Devre dışı bırakıldığında köy haritasındaki animasyonlu Tiyatro binası gizlenir',
         'night_bonus' => 'Gece Bonusu',
-
         'night_bonus_active' => 'Gece Bonusu Etkin:',
         'opt_yes' => 'Evet',
         'opt_no' => 'Hayır',
@@ -354,7 +371,9 @@ return [
         'snob_range' => 'Soylu Menzili (tarla):',
         'support_per_hour' => 'Saat Başına Destek:',
         'btn_save' => 'Ayarları Kaydet',
-        'save_desc' => 'Değişiklikler şuraya kaydedilecek:'
+        'save_desc' => 'Değişiklikler şuraya kaydedilecek:',
+        'save_error' => 'Yapılandırma kaydedilemedi.',
+        'save_success' => 'Yapılandırma başarıyla kaydedildi.',
     ],
     'builds' => [
         'title' => 'Bina En Yüksek Seviyelerini Yönet',
@@ -370,7 +389,7 @@ return [
         'info_1' => 'En yüksek seviyeler şuraya kaydedilir:',
         'info_2' => 'Sistemin izin verdiği en yüksek değerden büyük bir seviye ayarlayamazsınız',
         'info_3' => 'Akademi, Kilise, Heykel gibi özel binaların kendine özgü sınırları vardır',
-        'info_4' => 'Değişiklikler dünyadaki tüm köyleri etkiler'
+        'info_4' => 'Değişiklikler dünyadaki tüm köyleri etkiler',
     ],
     'bonus' => [
         'title' => 'Günlük Bonus Yönetimi',
@@ -406,7 +425,7 @@ return [
         'feat_fa' => 'Yağma Asistanı Gün Sayısı:',
         'item_id' => 'Eşya Kimliği:',
         'item_qty' => 'Miktar:',
-        'flag_level' => 'Bayrak Seviyesi:'
+        'flag_level' => 'Bayrak Seviyesi:',
     ],
     'massmail' => [
         'title' => 'Genel Mesaj (Toplu Posta)',
@@ -462,5 +481,9 @@ return [
         'opt_enabled' => 'Etkin',
         'opt_disabled' => 'Devre dışı',
         'btn_create' => 'Dünya ve Yapılandırma Dosyası Oluştur',
+    ],
+    'odkrycia' => [
+        'error' => 'Bir köy kimliği sağlamalısınız!',
+        'tutorial' => 'Bir köy ne kadar çok puana sahip olursa sıralama tablosunda o kadar yüksek görünür.',
     ],
 ];

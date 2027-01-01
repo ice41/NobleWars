@@ -157,7 +157,7 @@ $info_ally = $info_ally ?? [];
                         <img src="graphic/bonus/<?= htmlspecialchars($bonus_data[$info_village['bonus']]['grafika']) ?>" alt="bonus">
                     </td>
                     <td  style="padding:6px;">
-                        <?= htmlspecialchars($bonus_data[$info_village['bonus']]['opis']) ?>
+                        <?= htmlspecialchars($bonus_data[$info_village['bonus']]['description']) ?>
                     </td>
                 </tr>
             </table>
@@ -289,7 +289,7 @@ $info_ally = $info_ally ?? [];
                     <td><?php echo (int)($info_village['all_unit_catapult'] ?? 0); ?></td>
                     <td><?php echo (int)($info_village['all_unit_snob'] ?? 0); ?></td>
                     <td><?php echo (int)($info_village['all_unit_paladin'] ?? 0); ?></td>
-                    <td><?php echo (int)($info_village['all_unit_mnich'] ?? 0); ?></td>
+                    <td><?php echo (int)($info_village['all_unit_monk'] ?? 0); ?></td>
                 </tr>
             </table>
 
@@ -328,7 +328,7 @@ $info_ally = $info_ally ?? [];
                             <td><?php echo $unit['unit_catapult']; ?></td>
                             <td><?php echo $unit['unit_snob']; ?></td>
                             <td><?php echo $unit['unit_paladin']; ?></td>
-                            <td><?php echo $unit['unit_mnich']; ?></td>
+                            <td><?php echo $unit['unit_monk']; ?></td>
                             <td><a
                                     href="game.php?village=<?php echo $village['id']; ?>&amp;screen=info_village&amp;id=<?php echo $unit['villages_from_id']; ?>"><?php echo $unit['villages_from_id']; ?></a>
                             </td>

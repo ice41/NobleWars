@@ -121,7 +121,7 @@ $suffix = get_building_suffix($lvl, $max);
                                 <?php else: ?>
                                     <a class="btn btn-btr"
                                         href="game.php?village=<?= $village['id'] ?>&amp;screen=main&amp;action=reduce_time&amp;id=<?= $item['r_id'] ?>&amp;mode=build&amp;h=<?= $hkey ?>"
-                                        onclick="return confirm('Desejas reduzir o tempo de construção em 50% por 10 Pontos Premium?');">
+                                        onclick="return nwConfirmPremiumSpeed(event, this.href, 'Desejas reduzir o tempo de construção em 50% por 10 Pontos Premium?');">
                                         Completar
                                     </a>
                                 <?php endif; ?>
@@ -353,6 +353,30 @@ $suffix = get_building_suffix($lvl, $max);
                                         <?php endif; ?>             <?php endif; ?>
                                 </td>
 
+                                <?php
+                                // -20% discount: same calculation as the build action in MainScreen
+                                $discount_lvl = ($build_village[$dbname] ?? 0) + 1;
+                                $discount_surcharge = 1 + ((int) ($build_queue_surcharge ?? 0) / 100);
+                                $w_base = $cl_builds->get_wood($dbname, $discount_lvl);
+                                $s_base = $cl_builds->get_stone($dbname, $discount_lvl);
+                                $i_base = $cl_builds->get_iron($dbname, $discount_lvl);
+                                $bh_base = $cl_builds->get_bh($dbname, $discount_lvl);
+                                $w_full = $w_base * $discount_surcharge;
+                                $s_full = $s_base * $discount_surcharge;
+                                $i_full = $i_base * $discount_surcharge;
+                                $w_red = (int) floor($w_full * 0.8);
+                                $s_red = (int) floor($s_full * 0.8);
+                                $i_red = (int) floor($i_full * 0.8);
+                                $has_ress_discount = ($village['r_wood'] >= $w_red && $village['r_stone'] >= $s_red && $village['r_iron'] >= $i_red);
+                                $has_farm_discount = ($max_bh - ($village['r_bh'] ?? 0)) >= $bh_base;
+                                $discount_active = $has_ress_discount && $has_farm_discount && ($config['premium_enabled'] ?? true);
+                                $discount_tooltip =
+                                    "<b>20% de custos reduzidos:</b><br/>" .
+                                    "<span class='icon header wood'></span> <span class='discount-old-cost'>" . format_number(floor($w_full)) . "</span> " . format_number($w_red) . " " .
+                                    "<span class='icon header stone'></span> <span class='discount-old-cost'>" . format_number(floor($s_full)) . "</span> " . format_number($s_red) . "<br/>" .
+                                    "<span class='icon header iron'></span> <span class='discount-old-cost'>" . format_number(floor($i_full)) . "</span> " . format_number($i_red) . "<br/>" .
+                                    "Custos: <img src='graphic/new/premium/coinbag_15x15.png' class='icon-12'/> 30";
+                                ?>
                                 <?php if (($can_build[$dbname] ?? '') === 'not_enough_ress'): ?>
                                     <td class="inactive"><span><?= __('screens.main.resources_available_at') ?> <span
                                                 class="timer_replace"><?= $res_timer[$dbname] ?? '' ?></span></span><span
@@ -369,25 +393,8 @@ $suffix = get_building_suffix($lvl, $max);
                                     </td>
                                     <td>
                                         <?php if (($can_build[$dbname] ?? '') !== 'not_fulfilled' && ($can_build[$dbname] ?? '') !== 'not_enough_bh' && ($can_build[$dbname] ?? '') !== 'not_enough_storage'): ?>
-                                            <?php
-                                            $w_base = $cl_builds->get_wood($dbname, $build_village[$dbname] + 1);
-                                            $s_base = $cl_builds->get_stone($dbname, $build_village[$dbname] + 1);
-                                            $i_base = $cl_builds->get_iron($dbname, $build_village[$dbname] + 1);
-                                            $w_red = (int) floor($w_base * 0.8);
-                                            $s_red = (int) floor($s_base * 0.8);
-                                            $i_red = (int) floor($i_base * 0.8);
-                                            $has_ress_discount = ($village['r_wood'] >= $w_red && $village['r_stone'] >= $s_red && $village['r_iron'] >= $i_red);
-                                            ?>
-                                            <?php if ($has_ress_discount && ($config['premium_enabled'] ?? true)): ?>
-                                                <?php
-                                                $tooltip_html =
-                                                    "<b>20% de custos reduzidos:</b><br/>" .
-                                                    "<span class='icon header wood'></span> <span class='discount-old-cost'>" . format_number($w_base) . "</span> " . format_number($w_red) . " " .
-                                                    "<span class='icon header stone'></span> <span class='discount-old-cost'>" . format_number($s_base) . "</span> " . format_number($s_red) . "<br/>" .
-                                                    "<span class='icon header iron'></span> <span class='discount-old-cost'>" . format_number($i_base) . "</span> " . format_number($i_red) . "<br/>" .
-                                                    "Custos: <img src='graphic/new/premium/coinbag_15x15.png' class='icon-12'/> 30";
-                                                ?>
-                                                <a class="btn btn-bcr" data-tiphtml="<?= htmlspecialchars($tooltip_html) ?>" href="#"
+                                        <?php if ($discount_active): ?>
+                                                <a class="btn btn-bcr" data-tiphtml="<?= htmlspecialchars($discount_tooltip) ?>" href="#"
                                                     onclick="document.forms['building'].reduce_cost.value = '1'; insertUnit(document.forms['building'].id,'<?= $dbname ?>');document.forms['building'].submit();">
                                                     -20%
                                                 </a>
@@ -402,7 +409,19 @@ $suffix = get_building_suffix($lvl, $max);
                                         <?php endif; ?>
                                     </td>
                                 <?php elseif (($can_build[$dbname] ?? '') === 'not_enough_ress_plus'): ?>
-                                    <td class="inactive" colspan="2"><?= __('screens.main.not_enough_space_storage') ?></td>
+                                    <td class="inactive"><?= __('screens.main.errors.resources_queue_too_low') ?></td>
+                                    <td>
+                                        <?php if ($discount_active): ?>
+                                                <a class="btn btn-bcr" data-tiphtml="<?= htmlspecialchars($discount_tooltip) ?>" href="#"
+                                                    onclick="document.forms['building'].reduce_cost.value = '1'; insertUnit(document.forms['building'].id,'<?= $dbname ?>');document.forms['building'].submit();">
+                                                    -20%
+                                                </a>
+                                            <?php else: ?>
+                                                <a class="btn btn-bcr btn-disabled" data-tiphtml="Recursos insuficientes mesmo com 20% de desconto"
+                                                    href="#" onclick="return false;">
+                                                    -20%
+                                                </a>
+                                            <?php endif; ?>                                    </td>
                                 <?php elseif (($can_build[$dbname] ?? '') === 'not_fulfilled'): ?>
                                     <td class="inactive" colspan="2">
                                         <?= __('screens.main.not_fulfilled') ?: 'Não atende aos requisitos deste edifício!' ?>
@@ -423,31 +442,14 @@ $suffix = get_building_suffix($lvl, $max);
                                     </td>
                                     <td>
                                         <?php if (($can_build[$dbname] ?? '') !== 'not_fulfilled' && ($can_build[$dbname] ?? '') !== 'not_enough_bh' && ($can_build[$dbname] ?? '') !== 'not_enough_storage'): ?>
-                                            <?php
-                                            $w_base = $cl_builds->get_wood($dbname, $build_village[$dbname] + 1);
-                                            $s_base = $cl_builds->get_stone($dbname, $build_village[$dbname] + 1);
-                                            $i_base = $cl_builds->get_iron($dbname, $build_village[$dbname] + 1);
-                                            $w_red = (int) floor($w_base * 0.8);
-                                            $s_red = (int) floor($s_base * 0.8);
-                                            $i_red = (int) floor($i_base * 0.8);
-                                            $has_ress_discount = ($village['r_wood'] >= $w_red && $village['r_stone'] >= $s_red && $village['r_iron'] >= $i_red);
-                                            ?>
-                                            <?php if ($has_ress_discount && ($config['premium_enabled'] ?? true)): ?>
-                                                <?php
-                                                $tooltip_html =
-                                                    "<b>20% de custos reduzidos:</b><br/>" .
-                                                    "<span class='icon header wood'></span> <span class='discount-old-cost'>" . format_number($w_base) . "</span> " . format_number($w_red) . " " .
-                                                    "<span class='icon header stone'></span> <span class='discount-old-cost'>" . format_number($s_base) . "</span> " . format_number($s_red) . "<br/>" .
-                                                    "<span class='icon header iron'></span> <span class='discount-old-cost'>" . format_number($i_base) . "</span> " . format_number($i_red) . "<br/>" .
-                                                    "Custos: <img src='graphic/new/premium/coinbag_15x15.png' class='icon-12'/> 30";
-                                                ?>
-                                                <a class="btn btn-bcr" data-tiphtml="<?= htmlspecialchars($tooltip_html) ?>" href="#"
+                                        <?php if ($discount_active): ?>
+                                                <a class="btn btn-bcr" data-tiphtml="<?= htmlspecialchars($discount_tooltip) ?>" href="#"
                                                     onclick="document.forms['building'].reduce_cost.value = '1'; insertUnit(document.forms['building'].id,'<?= $dbname ?>');document.forms['building'].submit();">
                                                     -20%
                                                 </a>
                                             <?php else: ?>
-                                                <a class="btn btn-bcr" data-tiphtml="Recursos insuficientes mesmo com 20% de desconto"
-                                                    style="cursor: not-allowed; opacity: 0.5;" href="#" onclick="return false;">
+                                                <a class="btn btn-bcr btn-disabled" data-tiphtml="Recursos insuficientes mesmo com 20% de desconto"
+                                                    href="#" onclick="return false;">
                                                     -20%
                                                 </a>
                                             <?php endif; ?>
@@ -705,8 +707,117 @@ $suffix = get_building_suffix($lvl, $max);
     </form>
 <?php endif; ?>
 
+<!-- Modal de confirmação (reduzir tempo de construção com Pontos Premium) -->
+<style>
+    #nw-confirm-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        background: rgba(0, 0, 0, 0.55);
+        align-items: center;
+        justify-content: center;
+    }
+    #nw-confirm-overlay.open { display: flex; }
+    #nw-confirm-modal {
+        width: calc(100% - 40px);
+        max-width: 420px;
+        padding: 18px 22px;
+        text-align: center;
+        background: #f4e4bc;
+        border: 2px solid #7d510f;
+        border-radius: 6px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    #nw-confirm-modal h3 {
+        margin: 0 0 10px;
+        font-size: 16px;
+        color: #402a0a;
+    }
+    #nw-confirm-modal p {
+        margin: 0 0 16px;
+        font-size: 12px;
+        line-height: 1.5;
+        color: #3a2410;
+    }
+    #nw-confirm-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+    }
+    #nw-confirm-actions .btn {
+        min-width: 90px;
+        padding: 5px 12px;
+    }
+    body.theme-modern #nw-confirm-modal {
+        background: #fdf6e2;
+        border-color: #aa7c11;
+        border-radius: 10px;
+    }
+    body.theme-modern #nw-confirm-modal h3 { color: #4e3629; }
+    body.theme-modern #nw-confirm-modal p { color: #2d1b10; }
+    body.theme-newgen #nw-confirm-modal {
+        background: #16130f;
+        border: 1px solid rgba(176, 122, 63, 0.35);
+        border-radius: 3px;
+    }
+    body.theme-newgen #nw-confirm-modal h3 {
+        color: #d8b26a;
+        font-family: 'Cinzel', Georgia, serif, sans-serif;
+    }
+    body.theme-newgen #nw-confirm-modal p { color: #f3efe8; }
+</style>
+<div id="nw-confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="nw-confirm-title" aria-hidden="true">
+    <div id="nw-confirm-modal">
+        <h3 id="nw-confirm-title"><?= __('screens.common.confirm') ?></h3>
+        <p id="nw-confirm-text"></p>
+        <div id="nw-confirm-actions">
+            <button type="button" class="btn btn-confirm-yes" id="nw-confirm-ok"><?= __('screens.common.confirm') ?></button>
+            <button type="button" class="btn btn-default" id="nw-confirm-cancel"><?= __('screens.common.cancel') ?></button>
+        </div>
+    </div>
+</div>
+
 <script type="text/javascript">
     function insertUnit(input, unit) {
         input.value = unit;
     }
+
+    (function () {
+        var overlay = document.getElementById('nw-confirm-overlay');
+        var okBtn = document.getElementById('nw-confirm-ok');
+        var cancelBtn = document.getElementById('nw-confirm-cancel');
+        var textEl = document.getElementById('nw-confirm-text');
+        var pendingHref = null;
+        if (!overlay) { return; }
+
+        function closeModal() {
+            overlay.classList.remove('open');
+            overlay.setAttribute('aria-hidden', 'true');
+            pendingHref = null;
+        }
+
+        window.nwConfirmPremiumSpeed = function (event, href, text) {
+            if (event && event.preventDefault) { event.preventDefault(); }
+            pendingHref = href || null;
+            textEl.textContent = text || '';
+            overlay.classList.add('open');
+            overlay.setAttribute('aria-hidden', 'false');
+            if (okBtn) { okBtn.focus(); }
+            return false;
+        };
+
+        okBtn.addEventListener('click', function () {
+            var href = pendingHref;
+            closeModal();
+            if (href) { window.location.href = href; }
+        });
+        cancelBtn.addEventListener('click', closeModal);
+        overlay.addEventListener('click', function (e) {
+            if (e.target === overlay) { closeModal(); }
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && overlay.classList.contains('open')) { closeModal(); }
+        });
+    })();
 </script>

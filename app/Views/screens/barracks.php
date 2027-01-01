@@ -310,7 +310,7 @@ $aktu_build_prc = ($maxstage > 0) ? $village[$dbname] / $maxstage : 0;
 
             var imgOverrides = {
                 'unit_cav_archer': 'marcher',
-                'unit_mnich': 'monge'
+                'unit_monk': 'monge'
             };
             var imgBase = imgOverrides[unit] || unit.replace('unit_', '');
 

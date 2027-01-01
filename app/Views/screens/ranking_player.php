@@ -43,9 +43,9 @@
                     <th><?= __('screens.ranking.points_per_village') ?></th>
                 </tr>
                 <?php foreach ($user_rangs as $userinfo): ?>
-                    <tr <?= ($userinfo['rang'] === $aktu) ? 'class="lit"' : (($userinfo['rang'] === $from || ($userinfo['ally'] === $ally && (int) $ally !== -1)) ? 'class="lit2"' : '') ?>>
+                    <tr <?= ($userinfo['rank'] === $aktu) ? 'class="lit"' : (($userinfo['rank'] === $from || ($userinfo['ally'] === $ally && (int) $ally !== -1)) ? 'class="lit2"' : '') ?>>
                         <td class="lit-item">
-                            <?= $userinfo['rang'] ?>
+                            <?= $userinfo['rank'] ?>
                         </td>
                         <td class="lit-item">
                             <?php

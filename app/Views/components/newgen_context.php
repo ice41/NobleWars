@@ -21,11 +21,11 @@ if (!empty($_SESSION['user_id']) && !empty($conf)) {
     if ($nwConn) {
         mysqli_set_charset($nwConn, 'utf8');
         $nwUid = (int)$_SESSION['user_id'];
-        $nwRes = @mysqli_query($nwConn, "SELECT nazwa, banned, activated, admin FROM conta WHERE id = $nwUid LIMIT 1");
+        $nwRes = @mysqli_query($nwConn, "SELECT name, banned, activated, admin FROM conta WHERE id = $nwUid LIMIT 1");
         $nwRow = $nwRes ? mysqli_fetch_assoc($nwRes) : null;
         if ($nwRow && (int)($nwRow['banned'] ?? 0) === 0 && (string)($nwRow['activated'] ?? '') === '1') {
             $nw_logged = true;
-            $nw_username = (string)$nwRow['nazwa'];
+            $nw_username = (string)$nwRow['name'];
             $nw_initial = $nw_username !== '' ? strtoupper(mb_substr($nw_username, 0, 1)) : '?';
             $nw_is_admin = ((int)($nwRow['admin'] ?? 0) === 1);
         } else {

@@ -1905,7 +1905,7 @@ if ($expires !== false && $expires > $now) {
         left: 0;
         width: 100%;
         height: 100%;
-        z-index: 10000;
+        z-index: 20000 !important;
         display: flex;
         align-items: flex-start;
         justify-content: center;
@@ -2260,7 +2260,11 @@ if ($expires !== false && $expires > $now) {
     let selectedPackage = null;
 
     function openPremiumModal() {
-        document.getElementById('premiumPurchaseModal').style.display = 'flex';
+        var modal = document.getElementById('premiumPurchaseModal');
+        if (modal && modal.parentNode !== document.body) {
+            document.body.appendChild(modal);
+        }
+        modal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
         selectedPackage = null; // Reset selection
         updatePackageSelection();
